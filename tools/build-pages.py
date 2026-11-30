@@ -20,7 +20,7 @@ mmenu = t[t.index('<div class="m-menu"'):t.index("</div>", t.index('<div class="
 # m-menu block ends at first </div> after its inner content? safer: up to marker before <main
 mmenu = t[t.index('<div class="m-menu"'):t.index("<main")]
 footer = t[t.index("<footer"):t.index("</footer>") + len("</footer>")]
-tail = t[t.index("<!-- Sticky mobile quick-contact bar -->"):]
+tail = t[t.index("<!-- GA4 (owner-provided ID 2026-11-10)"): ]
 _fs = t.rindex("<form", 0, t.index('id="booking-form"'))
 form = t[_fs:t.index("</form>", _fs) + len("</form>")]
 m0 = t.index('<div class="food-tabs reveal" role="tablist" id="food-tabs">')
@@ -205,8 +205,15 @@ PAGES = {
      tag("pg.l.h2b", "h2") + tag("pg.l.p2", "p") + '<ul>' + "".join(tag("pg.l.c%d" % i, "li") for i in range(1, 8)) + '</ul>' +
      tag("pg.l.h2c", "h2") + tag("pg.l.p3", "p") + tag("pg.l.h2d", "h2") + tag("pg.l.p4", "p") + tag("pg.l.h2e", "h2") + tag("pg.l.p5", "p") + '</section>'
      '<section class="location"><div class="container loc-grid"><div class="loc-col">'
-     '<div class="loc-map" id="loc-map"><iframe id="map-iframe" title="Map — Shri Maha Maya Hotel & Restaurant, Pallu, Hanumangarh" '
-     'src="https://www.google.com/maps?q=28.938974,74.216543&z=16&output=embed&hl=en" loading="lazy" '
+     '<div class="loc-map" id="loc-map"><div class="map-static" id="map-static"><div class="map-static-inner">'
+     '<span class="map-pin-wrap"><span data-icon="pin"></span></span>'
+     '<h3>Shri Maha Maya Hotel &amp; Restaurant</h3>'
+     '<p>Main Highway, near Indian Oil Fuel Station,<br>Pallu, Hanumangarh, Rajasthan 335522</p>'
+     '<button type="button" class="btn btn-gold btn-sm" id="map-load">'
+     '<span data-icon="direction"></span><span data-i18n="map.load">Load Interactive Map</span></button>'
+     '</div></div>'
+     '<iframe id="map-iframe" class="hidden" title="Map — Shri Maha Maya Hotel & Restaurant, Pallu, Hanumangarh" '
+     'data-src="https://www.google.com/maps?q=28.938974,74.216543&z=16&output=embed&hl=en" '
      'referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>'
      '<div class="map-actions">'
      '<a class="btn btn-gold btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=28.938974,74.216543" data-ga="click_directions"><span data-icon="direction"></span><span data-i18n="loc.directions">Get Directions</span></a>'
@@ -261,7 +268,7 @@ def build_head(pg, path):
 
 def fix_nav(block, path):
     """subpage nav: anchors -> page links; self par aria-current"""
-    repl = {"#rooms": "/rooms/", "#dining": "/restaurant/", "#contact": "/contact/", "#amenities": "/location/"}
+    repl = {"#rooms": "/rooms/", "#dining": "/restaurant/", "#contact": "/contact/", "#amenities": "/location/", "#testimonials": "/#testimonials"}
     for a, b in repl.items():
         block = block.replace('href="%s"' % a, 'href="%s"' % b)
     block = block.replace('href="#home"', 'href="/"')
@@ -278,9 +285,9 @@ def fix_footer(bl):
 # ---------- write pages ----------
 tail_sub = tail.replace('href="#contact" class="book"', 'href="/contact/#booking-form" class="book"')
 tail_sub = tail_sub.replace('src="assets/', 'src="/assets/')
-FOOT_REPL = {"#about": "/#about", "#rooms": "/rooms/", "#dining": "/restaurant/", "#amenities": "/location/", "#gallery": "/#gallery", "#contact": "/contact/"}
+FOOT_REPL = {"#about": "/#about", "#rooms": "/rooms/", "#dining": "/restaurant/", "#amenities": "/location/", "#gallery": "/#gallery", "#contact": "/contact/", "#home": "/", "#testimonials": "/#testimonials"}
 for path, pg in PAGES.items():
-    out = build_head(pg, path) + "\n<body>\n" + fix_nav(header, path) + "\n" + fix_nav(mmenu, path) + \
+    out = build_head(pg, path) + '\n<body data-page="%s">\n' % path + fix_nav(header, path) + "\n" + fix_nav(mmenu, path) + \
           '\n<main id="top">\n' + pg["body"] + "\n</main>\n" + fix_footer(footer) + "\n" + tail_sub
     d = os.path.join(ROOT, path)
     os.makedirs(d, exist_ok=True)
