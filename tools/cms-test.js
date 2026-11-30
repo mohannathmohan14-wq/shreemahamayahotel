@@ -73,6 +73,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* 3 — login + PUT round-trip */
     const token = await login();
     chk("owner login token milta hai", !!token);
+    let rs = await fetch(B + "/api/admin/seed-menu", { headers: { Authorization: "Bearer " + token } });
+    let ds = await rs.json();
+    chk("seed-menu: live site ka poora menu editor ke liye milta hai", rs.status === 200 && ds.ok && !!ds.menu["tab-paneer"] && Object.keys(ds.menu).length >= 10);
+    rs = await fetch(B + "/api/admin/seed-menu");
+    chk("seed-menu bina token par 401", rs.status === 401);
     const MENU = { "tab-test": { title: { en: "Test Tab", hi: "टेस्ट" }, halfExtra: 10, featured: [{ name: { en: "CMS Paneer", hi: "सीएमएस पनीर" }, price: "₹300", badge: true }], list: [{ name: { en: "CMS Dal", hi: "सीएमएस दाल" }, price: "₹120" }] } };
     const GAL = [{ url: "https://lh3.googleusercontent.com/d/STUB1", alt: "CMS photo", cap: "CMS Cap" }];
     r = await fetch(B + "/api/content", { method: "PUT", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ menu: MENU, gallery: GAL }) });
