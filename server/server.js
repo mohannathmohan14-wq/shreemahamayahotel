@@ -26,6 +26,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const vm = require("vm");
 
 const PORT = Number(process.env.PORT || 8787);
 const OWNER_PASSWORD = process.env.OWNER_PASSWORD || "";
@@ -294,7 +295,7 @@ const server = http.createServer(async (req, res) => {
       p === "/api/availability" && req.method !== "GET";
     const needAuth = ((p.startsWith("/api/enquiries") && req.method !== "POST") || p === "/api/stats" ||
       (p === "/api/availability" && req.method !== "GET") ||
-      (p === "/api/content" && req.method !== "GET") || p === "/api/upload") && !syncOk;
+      (p === "/api/content" && req.method !== "GET") || p === "/api/upload" || p === "/api/admin/seed-menu") && !syncOk;
     if (needAuth && !session) return send(res, 401, { ok: false, error: "login-required" });
 
     if (p === "/api/enquiries" && req.method === "GET") {
@@ -349,6 +350,25 @@ const server = http.createServer(async (req, res) => {
       if (j.gallery !== null && !Array.isArray(j.gallery)) return send(res, 400, { ok: false, error: "bad-gallery" });
       const out = await cmsPost({ action: "setcontent", menu: j.menu || null, gallery: j.gallery || null });
       return send(res, out.ok ? 200 : 502, out);
+    }
+
+    /* --- v33 owner: editor ko live site ke bundle menu se seed karein (CMS khali ho to partial-save se bachaav) --- */
+    if (p === "/api/admin/seed-menu" && req.method === "GET") {
+      const origin = ALLOWED_ORIGIN || "https://shreemahamayahotelpallu.netlify.app";
+      try {
+        const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 9000);
+        const r = await fetch(origin.replace(/\/$/, "") + "/assets/js/menu.js", { signal: ac.signal });
+        clearTimeout(to);
+        if (!r.ok) throw new Error("http-" + r.status);
+        const code = await r.text();
+        const sandbox = { window: {} };
+        vm.runInNewContext(code, sandbox, { timeout: 3000 });
+        const menu = sandbox.window && sandbox.window.MENU;
+        if (!menu || typeof menu !== "object" || !Object.keys(menu).length) throw new Error("bad-menu");
+        return send(res, 200, { ok: true, menu });
+      } catch (e) {
+        return send(res, 502, { ok: false, error: "seed-failed", detail: String(e.message || e).slice(0, 80) });
+      }
     }
 
     /* --- v33 owner: photo upload (base64 → Drive par public-view URL) --- */
