@@ -26,7 +26,7 @@
 
   const T = {
     agentName:   { en: "Maya Sahayak", hi: "माया सहायक" },
-    role:        { en: "Hotel sales assistant · online · v28", hi: "होटल सहायक · ऑनलाइन · v28" },
+    role:        { en: "Hotel sales assistant · online · v30", hi: "होटल सहायक · ऑनलाइन · v30" },
     fabLabel:    { en: "Hotel Assistance", hi: "सहायता" },
     bkWhen:      { en: "When, and for how many? One line is fine — e.g. \"5 Nov to 6 Nov, 2 people\".", hi: "कब और कितने लोग? एक लाइन में लिखिए — जैसे \"5 नव से 6 नव, 2 लोग\"।" },
     bkContact:   { en: "Perfect. Now your name and mobile in one line — e.g. \"Ram 9876543210\".", hi: "बढ़िया। अब नाम और मोबाइल एक लाइन में — जैसे \"Ram 9876543210\"।" },
@@ -164,15 +164,19 @@
     { id: "best",      en: ["best", "recommend", "recommendation", "suggest", "suggestion", "famous", "popular", "signature", "must try", "what to eat"], hi: ["बेस्ट", "मशहूर", "प्रसिद्ध", "सबसे अच्छा", "क्या खाएं", "क्या खाऊं", "सुझाव", "क्या खाना चाहिए", "कौन सी डिश"] },
     { id: "booking",   en: ["book", "reserve", "booking", "availability", "room available"], hi: ["बुक", "बुकिंग", "रिज़र्व", "खाली कमरा", "उपलब्ध"] },
     { id: "order",     en: ["khana khana", "khana h", "khana hai", "order", "takeaway", "take away", "parcel", "deliver", "home delivery", "pack", "packing"], hi: ["ऑर्डर", "पार्सल", "टेकअवे", "डिलीवरी", "मंगवा", "पैक", "पैकिंग", "खाना खाना", "खाना है", "पैक करवाना", "पैक कराना"] },
-    { id: "vacancy",   en: ["vacant", "vacancy", "free room", "room available", "rooms available", "any room available", "availability", "room mil jayega"], hi: ["खाली", "वैकेंसी", "कमरा मिल जयega", "कमरा मिलेगा", "रूम खाली", "जगह खाली"] },
+    { id: "vacancy",   en: ["vacant", "vacancy", "free room", "room available", "rooms available", "any room available", "availability", "room mil jayega", "kamre khali", "kamra khali", "room khali", "rooms khali", "khali kamre", "khali kamra", "room milega", "kamra milega", "kamre milenge", "koi room khali", "khali hai", "khali hain"],
+                       hi: ["खाली", "वैकेंसी", "कमरा मिल जयega", "कमरा मिलेगा", "रूम खाली", "जगह खाली", "कमरे खाली", "कमरा खाली", "खाली है", "खाली हैं"] },
     { id: "roomprice", en: ["rate", "rates", "price", "prices", "charge", "charges", "cost", "kitna", "kitne"], hi: ["दाम", "कीमत", "किराया", "कितना", "कितने", "चार्ज"] },
     { id: "rooms",     en: ["room", "rooms", "stay", "night", "accommodation"], hi: ["कमरा", "कमरे", "रुकना", "ठहरना", "रात"] },
     { id: "menu",      en: ["menu", "food", "eat", "dinner", "lunch", "breakfast", "dish", "thali", "paneer", "veg items", "khana", "khane", "khaana", "khao", "food menu", "what to eat", "kya milega"], hi: ["मेनू", "खाना", "खाने", "व्यंजन", "थाली", "पनीर", "नाश्ता", "डिनर", "लंच"] },
     { id: "veg",       en: ["pure veg", "vegetarian", "non veg", "nonveg", "egg", "alcohol", "jain"], hi: ["शाकाहारी", "नॉनवेज", "अंडा", "शराब", "जैन", "शुद्ध"] },
-    { id: "hours",     en: ["open", "hours", "timing", "time", "when", "24"], hi: ["समय", "टाइम", "कब", "खुला", "बंद"] },
+    { id: "hours",     en: ["open", "opens", "hours", "timing", "timings", "time", "when", "24", "khula", "khula hai", "kab tak", "kab khulta", "kab khulti", "kab band", "kitne baje", "opening", "closing", "open time", "close time", "24 ghante", "ghante khula", "resturant", "restaurant"],
+                       hi: ["समय", "टाइम", "कब", "खुला", "खुली", "बंद", "कब तक", "कितने बजे", "टाइमिंग"] },
     { id: "location",  en: ["where", "address", "location", "direction", "how to reach", "map", "pin"], hi: ["कहाँ", "कहां", "पता", "लोकेशन", "रास्ता", "नक्शा", "एड्रेस"] },
     { id: "amenities", en: ["parking", "wifi", "wi-fi", "ac", "air condition", "service", "facility", "facilities", "room facility"], hi: ["पार्किंग", "वाईफ़ाई", "वाइफ़ाई", "एसी", "सुविधा", "सुविधाएँ", "सर्विस"] },
     { id: "review",    en: ["rating", "review", "star", "google review"], hi: ["रेटिंग", "रिव्यू", "स्टार"] },
+    { id: "human",     en: ["human", "staff", "manager", "real person", "customer care", "call karwa do", "talk to staff", "speak to manager", "aadmi se baat", "staff se baat", "manager se baat", "connect karo", "kisi se baat"],
+                       hi: ["आदमी", "स्टाफ", "स्टाफ़", "मैनेजर", "कर्मचारी", "इंसान", "बात करनी", "बात करना", "कनेक्ट करो", "संपर्क करवा"] },
     { id: "contact",   en: ["call", "phone", "number", "whatsapp", "contact", "email"], hi: ["फोन", "नंबर", "संपर्क", "कॉल", "ईमेल", "व्हाट्सऐप"] },
     { id: "thanks",    en: ["thanks", "thank you", "ok thanks"], hi: ["धन्यवाद", "शुक्रिया", "धन्यवाद जी"] },
     { id: "greeting",  en: ["hi", "hello", "hey", "good morning", "good evening", "namaste"], hi: ["नमस्ते", "नमस्कार", "हैलो", "हेलो"] },
@@ -292,6 +296,7 @@
     return `${lang === "hi" ? tab.title.hi : tab.title.en} — ${items.length} ${lang === "hi" ? "आइटम" : "items"}:\n` + lines.join("\n") +
       (lang === "hi" ? "\nऑर्डर करना हो तो बताइए!" : "\nWant to order? Just say so!");
   }
+  const dishTab = (it) => Object.keys(MENU).find((k) => ((MENU[k].featured || []).includes(it)) || ((MENU[k].list || []).includes(it))) || null;
   function menuAnswer(dishes) {
     if (dishes && dishes.length) {
       return dishes.map((d) => {
@@ -424,6 +429,55 @@
   const input = document.getElementById("agent-text");
 
   let opened = false, flow = null, draft = {};
+  /* v30: conversation-state safety — parked flows, TTL, cancel, fallback streak, follow-up memory */
+  let parked = null, pendingNote = null, fallbackStreak = 0, lastDish = null;
+  const FLOW_TTL = 10 * 60 * 1000;   /* 10 min me adhoora flow khud khatam */
+  const CANCEL_RE = /(^|\s)(cancel|cancle|cancel karo|stop|stop karo|reset|exit|quit|back|chhodo|chhod do|chodo|rehne do|rahne do|nahi chahiye|na chahiye|mat karo|mat kar|band karo|band kar|ruk jao|ruk ja|bhool ja|bhool jao|रद्द|कैंसल|cancel करो|छोड़ो|छोडो|रहने दो|नहीं चाहिए|मत करो|बंद करो|रुक जाओ|भूल जाओ?)(\s|$|[.!؟?])/i;
+  const cancelMsg = (fid) => {
+    if (lang === "hi") {
+      if (fid === "booking") return "ठीक है, रूम एन्क्वायरी कैंसल कर दी गई है। मुख्य आपकी और किस तरह मदद कर सकती हूँ?";
+      if (fid === "order") return "ठीक है, ऑर्डर कैंसल कर दिया (कार्ट खाली)। और क्या मदद करूँ?";
+      if (fid === "lead") return "ठीक है, यह एन्क्वायरी कैंसल कर दी गई है। और क्या मदद करूँ?";
+      return "ठीक है, कैंसल कर दिया। और क्या मदद करूँ?";
+    }
+    if (fid === "booking") return "Okay, I've cancelled the room enquiry. How else can I help you?";
+    if (fid === "order") return "Okay, order cancelled (cart cleared). What else can I help with?";
+    if (fid === "lead") return "Okay, I've cancelled this enquiry. What else can I help with?";
+    return "Okay, cancelled. How else can I help?";
+  };
+  /* kya ye input pending flow ke step ka jawab hai, ya naya intent? */
+  const STEP_PLAUSIBLE = {
+    "booking:room": (raw2, q2) => raw2.startsWith("ROOM:") || !!findRoom(q2),
+    "booking:when": (raw2, q2) => /(\d{1,2}\s*(log|guests?|people|persons?|members?|व्यक्ति|जन|लोग|बंदे))|(aaj|kal|parso|today|tomorrow|आज|कल|परसों|\d{1,2}[\/\-]\d{1,2})/i.test(q2),
+    "booking:contact": (raw2, q2) => /\d{7,}/.test(q2) || (!detect(raw2) && !findDish(q2).length && raw2.trim().length <= 60),
+    "booking:nameOnly": () => !detect2strong(),
+    "booking:phoneOnly": (raw2) => /\d{7,}/.test(raw2),
+    "lead:name": (raw2, q2) => !detect(raw2) && !findDish(q2).length && q2.length <= 40,
+    "lead:phone": (raw2) => /\d{7,}/.test(raw2),
+  };
+  function detect2strong() { return !!strongNow(); }
+  function strongNow() {
+    let d = detect(lastRaw || "");
+    const dishy = findDish(norm(lastRaw || "")).length || findTab(norm(lastRaw || ""));
+    if (!d && !dishy) return null;
+    if (flow) {
+      if (flow.id === "booking" && ["booking", "vacancy", "rooms", "roomprice", "occupancy", "checkin"].includes(d)) d = null;
+      if (flow.id === "order" && ["order", "menu", "best"].includes(d)) d = null;
+      if (flow.id === "lead" && ["booking", "vacancy", "rooms", "roomprice"].includes(d)) d = null;
+      if (flow.id === "recommend" && ["menu", "best"].includes(d)) d = null;
+    }
+    return d || (dishy ? "menu" : null);
+  }
+  let lastRaw = "";
+  /* naya intent mila → purana flow park karo, jawab do, resume chip do */
+  function parkAndAnswer(raw, display) {
+    const fid = flow ? flow.id : "lead";
+    parked = flow; flow = null;
+    pendingNote = lang === "hi"
+      ? "\n\n(आपकी " + (fid === "order" ? "ऑर्डर" : fid === "booking" ? "रूम एन्क्वायरी" : "एन्क्वायरी") + " pending है — जारी रखने के लिए \"continue\" लिखिए या chip दबाइए।)"
+      : "\n\n(Your " + (fid === "order" ? "order" : fid === "booking" ? "room enquiry" : "enquiry") + " is pending — type \"continue\" or tap the chip to resume.)";
+    return handle(raw, display, true);
+  }
   let topic = "", topicType = "general";
 
   function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
@@ -441,6 +495,7 @@
     document.getElementById("agent-status").textContent = on ? t("typing") : t("role");
   }
   function bot(text, acts, delay) {
+    if (pendingNote) { text = text + pendingNote; pendingNote = null; }
     cartMsgLive = false;   /* naya bot message -> agla cart update naya bubble lega */
     typing(true);
     setTimeout(() => { typing(false); addMsg("bot", text, acts); }, delay || 420);
@@ -448,6 +503,9 @@
   let chipsTouched = false;
   function setChips(list) {
     chipsTouched = true;
+    if (parked && list && list.length && !list.some((c) => c.send === "RESUME")) {
+      list = list.concat([{ label: lang === "hi" ? "🛏 pending एन्क्वायरी जारी रखें" : "🛏 Resume pending enquiry", send: "RESUME" }]);
+    }
     chipsRow.innerHTML = "";
     (list || []).forEach((c) => {
       if (c.step) {
@@ -477,7 +535,10 @@
       }
       const b = document.createElement("button");
       b.type = "button"; b.textContent = c.label;
-      b.onclick = () => { chipsRow.innerHTML = ""; handle(c.send || c.label, c.label, NO_ECHO.test(c.send || "")); };
+      b.onclick = () => {
+        if (c.href) { if (c.wa) window.open(c.href, "_blank"); else window.location.href = c.href; return; }
+        chipsRow.innerHTML = ""; handle(c.send || c.label, c.label, NO_ECHO.test(c.send || ""));
+      };
       chipsRow.appendChild(b);
     });
   }
@@ -514,7 +575,7 @@
 
   /* ---------- flows ---------- */
   function startLead() {
-    flow = { id: "lead", step: "name" };
+    flow = { id: "lead", step: "name", ts: Date.now() };
     draft = { type: topicType || "general", note: topic };
     bot(t("leadName"));
   }
@@ -535,12 +596,12 @@
     { label: lang === "hi" ? "दोनों के बेस्ट" : "Best of both", send: "REC:both" },
   ];
   function startRecommend() {
-    flow = { id: "recommend", step: "pref" };
+    flow = { id: "recommend", step: "pref", ts: Date.now() };
     bot(t("recAsk"));
     setChips(recChips());
   }
   function startBooking() {
-    flow = { id: "booking", step: "room" }; draft = { type: "room" };
+    flow = { id: "booking", step: "room", ts: Date.now() }; draft = { type: "room" };
     bot(t("bkRoom"));
     setChips(KB.rooms.map((r) => ({
       label: `${lang === "hi" ? r.nameHi : r.name} · ₹${r.price.toLocaleString("en-IN")}`, send: "ROOM:" + r.id,
@@ -684,7 +745,7 @@
     setChips(null);
   }
   function startOrder() {
-    flow = { id: "order", step: "add" };
+    flow = { id: "order", step: "add", ts: Date.now() };
     draft = { type: "food", cart: [] };
     cartMsgEl = null; cartMsgLive = false;
     askAdd(true);
@@ -714,14 +775,51 @@
   /* ---------- master handler ---------- */
   function handle(raw, display, noEcho) {
     const q = norm(raw);
+    lastRaw = raw;
     chipsTouched = false;
     setTimeout(chipsSafety, 0);   /* turn ke end me chips galat/stale na rahein */
     if (!noEcho) addMsg("user", display || raw);
+    if (!raw || !String(raw).trim()) {
+      bot(lang === "hi" ? "कुछ लिखिए ना 😊 — जैसे \"room rate\", \"menu\" या \"timing\"।" : "Please type something 😊 — like \"room rate\", \"menu\" or \"timing\".");
+      return;
+    }
+    /* v30 TTL: adhoora flow 10 min baad khud khatam */
+    if (flow && flow.ts && Date.now() - flow.ts > FLOW_TTL) { flow = null; }
+    if (parked && parked.ts && Date.now() - parked.ts > FLOW_TTL) { parked = null; }
+    if (flow) flow.ts = Date.now();
+    /* v30 cancel: kahin bhi, kabhi bhi (flow ya parked) */
+    if (!flow && parked && CANCEL_RE.test(q)) {
+      const fid = parked.id; parked = null;
+      bot(cancelMsg(fid));
+      defaultChips();
+      return;
+    }
+    if (flow && CANCEL_RE.test(q)) {
+      const fid = flow.id;
+      flow = null;
+      if (fid === "order") { draft = {}; cartMsgEl = null; cartMsgLive = false; }
+      if (fid === "booking") { draft = {}; }
+      bot(cancelMsg(fid));
+      defaultChips();
+      return;
+    }
+    /* v30 resume parked flow */
+    if (!flow && parked && (raw === "RESUME" || /^\s*(continue|continue karo|jaari|haan continue|आगे|जारी)/i.test(q))) {
+      flow = parked; parked = null;
+      if (flow.id === "booking") bot(flow.step === "room" ? t("bkRoom") : flow.step === "when" ? t("bkWhen") : t("bkContact"));
+      else if (flow.id === "order") { showCartBubble(lang === "hi" ? "कार्ट:" : "Cart:"); setChips(cartChips()); }
+      else if (flow.id === "lead") bot(flow.step === "name" ? t("leadName") : t("leadPhone"));
+      else bot(t("recAsk"));
+      return;
+    }
 
     /* flow steps first */
     if (flow && flow.id === "lead") {
-      if (flow.step === "name") { draft.name = raw; flow.step = "phone"; bot(t("leadPhone")); setChips(null); return; }
+      if (flow.step === "name") {
+        if (strongNow() && !STEP_PLAUSIBLE["lead:name"](raw, q)) return parkAndAnswer(raw, display);
+        draft.name = raw; flow.step = "phone"; bot(t("leadPhone")); setChips(null); return; }
       if (flow.step === "phone") {
+        if (!isPhone(raw) && strongNow()) return parkAndAnswer(raw, display);
         if (!isPhone(raw)) { bot(lang === "hi" ? "कृपया सही 10 अंकों का मोबाइल नंबर लिखिए।" : "Please write a valid 10-digit mobile number."); setChips(null); return; }
         draft.phone = raw.replace(/\D/g, "").slice(-10); finishLead(); return;
       }
@@ -741,6 +839,7 @@
         if (!which) {
           const other = detect(raw);
           if (other && other !== "best") { flow = null; return handle(raw, display, true); }
+          if (findDish(q).length || findTab(q)) { flow = null; return handle(raw, display, true); }
           bot(t("recAsk")); setChips(recChips()); return;
         }
         flow.step = "full";
@@ -782,17 +881,21 @@
         if (flow.step === "room") {
           let r = raw.startsWith("ROOM:") ? KB.rooms.find((x) => x.id === raw.slice(5)) : findRoom(q);
           if (!r && q) r = null;
-          if (!r) { bot(t("bkRoom")); return; }
+          if (!r) {
+            if (strongNow()) return parkAndAnswer(raw, display);
+            bot(t("bkRoom")); return; }
           draft.roomName = (lang === "hi" ? r.nameHi : r.name) + " (₹" + r.price.toLocaleString("en-IN") + ")";
           flow.step = "when"; bot(t("bkWhen")); return;
         }
         if (flow.step === "when") {
+          if (strongNow() && !STEP_PLAUSIBLE["booking:when"](raw, q)) return parkAndAnswer(raw, display);
           const gm = raw.match(/(\d{1,2})\s*(?:log|guests?|people|persons?|members?|व्यक्ति|जन|लोग|बंदे)/i) || raw.match(/[,\s]([1-9])\s*$/);
           draft.guests = gm ? gm[1] : "2";
           draft.dates = (gm ? raw.replace(gm[0], "") : raw).replace(/\s*[,,]\s*/g, " ").replace(/\s{2,}/g, " ").trim() || raw;
           flow.step = "contact"; bot(t("bkContact")); return;
         }
         if (flow.step === "contact") {
+          if (strongNow() && !STEP_PLAUSIBLE["booking:contact"](raw, q)) return parkAndAnswer(raw, display);
           const digits = raw.replace(/\D/g, "");
           const ph = digits.slice(-10);
           const okP = digits.length >= 10 && /^[6-9]\d{9}$/.test(ph);
@@ -802,8 +905,11 @@
           if (nm.length >= 2) { draft.name = nm; flow.step = "phoneOnly"; bot(lang === "hi" ? "कृपया सही 10 अंकों का मोबाइल नंबर लिखिए।" : "Please write a valid 10-digit mobile number."); return; }
           bot(t("bkContact")); return;
         }
-        if (flow.step === "nameOnly") { draft.name = raw.trim(); finishBooking(); return; }
+        if (flow.step === "nameOnly") {
+          if (strongNow()) return parkAndAnswer(raw, display);
+          draft.name = raw.trim(); finishBooking(); return; }
         if (flow.step === "phoneOnly") {
+          if (!isPhone(raw) && strongNow()) return parkAndAnswer(raw, display);
           if (!isPhone(raw)) { bot(lang === "hi" ? "कृपया सही 10 अंकों का मोबाइल नंबर लिखिए।" : "Please write a valid 10-digit mobile number."); return; }
           draft.phone = raw.replace(/\D/g, "").slice(-10); finishBooking(); return;
         }
@@ -898,12 +1004,33 @@
     }
 
     /* chip shortcuts */
+    if (raw === "RESUME" && parked) { const f = parked; parked = null; flow = f;
+      if (f.id === "booking") bot(f.step === "room" ? t("bkRoom") : f.step === "when" ? t("bkWhen") : t("bkContact"));
+      else if (f.id === "order") { showCartBubble(lang === "hi" ? "कार्ट:" : "Cart:"); setChips(cartChips()); }
+      else if (f.id === "lead") bot(f.step === "name" ? t("leadName") : t("leadPhone"));
+      else bot(t("recAsk"));
+      return; }
     if (raw === "LEAD:start") { startLead(); return; }
     if (raw === "REC:full") { bot(fullMenuMessage()); defaultChips(); return; }
     if (raw === "REC:order") { startOrder(); return; }
     if (raw.startsWith("ROOM:")) { startBooking(); return; }
 
     let intent = detect(raw);
+    if (intent) fallbackStreak = 0;
+    /* v30 follow-up memory: "aur sweet wali?" jaise chhote follow-ups */
+    if (lastDish) {
+      let fu = q.match(/^(?:aur|or|और|then|phir|fir)\s+(.+?)\??$/);
+      let tokens = fu ? fu[1] : (/^(sweet|meethi|मीठी|plain|saada|masala|special|namkeen|गुड़|नमकीन)\s*(wali|wala|one)?\??$/.test(q) ? q : null);
+      if (tokens) {
+        tokens = norm(String(tokens).replace(/\s*(wali|wali|wali\?|one)\??$/, "").trim());
+        if (!tokens) { bot(tabAnswer(lastDish.tab)); return; }
+        const pool = (MENU[lastDish.tab].featured || []).concat(MENU[lastDish.tab].list || []);
+        const hit = pool.find((it) => { const e = norm(it.name.en), h = norm(it.name.hi);
+          return (tokens.length > 2 && (e.includes(tokens) || tokens.includes(e))) || (h && h.includes(tokens)); })
+          || pool.find((it) => norm(it.name.en).split(" ").some((w) => w.length > 3 && tokens.includes(w)));
+        if (hit) { lastDish = { tab: lastDish.tab, item: hit }; bot(menuAnswer([hit])); return; }
+      }
+    }
     const room = findRoom(q);
     const dishes = findDish(q);
     if (dishes.length && intent === "roomprice") intent = "menu"; // "kadai paneer ka rate" → dish ka rate, room ka nahi
@@ -954,7 +1081,16 @@
         startOrder(); return;
       }
       case "vacancy": vacancyAnswer(); return;
-      case "roomprice": case "rooms": bot(roomsAnswer(room)); return;
+      case "roomprice": case "rooms":
+        if (!room && /(pool|swimming|gym|spa|bar|liquor|casino|स्विमिंग|पूल|जिम|बार|शराब)/.test(q)) {
+          bot(lang === "hi"
+            ? "यह सुविधा हमारे यहाँ नहीं है / इसकी पक्की जानकारी मेरे पास नहीं है 🙏 — होटल स्टाफ़ से confirm कीजिए (24×7):"
+            : "We don't list that facility / I don't have verified info on it 🙏 — please confirm with hotel staff (24×7):",
+            actions(raw));
+          setChips([{ label: t("leadStaff"), send: "LEAD:start" }]);
+          return;
+        }
+        bot(roomsAnswer(room)); return;
       case "menu": {
         if (/jain|जैन/.test(q)) { bot((lang === "hi" ? KB.policies.pureVegHi : KB.policies.pureVeg) + "\n" + KB.policies.jain[lang]); return; }
         const nq0 = norm(q);
@@ -962,16 +1098,24 @@
           const e = norm(d.name.en), hh = norm(d.name.hi);
           return (e.length > 2 && nq0.includes(e)) || (hh.length > 1 && nq0.includes(hh));
         });
-        if (exact) { bot(menuAnswer(dishes)); return; }
+        if (exact) { lastDish = { tab: dishTab(exact) || (lastDish && lastDish.tab) || null, item: exact }; bot(menuAnswer(dishes)); return; }
         const tk0 = findTab(q);
-        if (tk0) { bot(tabAnswer(tk0)); return; }
+        if (tk0) { lastDish = { tab: tk0, item: null }; bot(tabAnswer(tk0)); return; }
+        if (dishes.length) lastDish = { tab: dishTab(dishes[0]), item: dishes[0] };
         bot(menuAnswer(dishes.length ? dishes : null)); return;
       }
       case "veg": bot((lang === "hi" ? KB.policies.pureVegHi || KB.policies.pureVeg : KB.policies.pureVeg) + "\n" + KB.policies.jain[lang]); return;
-      case "hours":
+      case "hours": {
+        const wK = /kitchen|rasoi|kitchen timing|रसोई|किचन|खाना कब/.test(q);
+        const wR = /restaurant|resturant|dining|रेस्टोरेंट|भोजन/.test(q);
+        const wD = /front desk|reception|room service|रूम सर्विस|फ्रंट डेस्क|24|hotel|होटल/.test(q);
+        if (wK && !wR && !wD) { bot(lang === "hi" ? `किचन (खाना बनने) का समय: ${KB.hours.restaurantHi}।` : `Kitchen hours: ${KB.hours.restaurant}.`); return; }
+        if (wR && !wK) { bot(lang === "hi" ? `रेस्टोरेंट खुला रहता है: ${KB.hours.restaurantHi}।` : `The restaurant is open: ${KB.hours.restaurant}.`); return; }
+        if (wD && !wR && !wK) { bot(lang === "hi" ? `फ्रंट डेस्क: ${KB.hours.frontDeskHi}। रूम सर्विस: ${KB.hours.roomServiceHi}।` : `Front desk: ${KB.hours.frontDesk}. Room service: ${KB.hours.roomService}.`); return; }
         bot(lang === "hi"
           ? `फ्रंट डेस्क: ${KB.hours.frontDeskHi}। रूम सर्विस: ${KB.hours.roomServiceHi}।\nरेस्टोरेंट/किचन: ${KB.hours.restaurantHi}।`
           : `Front desk: ${KB.hours.frontDesk}. Room service: ${KB.hours.roomService}.\nRestaurant/kitchen: ${KB.hours.restaurant}.`); return;
+      }
       case "location":
         bot((lang === "hi" ? KB.contact.addressHi : KB.contact.address) + "\n📍 " + (lang === "hi" ? "नीचे बटन से सटीक पिन खुलेगा:" : "Exact pin via the button below:"),
           [{ label: lang === "hi" ? "गूगल मैप पर देखें" : "Open in Google Maps", href: KB.contact.mapsListing, wa: true },
@@ -992,14 +1136,36 @@
           [{ label: lang === "hi" ? "गूगल पर रिव्यू लिखें" : "Write a Google review", href: "https://g.page/r/CQ2AiUx4847ZEBE/review", wa: true }]); return;
       case "contact":
         bot((lang === "hi" ? "हमसे संपर्क कीजिए:" : "Reach us:") + `\n📞 ${KB.contact.phonePrimary}\n📞 ${KB.contact.phoneSecondary}\n📧 ${KB.contact.email}`, actions(raw)); return;
+      case "human": {
+        const hasEnq = (draft.cart || []).length > 0 || !!draft.roomName || !!draft.name;
+        bot((lang === "hi"
+          ? "मैं होटल की AI असिस्टेंट हूँ — चैट में लाइव human एजेंट नहीं है। पर स्टाफ़ से तुरंत बात हो सकती है, 24×7:"
+          : "I'm the hotel's AI assistant — there is no live human agent in this chat. But you can reach our staff instantly, 24×7:") +
+          (hasEnq ? (lang === "hi" ? "\nआपकी चल रही एन्क्वायरी की details WhatsApp message में अपने-आप जुड़ जाएँगी।" : "\nYour ongoing enquiry details will be included in the WhatsApp message automatically.") : ""),
+          actions(raw));
+        setChips([{ label: lang === "hi" ? "📞 कॉल करें" : "📞 Call now", href: "tel:+91" + KB.contact.phonePrimaryRaw },
+                  { label: t("waBtn"), href: waLink(raw), wa: true }]);
+        return;
+      }
       default:
         { const tkD = findTab(q); if (tkD) { bot(tabAnswer(tkD)); return; } }
         if (dishes.length) { bot(menuAnswer(dishes)); return; }
         if (room) { bot(roomsAnswer(room)); return; }
         const faq = (KB.faq || []).find((f) => q.includes(norm(f.q)) || q.includes(norm(f.qHi)) || norm(f.q).split(" ").some((w) => w.length > 4 && q.includes(w)));
-        if (faq) { bot(lang === "hi" ? faq.aHi : faq.a); return; }
-        bot(t("fallback"), actions(raw));
-        setChips([{ label: t("leadStaff"), send: "LEAD:start" }]); return;
+        if (faq) { bot(lang === "hi" ? faq.aHi : faq.a); fallbackStreak = 0; return; }
+        fallbackStreak++;
+        if (fallbackStreak === 1) {
+          bot(t("fallback"), actions(raw));
+          setChips([{ label: t("leadStaff"), send: "LEAD:start" }]); return;
+        }
+        bot(lang === "hi"
+          ? "इसकी पक्की जानकारी मेरे पास अभी नहीं है 🙏 — आप होटल स्टाफ़ से confirm कर सकते हैं (24×7)। या नीचे से topic चुनिए:"
+          : "I don't have verified information on that 🙏 — hotel staff can confirm it for you (24×7). Or pick a topic below:",
+          actions(raw));
+        setChips([{ label: lang === "hi" ? "🛏 कमरे और दाम" : "🛏 Rooms & rates", send: "ROOM:start" },
+                  { label: lang === "hi" ? "🍽 मेनू" : "🍽 Menu", send: "CAT:list" },
+                  { label: t("leadStaff"), send: "LEAD:start" }]);
+        return;
     }
   }
 
@@ -1023,5 +1189,5 @@
     if (opened && !msgs.children.length) addMsg("bot", t("greeting"));
   });
 
-  window.SMM_AGENT = { open: openPanel, handle, version: "28" };
+  window.SMM_AGENT = { open: openPanel, handle, version: "30" };
 })();

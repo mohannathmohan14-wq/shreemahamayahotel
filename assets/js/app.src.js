@@ -77,11 +77,19 @@ const I18N = {
   "nav.home": { en: "Home", hi: "होम" },
   "nav.about": { en: "About", hi: "परिचय" },
   "nav.rooms": { en: "Rooms", hi: "कक्ष" },
-  "nav.dining": { en: "Dining", hi: "भोजन" },
+  "nav.dining": { en: "Food Menu", hi: "भोजन" },
   "nav.amenities": { en: "Amenities", hi: "सुविधाएँ" },
   "nav.gallery": { en: "Gallery", hi: "गैलरी" },
   "nav.contact": { en: "Contact", hi: "संपर्क" },
   "nav.book": { en: "Book Now", hi: "बुक करें" },
+  "nav.reviews": { en: "Reviews", hi: "समीक्षाएँ" },
+  "hero.b1": { en: "Book a Room", hi: "कमरा बुक करें" },
+  "hero.b2": { en: "Order Food", hi: "खाना ऑर्डर करें" },
+  "hero.b3": { en: "Call Now", hi: "अभी कॉल करें" },
+  "hero.b4": { en: "Get Directions", hi: "रास्ता देखें" },
+  "hero.s1": { en: "100% Pure Vegetarian", hi: "100% शुद्ध शाकाहारी" },
+  "hero.s2": { en: "24×7 Front Desk & Room Service", hi: "24×7 फ्रंट डेस्क और रूम सर्विस" },
+  "hero.s3": { en: "Pallu, Hanumangarh", hi: "पल्लू, हनुमानगढ़" },
   "about.kicker": { en: "Our Story", hi: "हमारी कहानी" },
   "about.title": { en: "A home on the highway, the Rajasthani way", hi: "हाईवे पर एक घर — राजस्थानी अंदाज़ में" },
   "about.p1": { en: "At the edge of the highway at Pallu, where the desert road runs towards Hanumangarh, stands Shri Maha Maya — a family-run hotel and restaurant built on one simple promise: treat every guest like a guest of the house.", hi: "पल्लू में हाईवे के किनारे, जहाँ रेगिस्तानी राह हनुमानगढ़ की ओर बढ़ती है, श्री महा माया स्थित है — एक पारिवारिक होटल और रेस्टोरेंट, जो एक सरल वचन पर टिका है: हर अतिथि का स्वागत घर के सदस्य जैसा।" },
@@ -104,19 +112,28 @@ const I18N = {
   "rooms.from": { en: "from", hi: "से शुरू" },
   "rooms.note": { en: "Rates vary with season and availability. Call or WhatsApp for today’s best price.", hi: "दाम मौसम और उपलब्धता के अनुसार बदलते हैं। आज के सर्वोत्तम दाम के लिए कॉल या व्हाट्सऐप करें।" },
   "r.standard.n": { en: "Standard AC Room", hi: "स्टैण्डर्ड एसी कमरा" },
-  "r.standard.m": { en: "Queen bed · Sleeps 2", hi: "क्वीन बेड · 2 व्यक्ति" },
+  "r.standard.m": { en: "Queen bed · Sleeps 2–3", hi: "क्वीन बेड · 2–3 व्यक्ति" },
   "r.standard.d": { en: "Simple, spotless and easy on the pocket — a good bed, cool air and a quiet night after a long drive.", hi: "सादा, साफ़ और किफ़ायती — अच्छा बिस्तर, ठंडी हवा और लंबी ड्राइव के बाद चैन की रात।" },
   "r.deluxe.n": { en: "Deluxe AC Room", hi: "डीलक्स एसी कमरा" },
-  "r.deluxe.m": { en: "King bed · Sleeps 2", hi: "किंग बेड · 2 व्यक्ति" },
+  "r.deluxe.m": { en: "King bed · Sleeps 2–3", hi: "किंग बेड · 2–3 व्यक्ति" },
   "r.deluxe.d": { en: "More room to breathe — a writing desk, tea tray, plush bedding and extra care in every corner.", hi: "थोड़ी और राहत — राइटिंग डेस्क, चाय की ट्रे, आरामदायक बिस्तर और हर कोने में अतिरिक्त ध्यान।" },
   "r.family.n": { en: "Family AC Room", hi: "फ़ैमिली एसी कमरा" },
-  "r.family.m": { en: "2 Queen beds · Sleeps 4", hi: "2 क्वीन बेड · 4 व्यक्ति" },
+  "r.family.m": { en: "2 Queen beds · Sleeps 3–4", hi: "2 क्वीन बेड · 3–4 व्यक्ति" },
   "r.family.d": { en: "Two queen beds, space for the children and all the calm a travelling family needs.", hi: "दो क्वीन बेड, बच्चों के लिए जगह और यात्रा करते परिवार को चाहिए पूरी शांति।" },
   "food.kicker": { en: "Our Kitchen", hi: "हमारी रसोई" },
   "food.title": { en: "Pure vegetarian, cooked with pride", hi: "शुद्ध शाकाहारी, गर्व से परोसा गया" },
   "food.lede": { en: "From a full Rajasthani thali to late-night chai and pakoras — everything is made in our own pure-veg kitchen, fresh for every order.", hi: "राजस्थानी थाली से लेकर रात की चाय-पकौड़े तक — सब कुछ हमारी शुद्ध शाकाहारी रसोई में हर ऑर्डर पर ताज़ा बनता है।" },
   "food.badge": { en: "Chef’s Special", hi: "शेफ़ की सिफ़ारिश" },
   "food.half":  { en: "half", hi: "हाफ" },
+  "food.full":  { en: "full", hi: "फुल" },
+  "cart.title": { en: "Your Food Order", hi: "आपका भोजन ऑर्डर" },
+  "cart.view":  { en: "View Cart", hi: "कार्ट देखें" },
+  "cart.empty": { en: "Cart is empty — add items from the menu above.", hi: "कार्ट खाली है — ऊपर मेनू से आइटम जोड़िए।" },
+  "cart.total": { en: "Total", hi: "कुल" },
+  "cart.send":  { en: "Send Order on WhatsApp", hi: "ऑर्डर WhatsApp पर भेजें" },
+  "cart.note":  { en: "WhatsApp will open with your order — press send there. Payment at hotel: Cash or UPI. The hotel confirms on WhatsApp; nothing is charged here.", hi: "WhatsApp खुलेगा — वहाँ send दबाइए। भुगतान होटल पर: नकद या UPI। पुष्टि WhatsApp पर मिलेगी; यहाँ कुछ भी नहीं कटता।" },
+  "cart.popup": { en: "WhatsApp did not open? Tap here to send:", hi: "WhatsApp नहीं खुला? भेजने के लिए यहाँ दबाइए:" },
+  "cart.rm":    { en: "Remove item", hi: "आइटम हटाएँ" },
   "food.note": { en: "All prices include GST. Menu changes with the season — ask our team about today’s specials.", hi: "सभी दाम GST सहित हैं। मेनू मौसम के अनुसार बदलता है — आज के विशेष व्यंजन के बारे में हमारी टीम से पूछें।" },
   "food.fullmenu": { en: "Get the Full Menu on WhatsApp", hi: "पूरा मेनू व्हाट्सऐप पर माँगें" },
   "gallery.kicker": { en: "Moments", hi: "झलकियाँ" },
@@ -160,7 +177,7 @@ const I18N = {
   "testi.meta6": { en: "Google review · Regular guest", hi: "गूगल समीक्षा · नियमित मेहमान" },
   "testi.review": { en: "Write a Review on Google", hi: "गूगल पर समीक्षा लिखें" },
   "testi.review.note": { en: "Your kind words help fellow travellers find us on the highway.", hi: "आपके शब्द दूसरे यात्रियों को हाईवे पर हम तक पहुँचने में मदद करते हैं।" },
-  "testi.rating.lbl": { en: "· 469+ Google reviews", hi: "· 469+ गूगल समीक्षाएँ" },
+  "testi.rating.lbl": { en: "· 469+ JustDial reviews", hi: "· 469+ जस्टडायल समीक्षाएँ" },
   "map.open": { en: "Open in Google Maps", hi: "गूगल मैप्स में खोलें" },
   "map.rate": { en: "Rate Us on Google", hi: "गूगल पर रेटिंग दें" },
   "map.load": { en: "Load Interactive Map", hi: "मैप खोलें" },
@@ -195,6 +212,112 @@ const I18N = {
   "form.err.name": { en: "Please write your name.", hi: "कृपया अपना नाम लिखिए।" },
   "form.err.phone": { en: "Please write a valid 10-digit mobile number.", hi: "कृपया सही 10 अंकों का मोबाइल नंबर लिखिए।" },
   "form.err.dates": { en: "Please choose check-in and check-out dates.", hi: "कृपया चेक-इन और चेक-आउट तारीख़ चुनिए।" },
+  "form.err.order": { en: "Check-out date must be after check-in.", hi: "चेक-आउट तारीख़ चेक-इन के बाद होनी चाहिए।" },
+  "form.err.guests": { en: "Please enter at least 1 guest.", hi: "कृपया कम से कम 1 मेहमान लिखिए।" },
+  "form.err.rooms": { en: "Please enter at least 1 room.", hi: "कृपया कम से कम 1 कमरा लिखिए।" },
+  "faq.kicker": { en: "Good to Know", hi: "ज़रूरी जानकारी" },
+  "faq.title": { en: "Frequently asked questions", hi: "अक्सर पूछे जाने वाले प्रश्न" },
+  "faq.q1": { en: "What are the room prices at Shri Maha Maya Hotel & Restaurant?", hi: "कमरे के दाम क्या हैं?" },
+  "faq.a1": { en: "Standard AC rooms are ₹1,000, Deluxe AC ₹1,200 and Family AC ₹1,400 per room per night. Prices are per room, not per person.", hi: "स्टैण्डर्ड एसी ₹1,000, डीलक्स एसी ₹1,200 और फ़ैमिली एसी ₹1,400 प्रति कमरा प्रति रात। दाम प्रति कमरा हैं, प्रति व्यक्ति नहीं।" },
+  "faq.q2": { en: "What are the check-in and check-out times?", hi: "चेक-इन और चेक-आउट का समय क्या है?" },
+  "faq.a2": { en: "Check-in is possible any time — our front desk is open 24×7. Check-out is at 11:00 AM.", hi: "चेक-इन किसी भी समय संभव है — फ्रंट डेस्क 24×7 खुला है। चेक-आउट सुबह 11:00 बजे है।" },
+  "faq.q3": { en: "Is the restaurant really 100% pure vegetarian?", hi: "क्या रेस्टोरेंट सच में 100% शुद्ध शाकाहारी है?" },
+  "faq.a3": { en: "Yes. Our kitchen is completely pure vegetarian with no eggs. Jain food can be prepared on request.", hi: "हाँ। हमारी रसोई पूर्णतः शाकाहारी है, अंडा नहीं। अनुरोध पर जैन भोजन भी बनता है।" },
+  "faq.q4": { en: "Do you have parking for buses and trucks?", hi: "क्या बसों और ट्रकों की पार्किंग है?" },
+  "faq.a4": { en: "Yes. There is ample parking right off the highway for cars, SUVs, buses and trucks, beside the Indian Oil fuel station.", hi: "हाँ। हाईवे से सटे पर्याप्त पार्किंग है — कार, SUV, बस और ट्रकों के लिए, इंडियन ऑयल फ्यूल स्टेशन के बगल में।" },
+  "faq.q5": { en: "Is Wi-Fi available at the hotel?", hi: "क्या Wi-Fi उपलब्ध है?" },
+  "faq.a5": { en: "Yes, free Wi-Fi is available in rooms, the lobby and the restaurant.", hi: "हाँ, कमरों, लॉबी और रेस्टोरेंट में मुफ़्त Wi-Fi उपलब्ध है।" },
+  "faq.q6": { en: "Is the front desk open at night?", hi: "क्या रात में फ्रंट डेस्क खुला रहता है?" },
+  "faq.a6": { en: "Yes, the front desk and room service run 24×7. The kitchen serves from 6:00 AM to 12:30 AM.", hi: "हाँ, फ्रंट डेस्क और रूम सर्विस 24×7 चलती है। रसोई सुबह 6:00 से रात 12:30 तक।" },
+  "faq.q7": { en: "Where exactly is the hotel located?", hi: "होटल कहाँ है?" },
+  "faq.a7": { en: "We are on the main highway at Pallu, Hanumangarh, Rajasthan 335522, beside the Indian Oil fuel station.", hi: "हम पल्लू, हनुमानगढ़, राजस्थान 335522 में मुख्य हाईवे पर, इंडियन ऑयल फ्यूल स्टेशन के बगल में हैं।" },
+  "faq.q8": { en: "How do I book a room?", hi: "बुकिंग कैसे करें?" },
+  "faq.a8": { en: "Call or WhatsApp us on +91 81073 01306, or send the booking form on this website. An advance of half the room rent or more confirms your booking.", hi: "+91 81073 01306 पर कॉल या WhatsApp कीजिए, या वेबसाइट का बुकिंग फ़ॉर्म भेजिए। आधी दाम या उससे अधिक एडवांस बुकिंग पक्की करती है।" },
+  "faq.q9": { en: "Which cities and routes do travellers come from?", hi: "कौन-से शहरों और रूट से मेहमान आते हैं?" },
+  "faq.a9": { en: "Guests stop with us while travelling between Pallu, Hanumangarh, Sri Ganganagar, Nohar, Bikaner, Bathinda and Sirsa on the highway.", hi: "यात्री पल्लू, हनुमानगढ़, श्री गंगानगर, नोहर, बीकानेर, बठिंडा और सीरसा के बीच हाईवे सफ़र में यहाँ रुकते हैं।" },
+  "faq.q10": { en: "Do you have family rooms?", hi: "क्या फ़ैमिली कमरे हैं?" },
+  "faq.a10": { en: "Yes, the Family AC room sleeps 3–4 guests at ₹1,400 per night. An extra bed can be added for ₹200.", hi: "हाँ, फ़ैमिली एसी कमरे में 3–4 मेहमान रह सकते हैं, ₹1,400 प्रति रात। ₹200 में एक्स्ट्रा बेड मिलता है।" },
+  "faq.q11": { en: "What payment methods do you accept?", hi: "कौन-से भुगतान तरीके स्वीकार हैं?" },
+  "faq.a11": { en: "We accept cash and UPI payments.", hi: "हम नकद और UPI स्वीकार करते हैं।" },
+  "faq.q12": { en: "Are pets allowed at the hotel?", hi: "क्या पालतू जानवर स्वीकार हैं?" },
+  "faq.a12": { en: "Yes, pets are allowed at the hotel.", hi: "हाँ, होटल में पालतू जानवर स्वीकार हैं।" },
+  "cta.rooms.t": { en: "Rooms fill up on holiday and wedding nights — confirm yours in one message.", hi: "छुट्टी और शादी की रातों में कमरे जल्दी भर जाते हैं — एक मैसेज में अपना कमरा पक्का कीजिए।" },
+  "cta.book": { en: "Book Your Room", hi: "कमरा बुक कीजिए" },
+  "cta.wa": { en: "Ask on WhatsApp", hi: "WhatsApp पर पूछिए" },
+  "cta.food.t": { en: "Hungry after the long drive? Order your thali or parcel in one tap.", hi: "लंबे सफ़र के बाद भूख लगी है? एक टैप में थाली या पार्सल ऑर्डर कीजिए।" },
+  "cta.food.b": { en: "Order Food on WhatsApp", hi: "WhatsApp पर खाना ऑर्डर करें" },
+  "cta.call": { en: "Call the Kitchen", hi: "रसोई को कॉल करें" },
+  "bar.call": { en: "Call", hi: "कॉल" },
+  "bar.wa": { en: "WhatsApp", hi: "व्हाट्सएप" },
+  "bar.book": { en: "Book Now", hi: "बुक करें" },
+  "footer.pg1": { en: "Rooms & Rates Guide", hi: "कमरे और दाम गाइड" },
+  "footer.pg2": { en: "Restaurant & Full Menu", hi: "रेस्टोरेंट और पूरा मेनू" },
+  "footer.pg3": { en: "Location & Directions", hi: "लोकेशन और दिशा-निर्देश" },
+  /* PAGE-I18N-START (build-pages.py) */
+  "pg.r.h1": { en: "AC Rooms in Pallu — Standard, Deluxe & Family at Our Pure Veg Hotel", hi: "पल्लू में एसी कमरे — हमारे शुद्ध शाकाहारी होटल में स्टैण्डर्ड, डीलक्स और फ़ैमिली" },
+  "pg.r.lede": { en: "Three simple room types and one honest promise: cool air, hot water, a quiet night and pure-veg room service at any hour of the day or night.", hi: "तीन सरल कमरे और एक साफ़ वादा: ठंडी हवा, गरम पानी, शांत रात और किसी भी समय शुद्ध शाकाहारी रूम सर्विस।" },
+  "pg.r.h2a": { en: "Room types and rates", hi: "कमरे के प्रकार और दाम" },
+  "pg.r.p1": { en: "Shri Maha Maya Hotel & Restaurant has ten air-conditioned guest rooms in three types. Every rate is per room per night, not per person, so a couple pays the same as a solo traveller. Booking is simple: call or WhatsApp us, pay an advance of half the room rent or more, and your room is held for you.", hi: "श्री महा माया होटल एण्ड रेस्टोरेंट में तीन प्रकार के दस एसी कमरे हैं। हर दाम प्रति कमरा प्रति रात है, प्रति व्यक्ति नहीं — यानी युगल और अकेले यात्री का दाम samaan। बुकिंग आसान है: कॉल या WhatsApp कीजिए, आधी दाम या उससे अधिक एडवांस दीजिए, और कमरा आपके नाम रहता है।" },
+  "pg.r.h3a": { en: "Standard AC Room — ₹1,000 per night", hi: "स्टैण्डर्ड एसी कमरा — ₹1,000 प्रति रात" },
+  "pg.r.p2": { en: "Simple, spotless and easy on the pocket. A comfortable queen bed, working AC, attached bathroom with geyser and room service on call. Sleeps 2–3 guests — the right pick for solo travellers, couples and pilgrims who want a good night without extra frills.", hi: "सरल, साफ़ और बजट के अनुकूल। आरामदायक क्वीन बेड, चलता एसी, गीज़र वाला अटैच्ड बाथरूम और कॉल पर रूम सर्विस। 2–3 मेहमान — अकेले यात्रियों, युगलों और श्रद्धालुओं के लिए सही।" },
+  "pg.r.h3b": { en: "Deluxe AC Room — ₹1,200 per night", hi: "डीलक्स एसी कमरा — ₹1,200 प्रति रात" },
+  "pg.r.p3": { en: "A little more space and light, with a private balcony to step out onto after a long drive. Same queen bed, attached bath, geyser and 24×7 room service. Sleeps 2–3 guests — couples on a road trip usually pick this one.", hi: "थोड़ी ज़्यादा जगह और रोशनी, तथा लंबे सफ़र के बाद निकलने के लिए निजी बालकनी। वही क्वीन बेड, अटैच्ड बाथ, गीज़र और 24×7 रूम सर्विस। 2–3 मेहमान — रोड ट्रिप वाले युगल इसे चुनते हैं।" },
+  "pg.r.h3c": { en: "Family AC Room — ₹1,400 per night", hi: "फ़ैमिली एसी कमरा — ₹1,400 प्रति रात" },
+  "pg.r.p4": { en: "Our largest room, made for families: two beds, a table and chairs, and space for 3–4 guests. An extra bed can be added for ₹200 per night. Attached bathroom, geyser, AC and round-the-clock room service included.", hi: "हमारा सबसे बड़ा कमरा, परिवारों के लिए: दो बिस्तर, मेज़-कुर्सियाँ और 3–4 मेहमानों की जगह। ₹200 प्रति रात में एक्स्ट्रा बेड। अटैच्ड बाथरूम, गीज़र, एसी और चौबीसों घंटे रूम सर्विस शामिल।" },
+  "pg.r.h2b": { en: "What every room includes", hi: "हर कमरे में क्या-क्या है" },
+  "pg.r.l1": { en: "Air conditioning and a comfortable bed with clean linen", hi: "एयर कंडीशनिंग और साफ़ चादर के साथ आरामदायक बिस्तर" },
+  "pg.r.l2": { en: "Attached bathroom with geyser (hot water at any hour)", hi: "गीज़र वाला अटैक्ड बाथरूम (किसी भी समय गरम पानी)" },
+  "pg.r.l3": { en: "24×7 room service from our pure-veg kitchen", hi: "हमारी शुद्ध शाकाहारी रसोई से 24×7 रूम सर्विस" },
+  "pg.r.l4": { en: "Free Wi-Fi in rooms, lobby and restaurant", hi: "कमरों, लॉबी और रेस्टोरेंट में मुफ़्त Wi-Fi" },
+  "pg.r.l5": { en: "CCTV-monitored premises and secure parking beside the hotel", hi: "CCTV निगरानी वाला परिसर और होटल के बगल में सुरक्षित पार्किंग" },
+  "pg.r.l6": { en: "Balcony in Deluxe; table-chairs and two beds in Family", hi: "डीलक्स में बालकनी; फ़ैमिली में मेज़-कुर्सियाँ और दो बिस्तर" },
+  "pg.r.h2c": { en: "Check-in, payment and house rules", hi: "चेक-इन, भुगतान और नियम" },
+  "pg.r.p5": { en: "Check-in is possible at any time because the front desk never closes; check-out is at 11:00 AM. Please carry a government photo ID (Aadhaar, driving licence or voter ID) for every booking. An advance of half the room rent or more confirms your reservation; cancellations are fully refunded only within 20–30 minutes of booking.", hi: "फ्रंट डेस्क कभी बंद नहीं होता, इसलिए चेक-इन किसी भी समय संभव है; चेक-आउट सुबह 11:00 बजे है। हर बुकिंग के लिए सरकारी फोटो आईडी (आधार, ड्राइविंग लाइसेंस या वोटर आईडी) लाइए। आधी दाम या उससे अधिक एडवांस बुकिंग पक्की करती है; cancellation पर full refund केवल बुकिंग के 20–30 मिनट के भीतर।" },
+  "pg.r.p6": { en: "We accept cash and UPI. Pets are welcome at the hotel. Please note we do not provide driver or staff accommodation, and breakfast is not included in room rates — though the kitchen is always a short call away.", hi: "हम नकद और UPI स्वीकार करते हैं। पालतू जानवर स्वीकार हैं। कृपया ध्यान दें: ड्राइवर/स्टाफ़ ठहरने की व्यवस्था नहीं है, और नाश्ता कमरे के दाम में शामिल नहीं — हालाँकि रसोई बस एक कॉल दूर है।" },
+  "pg.r.h2d": { en: "Which room should you pick?", hi: "कौन-सा कमरा चुनें?" },
+  "pg.r.p7": { en: "Travelling solo or as a couple on a budget, the Standard AC room covers everything you need. Want a balcony and a little more room to breathe after hours on the highway, choose Deluxe. With children or a small group of three to four, the Family AC room with two beds and a sitting table is the comfortable choice — and the pure-veg thali is never more than a phone call away.", hi: "अकेले या बजट में युगल हों तो स्टैण्डर्ड एसी काफी है। हाईवे के घंटों बाद बालकनी और थोड़ी जगह चाहिए तो डीलक्स लीजिए। बच्चों या 3–4 लोगों के साथ फ़ैमिली एसी कमरा दो बिस्तर और बैठक की मेज़ के साथ आरामदायक है — और शुद्ध शाकाहारी थाली बस एक कॉल दूर।" },
+  "pg.e.h1": { en: "Pure Veg Restaurant & Rajasthani Thali on the Highway at Pallu", hi: "पल्लू में हाईवे पर शुद्ध शाकाहारी रेस्टोरेंट और राजस्थानी थाली" },
+  "pg.e.lede": { en: "A 100% vegetarian kitchen that never sleeps late-night: thali, tawa rotis, kadhi, pakoras and highway-style chai, made fresh for every order.", hi: "एक 100% शाकाहारी रसोई जो देर रात तक जागती है: थाली, तवा रोटी, कढ़ी, पकौड़े और हाईवे वाली चाय — हर ऑर्डर पर ताज़ा।" },
+  "pg.e.h2a": { en: "A 100% pure-vegetarian kitchen", hi: "100% शुद्ध शाकाहारी रसोई" },
+  "pg.e.p1": { en: "Shri Maha Maya is a pure-vegetarian hotel and restaurant on the highway at Pallu, Hanumangarh. No eggs, no compromises: flour from the local mill, desi ghee, and spices ground in our own kitchen. Jain food can be prepared on request, and every dish is cooked fresh when you order it.", hi: "श्री महा माया पल्लू, हनुमानगढ़ में हाईवे पर स्थित शुद्ध शाकाहारी होटल और रेस्टोरेंट है। न अंडा, न समझौता: स्थानीय चक्की का आटा, देसी घी और अपनी रसोई में पिसे मसाले। अनुरोध पर जैन भोजन बनता है, और हर व्यंजन ऑर्डर पर ताज़ा बनता है।" },
+  "pg.e.p2": { en: "Families, truckers, pilgrims and road-trippers all eat at the same tables here — that is the point of a highway hotel. The dining hall is simple, clean and quick, and parcel orders are packed hot for the road ahead. We do not offer home delivery; takeaway and parcel are always available.", hi: "परिवार, ट्रक चालक, श्रद्धालु और रोड-ट्रिपर — सब यहाँ एक ही मेज़ों पर खाते हैं। डाइनिंग हॉल सरल, साफ़ और तेज़ है, और पार्सल गरम पैक होते हैं। होम डिलीवरी नहीं है; टेकअवे और पार्सल हमेशा उपलब्ध।" },
+  "pg.e.h2b": { en: "The Rajasthani thali", hi: "राजस्थानी थाली" },
+  "pg.e.p3": { en: "Dal, sabji, roti, dahi and salad — everything on one platter. Our thali at ₹140 is the most-ordered plate in the house: seasonal sabji, dal tempered with ghee and cumin, soft tawa or tandoori rotis, cool dahi and a fresh salad. Ask for a half portion of paneer or masala dishes if you are travelling light.", hi: "दाल, सब्ज़ी, रोटी, दही और सलाद — सब कुछ एक थाली में। ₹140 की हमारी थाली घर की सबसे ऑर्डर की जाने वाली प्लेट है: मौसमी सब्ज़ी, घी-जीरे की तड़के वाली दाल, नरम तवा या तंदूरी रोटी, ठंडा दही और ताज़ा सलाद। हल्का खाना हो तो पनीर या मसाला व्यंजनों की हाफ पortion पूछिए।" },
+  "pg.e.h2c": { en: "Full menu — twelve categories", hi: "पूरा मेनू — बारह श्रेणियाँ" },
+  "pg.e.p4": { en: "Paneer, masala, dal, dahi-raita, roti, rice, Mahamaya specials, beverages, salad, parantha, fast food and papad — seventy-one dishes in all, each priced per plate. Tap a category below; half portions are available on paneer, masala, dal, rice, specials and fast food items.", hi: "पनीर, मसाला, दाल, दही-रायता, रोटी, चावल, महामाया स्पेशल, पेय, सलाद, परांठा, फास्ट फूड और पापड़ — कुल 71 व्यंजन, हर एक का दाम प्रति प्लेट। नीचे श्रेणी टैप कीजिए; पनीर, मसाला, दाल, चावल, स्पेशल और फास्ट फूड में हाफ पortion मिलती है।" },
+  "pg.e.h2d": { en: "Kitchen hours, chai and late-night orders", hi: "रसोई का समय, चाय और देर रात ऑर्डर" },
+  "pg.e.p5": { en: "The kitchen serves from 6:00 AM to 12:30 AM every day, and room service runs 24×7 for hotel guests. Early departures get 5 AM chai on request; late arrivals get masala maggi, pakoras or a full meal before the road resumes. For parcels, call ahead and your order is packed hot by the time you reach the counter.", hi: "रसोई हर दिन सुबह 6:00 से रात 12:30 तक चलती है, और होटल मेहमानों के लिए रूम सर्विस 24×7। जल्दी निकलने वालों को अनुरोध पर सुबह 5 बजे चाय; देर से पहुँचने वालों को मसाला मैगी, पकौड़े या पूरा भोजन। पार्सल के लिए पहले कॉल कीजिए — काउंटर पहुँचते ही ऑर्डर गरम पैक मिलेगा।" },
+  "pg.l.h1": { en: "Highway Hotel at Pallu — Beside the Indian Oil Fuel Station, Hanumangarh", hi: "पल्लू में हाईवे होटल — इंडियन ऑयल फ्यूल स्टेशन के बगल में, हनुमानगढ़" },
+  "pg.l.lede": { en: "A natural halt on the highway: fuel up next door, eat a hot thali across the counter, and sleep in a cool, quiet room a few steps away.", hi: "हाईवे पर स्वाभाविक पड़ाव: बगल में ईंधन, काउंटर पर गरम थाली, और कुछ कदम दूर ठंडा, शांत कमरा।" },
+  "pg.l.h2a": { en: "Exact address and landmark", hi: "पूरा पता और पहचान" },
+  "pg.l.p1": { en: "Shri Maha Maya Hotel & Restaurant stands on the main highway at Pallu, Hanumangarh district, Rajasthan 335522, directly beside the Indian Oil fuel station. If you can see the fuel station, you have already seen our signboard. Ample parking for cars, SUVs, buses and trucks sits right off the highway.", hi: "श्री महा माया होटल एण्ड रेस्टोरेंट राजस्थान 335522, ज़िला हनुमानगढ़ के पल्लू में मुख्य हाईवे पर, इंडियन ऑयल फ्यूल स्टेशन के ठीक बगल में है। फ्यूल स्टेशन दिखते ही हमारा बोर्ड भी दिख जाएगा। कार, SUV, बस और ट्रकों के लिए पर्याप्त पार्किंग हाईवे से सटी है।" },
+  "pg.l.h2b": { en: "Serving travellers from", hi: "किन शहरों के यात्रियों के लिए" },
+  "pg.l.p2": { en: "Travellers across this belt of Rajasthan make Shri Maha Maya their regular halt. Approximate road distances from the hotel:", hi: "राजस्थान के इस क्षेत्र के यात्री श्री महा माया को अपना नियमित पड़ाव मानते हैं। होटल से अनुमानित सड़क दूरियाँ:" },
+  "pg.l.c1": { en: "Rawatsar — approx. 40 km", hi: "रॉवतसर — लगभग 40 किमी" },
+  "pg.l.c2": { en: "Sardarshahar — approx. 60 km", hi: "सरदारशहर — लगभग 60 किमी" },
+  "pg.l.c3": { en: "Nohar — approx. 70 km", hi: "नोहर — लगभग 70 किमी" },
+  "pg.l.c4": { en: "Hanumangarh — approx. 80 km", hi: "हनुमानगढ़ — लगभग 80 किमी" },
+  "pg.l.c5": { en: "Bikaner — approx. 150 km", hi: "बीकानेर — लगभग 150 किमी" },
+  "pg.l.c6": { en: "Salasar — approx. 165 km", hi: "सालासर — लगभग 165 किमी" },
+  "pg.l.c7": { en: "Khatu Shyam — approx. 260 km", hi: "खटू श्याम — लगभग 260 किमी" },
+  "pg.l.h2c": { en: "On the highway route", hi: "हाईवे रूट पर" },
+  "pg.l.p3": { en: "The hotel sits on the busy highway corridor that links Bikaner and Hanumangarh towards the Sri Ganganagar side, with traffic from the Bathinda and Sirsa direction joining the same stretch. That makes it an easy, well-lit stop: no narrow lanes, no U-turns — turn in beside the fuel station and you are parked.", hi: "होटल उस व्यस्त हाईवे कॉरिडोर पर है जो बीकानेर और हनुमानगढ़ को श्री गंगानगर की ओर जोड़ता है, और बठिंडा-सीरसा दिशा का ट्रैफ़िक भी इसी खंड पर मिलता है। इसलिए पड़ाव आसान और रोशन है: न तंग गलियाँ, न यू-टर्न — फ्यूल स्टेशन के बगल से मुड़िए और आप पार्क।" },
+  "pg.l.h2d": { en: "Map, directions and reviews", hi: "नक्शा, दिशा-निर्देश और समीक्षाएँ" },
+  "pg.l.h2e": { en: "Parking, fuel and traveller basics", hi: "पार्किंग, ईंधन और यात्री सुविधाएँ" },
+  "pg.l.p5": { en: "Fuel next door, ample parking beside the hotel, clean washrooms and a pure-veg kitchen open till 12:30 AM: the small things that matter on a long drive are all handled in one stop. Bus and truck crews can park overnight beside the hotel and request 5 AM chai before an early departure.", hi: "बगल में ईंधन, होटल के साथ पर्याप्त पार्किंग, साफ़ वॉशरूम और रात 12:30 तक खुली शुद्ध शाकाहारी रसोई: लंबे सफ़र की छोटी-बड़ी ज़रूरतें एक ही पड़ाव पर पूरी। बस और ट्रक चालक रात भर होटल के बगल में पार्क कर सकते हैं और तड़के निकलने से पहले 5 बजे की चाय पा सकते हैं।" },
+  "pg.l.p4": { en: "Use the map below for turn-by-turn navigation, open our Google Maps listing to save the place, or read and write reviews on our Google profile. Coordinates for GPS devices: 28.938974, 74.216543.", hi: "नीचे के नक्शे से बारी-बारी नेविगेशन पाइए, गूगल मैप्स लिस्टिंग खोलकर जगह सेव कीजिए, या गूगल प्रोफ़ाइल पर समीक्षाएँ पढ़िए-लिखिए। GPS उपकरणों के लिए निर्देशांक: 28.938974, 74.216543।" },
+  "pg.c.h1": { en: "Contact Shri Maha Maya Hotel & Restaurant — Call, WhatsApp or Booking Form", hi: "संपर्क करें — कॉल, व्हाट्सएप या बुकिंग फ़ॉर्म" },
+  "pg.c.lede": { en: "We reply within minutes on WhatsApp and phone, day or night. The front desk is staffed 24×7, so there is always a human at the other end.", hi: "हम व्हाट्सएप और फ़ोन पर मिनटों में जवाब देते हैं, दिन हो या रात। फ्रंट डेस्क 24×7 है, इसलिए हमेशा कोई न कोई मौजूद है।" },
+  "pg.c.h2a": { en: "Phone, WhatsApp and email", hi: "फ़ोन, व्हाट्सएप और ईमेल" },
+  "pg.c.p1": { en: "Call the front desk on +91 81073 01306 (also WhatsApp) or +91 96604 01306 at any hour. For written enquiries, email shreemahamayahotel@gmail.com. For room availability, food orders or parcel requests, WhatsApp is fastest — one message and we confirm.", hi: "फ्रंट डेस्क को किसी भी समय +91 81073 01306 (व्हाट्सएप भी) या +91 96604 01306 पर कॉल कीजिए। लिखित पूछताछ के लिए shreemahamayahotel@gmail.com। कमरे की उपलब्धता, खाना या पार्सल के लिए व्हाट्सएप सबसे तेज़ — एक मैसेज, और हम पुष्टि करते हैं।" },
+  "pg.c.h2b": { en: "Booking enquiry form", hi: "बुकिंग पूछताछ फ़ॉर्म" },
+  "pg.c.p2": { en: "Fill the form below with your dates, guests and room preference. On submit it validates your details and opens a pre-filled WhatsApp message to the hotel, so your enquiry reaches us instantly with everything we need to confirm your stay.", hi: "नीचे फ़ॉर्म में तारीख़ें, मेहमान और कमरे की पसंद भरिए। भेजते ही फ़ॉर्म विवरण जाँचता है और होटल को एक पूर्व-भरा व्हाट्सएप संदेश खोलता है, जिससे आपकी पूछताछ तुरंत हम तक पहुँचती है।" },
+  "pg.c.h2c": { en: "Front desk and kitchen hours", hi: "फ्रंट डेस्क और रसोई का समय" },
+  "pg.c.p3": { en: "Front desk and room service: 24×7, all days. Restaurant kitchen: 6:00 AM to 12:30 AM daily. Check-in any time; check-out 11:00 AM. Early chai at 5 AM can be arranged the night before — just tell the desk.", hi: "फ्रंट डेस्क और रूम सर्विस: 24×7, हर दिन। रेस्टोरेंट रसोई: सुबह 6:00 से रात 12:30 तक। चेक-इन किसी भी समय; चेक-आउट 11:00 AM। सुबह 5 बजे चाय एक रात पहले बता देने पर व्यवस्थित हो जाती है।" },
+  "pg.c.h2d": { en: "Frequently asked questions", hi: "अक्सर पूछे जाने वाले प्रश्न" },
+  "cta.call2": { en: "Call the Hotel", hi: "होटल को कॉल करें" },
+  /* PAGE-I18N-END */
+  "footer.pg4": { en: "Contact & FAQ", hi: "संपर्क और प्रश्न-उत्तर" },
   "form.popup": { en: "WhatsApp did not open? Tap here to send your enquiry:", hi: "व्हाट्सऐप नहीं खुला? यहाँ दबाकर enquiry भेजिए:" },
   "form.privacy": { en: "Your details are used only to reply to this enquiry and are never sold or shared.", hi: "आपकी जानकारी केवल इस enquiry का जवाब देने के लिए उपयोग होती है — बेची या साझा नहीं की जाती।" },
   "form.note": { en: "Prefer to talk? Call " + CONFIG.phoneDisplay + " — we speak Hindi, English and Punjabi.", hi: "बात करना चाहें? " + CONFIG.phoneDisplay + " पर कॉल करें — हम हिंदी, अंग्रेज़ी और पंजाबी बोलते हैं।" },
@@ -202,7 +325,7 @@ const I18N = {
   "footer.explore": { en: "Explore", hi: "जानें" },
   "footer.contact": { en: "Contact", hi: "संपर्क" },
   "footer.hours": { en: "Hours", hi: "समय" },
-  "footer.h1": { en: "Restaurant: 7:00 am – 11:00 pm", hi: "रेस्टोरेंट: सुबह 7 – रात 11" },
+  "footer.h1": { en: "Restaurant: 6:00 am – 12:30 am", hi: "रेस्टोरेंट: सुबह 6:00 – रात 12:30" },
   "footer.h2": { en: "Room service: 24 × 7", hi: "रूम सर्विस: 24 × 7" },
   "footer.h3": { en: "Front desk: 24 × 7", hi: "फ़्रंट डेस्क: 24 × 7" },
   "footer.rights": { en: "© 2026 Shri Maha Maya Hotel & Restaurant. All rights reserved.", hi: "© 2026 श्री महा माया होटल एण्ड रेस्टोरेंट। सर्वाधिकार सुरक्षित।" },
@@ -286,15 +409,16 @@ document.querySelectorAll("main section[id]").forEach((s) => secObs.observe(s));
 const slides = [...document.querySelectorAll(".hero-slide")];
 const dotsWrap = document.getElementById("hero-dots");
 let cur = 0, heroTimer;
-slides.forEach((_, i) => {
+if (dotsWrap) slides.forEach((_, i) => {
   const b = document.createElement("button");
   b.type = "button";
   b.setAttribute("aria-label", "Slide " + (i + 1));
   b.addEventListener("click", () => goSlide(i));
   dotsWrap.appendChild(b);
 });
-const dots = [...dotsWrap.children];
+const dots = dotsWrap ? [...dotsWrap.children] : [];
 function goSlide(i) {
+  if (!slides.length) return;   /* static pages par slider nahi */
   cur = (i + slides.length) % slides.length;
   if (slides[cur] && slides[cur].querySelector("img[data-src]")) hydrateHeroSlides();  /* slide dikhne se pehle image ready */
   slides.forEach((s, j) => s.classList.toggle("active", j === cur));
@@ -328,11 +452,15 @@ function startHeroHydrate() {
 if (document.readyState === "complete") { startHeroHydrate(); }
 else { window.addEventListener("load", startHeroHydrate, { once: true }); }
 setTimeout(hydrateHeroSlides, 8000);   /* hard safety: 8s tak kuch bhi ho, slides kabhi khali na rahein */
-document.getElementById("hero-prev").addEventListener("click", () => { goSlide(cur - 1); heroAuto(); });
-document.getElementById("hero-next").addEventListener("click", () => { goSlide(cur + 1); heroAuto(); });
-goSlide(0); heroAuto();
-window.addEventListener("load", () => document.querySelector(".hero").classList.add("loaded"));
-setTimeout(() => document.querySelector(".hero").classList.add("loaded"), 600); // safety
+const hPrev = document.getElementById("hero-prev"), hNext = document.getElementById("hero-next");
+if (hPrev) hPrev.addEventListener("click", () => { goSlide(cur - 1); heroAuto(); });
+if (hNext) hNext.addEventListener("click", () => { goSlide(cur + 1); heroAuto(); });
+if (slides.length) { goSlide(0); heroAuto(); }
+const heroSecEl = document.querySelector(".hero");   /* subpages par .hero nahi hota — guard zaroori */
+if (heroSecEl) {
+  window.addEventListener("load", () => heroSecEl.classList.add("loaded"));
+  setTimeout(() => heroSecEl.classList.add("loaded"), 600); // safety
+}
 
 /* ---------- Reveal on scroll ---------- */
 const revObs = new IntersectionObserver((entries) => {
@@ -419,39 +547,20 @@ function renderMenu() {
     panel.setAttribute("aria-labelledby", "tab-btn-" + id);
     panel.tabIndex = 0;
 
-    const halfTag = (tb, d) => {
-      if (!tb.halfExtra) return "";
-      const hp = Math.round(Number(String(d.price).replace(/\D/g, "")) / 2) + tb.halfExtra;
-      return `<small class="pr-half"> / ${t(I18N["food.half"])} ₹${hp}</small>`;
-    };
-    if (tab.featured && tab.featured.length) {
-      const feat = document.createElement("div");
-      feat.className = "food-featured";
-      tab.featured.forEach((d) => {
-        const card = document.createElement("article");
-        card.className = "dish";
-        const badge = d.badge ? '<span class="dish-badge">' + t(I18N["food.badge"]) + '</span>' : "";
-        card.innerHTML = `
-          <div class="dish-img">
-            <div class="dish-ph" data-icon="utensils"></div>
-            ${d.img ? `<img src="${d.img}" alt="${t(d.name).replace(/"/g, "&quot;")}" loading="lazy" decoding="async" onerror="this.remove()">` : ""}
-            ${badge}
-          </div>
-          <div class="dish-body">
-            <div class="row"><h3>${t(d.name)}</h3><span class="price">${d.price}${halfTag(tab, d)}</span></div>
-            ${d.desc ? `<p>${t(d.desc)}</p>` : ""}
-          </div>`;
-        feat.appendChild(card);
-      });
-      panel.appendChild(feat);
-    }
-
-    if (tab.list && tab.list.length) {
+    const priceNum = (pp) => Number(String(pp).replace(/\D/g, ""));
+    const halfPrice = (tb, d) => (d.half != null && priceNum(d.half) > 0 ? priceNum(d.half) : Math.round(priceNum(d.price) / 2) + tb.halfExtra);
+    const halfTag = (tb, d) => (tb.halfExtra ? `<small class="pr-half"> / ${t(I18N["food.half"])} ₹${halfPrice(tb, d)}</small>` : "");
+    const escA = (s) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+    const pillBtn = (d, size, pr) => `<button type="button" class="add-pill${size === "half" ? " half" : ""}" data-en="${escA(d.name.en)}" data-hi="${escA(d.name.hi || d.name.en)}" data-size="${size}" data-price="${pr}" aria-label="${t(d.name)} — ${size} ₹${pr}"><span data-icon="check"></span>${size === "half" ? t(I18N["food.half"]) : t(I18N["food.full"])} ₹${pr}</button>`;
+    const acts = (tb, d) => `<span class="li-acts">${pillBtn(d, "full", priceNum(d.price))}${tb.halfExtra ? pillBtn(d, "half", halfPrice(tb, d)) : ""}</span>`;
+    const rows = (tab.featured || []).concat(tab.list || []);   /* v32.8: sab items ek jaisi compact rows me */
+    if (rows.length) {
       const ul = document.createElement("ul");
       ul.className = "menu-list";
-      tab.list.forEach((it) => {
+      rows.forEach((it) => {
         const li = document.createElement("li");
-        li.innerHTML = `<span class="nm"><i class="veg-dot"></i>${t(it.name)}</span><span class="dots"></span><span class="pr">${it.price}${halfTag(tab, it)}</span>`;
+        const chip = it.badge ? `<span class="chef-chip">${t(I18N["food.badge"])}</span>` : "";
+        li.innerHTML = `<span class="nm"><i class="veg-dot"></i>${t(it.name)}${chip}</span><span class="dots"></span><span class="pr">${it.price}${halfTag(tab, it)}</span>${acts(tab, it)}`;
         if (it.img) {
           const th = document.createElement("img");
           th.className = "menu-thumb";
@@ -477,6 +586,130 @@ if (menuTabsWrap) {
     renderMenu();
   });
 }
+
+/* ---------- Food cart (v32.6): menu pill → cart → naam+number ke saath WhatsApp ---------- */
+const CART_KEY = "mm-cart";
+let cart = (() => { try { const c = JSON.parse(localStorage.getItem(CART_KEY) || "[]"); return Array.isArray(c) ? c : []; } catch (e) { return []; } })();
+const cartSave = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} };
+const cartTotal = () => cart.reduce((s, it) => s + it.price * it.qty, 0);
+const cartCount = () => cart.reduce((s, it) => s + it.qty, 0);
+function cartAdd(en, hi, size, price) {
+  const found = cart.find((it) => it.en === en && it.size === size);
+  if (found) { found.qty += 1; } else { cart.push({ en: en, hi: hi, size: size, price: Number(price), qty: 1 }); }
+  cartSave(); renderCartBar(true); renderCartSheet();
+  gaTrack("add_food_cart", { item: en, size: size });
+}
+function cartStep(en, size, d) {
+  const it = cart.find((x) => x.en === en && x.size === size);
+  if (!it) return;
+  it.qty += d;
+  if (it.qty <= 0) cart = cart.filter((x) => x !== it);
+  cartSave(); renderCartBar(false); renderCartSheet();
+}
+function cartRemove(en, size) { cart = cart.filter((x) => !(x.en === en && x.size === size)); cartSave(); renderCartBar(false); renderCartSheet(); }
+function cartMsg(name, phone) {
+  const L = [];
+  L.push("🍽️ FOOD ORDER — Shri Maha Maya Hotel & Restaurant, Pallu");
+  L.push("👤 " + name);
+  L.push("📞 " + phone);
+  L.push("------------------------------");
+  cart.forEach((it, i) => {
+    L.push((i + 1) + ") " + it.en + (it.hi && it.hi !== it.en ? " / " + it.hi : "") + " (" + (it.size === "half" ? "Half" : "Full") + ") x" + it.qty + " = ₹" + (it.price * it.qty));
+  });
+  L.push("------------------------------");
+  L.push("TOTAL: ₹" + cartTotal());
+  L.push("Payment at hotel: Cash / UPI. Please confirm on WhatsApp.");
+  return L.join("\n");
+}
+function renderCartBar(pulse) {
+  const bar = document.getElementById("cart-bar");
+  if (!bar) return;
+  const n = cartCount();
+  bar.classList.toggle("hidden", n === 0 || !menuInView);
+  const txt = document.getElementById("cart-bar-txt");
+  if (txt) txt.textContent = n + " · ₹" + cartTotal() + " — " + t(I18N["cart.view"]);
+  if (pulse) { bar.classList.remove("pulse"); void bar.offsetWidth; bar.classList.add("pulse"); }
+}
+/* Cart bar sirf menu section (#dining) dikhte hi dikhe — section se bahar scroll karo to chhup jaye */
+let menuInView = false;
+const menuSecEl = menuTabsWrap && typeof menuTabsWrap.closest === "function" ? menuTabsWrap.closest("section") : null;
+if (menuSecEl) {
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver((es) => { menuInView = es[es.length - 1].isIntersecting; renderCartBar(false); }, { threshold: 0 }).observe(menuSecEl);
+  } else { menuInView = true; }
+}
+function renderCartSheet() {
+  const wrap = document.getElementById("cart-items");
+  if (!wrap) return;
+  if (!cart.length) { wrap.innerHTML = `<p class="cart-empty">${t(I18N["cart.empty"])}</p>`; }
+  else {
+    wrap.innerHTML = cart.map((it) => `
+      <div class="ci">
+        <span class="ci-n">${lang === "hi" ? it.hi : it.en}<small> · ${it.size === "half" ? t(I18N["food.half"]) : t(I18N["food.full"])} ₹${it.price}</small></span>
+        <span class="ci-st"><button type="button" data-step="-1" data-en="${it.en.replace(/"/g, "&quot;")}" data-size="${it.size}" aria-label="−1">−</button><b>${it.qty}</b><button type="button" data-step="1" data-en="${it.en.replace(/"/g, "&quot;")}" data-size="${it.size}" aria-label="+1">+</button></span>
+        <b class="ci-t">₹${it.price * it.qty}</b>
+        <button type="button" class="ci-rm" data-rm-en="${it.en.replace(/"/g, "&quot;")}" data-rm-size="${it.size}" data-icon="close" aria-label="${t(I18N["cart.rm"])}"></button>
+      </div>`).join("");
+  }
+  const tot = document.getElementById("cart-total");
+  if (tot) tot.textContent = "₹" + cartTotal();
+  injectIcons(wrap);
+}
+function openCart() { const w = document.getElementById("cart-wrap"); if (!w) return; w.classList.remove("hidden"); document.body.style.overflow = "hidden"; renderCartSheet(); const c = document.getElementById("cart-close"); if (c) c.focus(); }
+function closeCart() { const w = document.getElementById("cart-wrap"); if (!w) return; w.classList.add("hidden"); document.body.style.overflow = ""; }
+(function initCartUI() {
+  const host = document.createElement("div");
+  host.innerHTML = `
+  <button type="button" class="cart-bar hidden" id="cart-bar" aria-haspopup="dialog"><span data-icon="utensils"></span><span id="cart-bar-txt"></span></button>
+  <div class="cart-sheet-wrap hidden" id="cart-wrap">
+    <div class="cart-ov" id="cart-ov"></div>
+    <div class="cart-sheet" role="dialog" aria-modal="true" aria-labelledby="cart-h">
+      <div class="cart-head"><h3 id="cart-h" data-i18n="cart.title">Your Food Order</h3><button type="button" id="cart-close" data-icon="close" aria-label="Close cart"></button></div>
+      <div class="cart-items" id="cart-items"></div>
+      <div class="cart-form">
+        <input id="cart-name" type="text" autocomplete="name" data-i18n-ph="form.name" placeholder="Your name">
+        <input id="cart-phone" type="tel" inputmode="numeric" autocomplete="tel" data-i18n-ph="form.phone" placeholder="Phone number">
+        <p class="form-err hidden" id="cart-err" role="alert"></p>
+        <div class="cart-totalrow"><span data-i18n="cart.total">Total</span><strong id="cart-total">₹0</strong></div>
+        <button type="button" class="btn btn-gold" id="cart-send"><span data-icon="whatsapp"></span><span data-i18n="cart.send">Send Order on WhatsApp</span></button>
+        <p class="cart-note hidden" id="cart-note" data-i18n="cart.note"></p>
+      </div>
+    </div>
+  </div>`;
+  document.body.appendChild(host);
+  injectIcons(host);
+  document.addEventListener("click", (e) => {
+    const pill = e.target.closest(".add-pill");
+    if (pill) { cartAdd(pill.dataset.en, pill.dataset.hi, pill.dataset.size, pill.dataset.price); return; }
+    if (e.target.closest("#cart-bar")) { openCart(); return; }
+    if (e.target.closest("#cart-close") || e.target.closest("#cart-ov")) { closeCart(); return; }
+    const st = e.target.closest("[data-step]");
+    if (st) { cartStep(st.dataset.en, st.dataset.size, Number(st.dataset.step)); return; }
+    const rm = e.target.closest("[data-rm-en]");
+    if (rm) { cartRemove(rm.dataset.rmEn, rm.dataset.rmSize); return; }
+    if (e.target.closest("#cart-send")) {
+      const name = (document.getElementById("cart-name").value || "").trim();
+      const phone = (document.getElementById("cart-phone").value || "").replace(/\D/g, "").slice(-10);
+      const err = document.getElementById("cart-err");
+      if (!cart.length) { err.textContent = t(I18N["cart.empty"]); err.classList.remove("hidden"); return; }
+      if (name.length < 2) { err.textContent = t(I18N["form.err.name"]); err.classList.remove("hidden"); return; }
+      if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = t(I18N["form.err.phone"]); err.classList.remove("hidden"); return; }
+      err.classList.add("hidden");
+      const url = WA_BASE + encodeURIComponent(cartMsg(name, phone));
+      window.SMM_CART.lastWa = url;
+      const note = document.getElementById("cart-note");
+      note.classList.remove("hidden");
+      if (!note.querySelector("a")) { const a = document.createElement("a"); a.id = "cart-wa-link"; a.target = "_blank"; a.rel = "noopener"; a.textContent = t(I18N["cart.popup"]); note.appendChild(a); }
+      const a = document.getElementById("cart-wa-link"); a.href = url; a.textContent = t(I18N["cart.popup"]) + " ";
+      const opener = document.createElement("a"); opener.href = url; opener.target = "_blank"; opener.rel = "noopener"; opener.click();
+      gaTrack("send_food_order", { items: cartCount(), total: cartTotal() });
+    }
+  });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeCart(); });
+  document.addEventListener("smm:lang", () => { renderCartBar(false); renderCartSheet(); });
+  renderCartBar(false);
+})();
+window.SMM_CART = { add: cartAdd, step: cartStep, remove: cartRemove, clear: () => { cart = []; cartSave(); renderCartBar(false); renderCartSheet(); }, items: () => cart, total: cartTotal, count: cartCount, msg: cartMsg };
 
 /* ---------- Lightbox (gallery + room galleries) ---------- */
 const lb = {
@@ -511,10 +744,12 @@ const lb = {
   prev() { this.show((this.idx - 1 + this.slides.length) % this.slides.length); },
   close() { this.el.classList.remove("open"); document.body.style.overflow = ""; this.stage.src = ""; },
 };
-document.getElementById("lb-close").addEventListener("click", () => lb.close());
-document.getElementById("lb-prev").addEventListener("click", () => lb.prev());
-document.getElementById("lb-next").addEventListener("click", () => lb.next());
-document.getElementById("lightbox").addEventListener("click", (e) => { if (e.target === lb.el) lb.close(); });
+const lbClose = document.getElementById("lb-close"), lbPrev = document.getElementById("lb-prev"),
+      lbNext = document.getElementById("lb-next"), lbEl = document.getElementById("lightbox");
+if (lbClose) lbClose.addEventListener("click", () => lb.close());
+if (lbPrev) lbPrev.addEventListener("click", () => lb.prev());
+if (lbNext) lbNext.addEventListener("click", () => lb.next());
+if (lbEl) lbEl.addEventListener("click", (e) => { if (e.target === lb.el) lb.close(); });
 document.addEventListener("keydown", (e) => {
   if (!lb.el.classList.contains("open")) return;
   if (e.key === "Escape") lb.close();
@@ -523,13 +758,62 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* gallery masonry items */
-document.querySelectorAll("[data-gallery]").forEach((it) => {
-  it.addEventListener("click", () => {
-    const group = document.querySelectorAll(`[data-gallery="${it.dataset.gallery}"]`);
-    const slides = [...group].map((g) => ({ src: g.dataset.full, cap: g.dataset.cap }));
-    lb.open(slides, [...group].indexOf(it));
+function bindGalleryItems(nodes) {
+  nodes.forEach((it) => {
+    if (it.dataset.gbound) return;   /* dobara bind nahi */
+    it.dataset.gbound = "1";
+    it.addEventListener("click", () => {
+      const group = document.querySelectorAll(`[data-gallery="${it.dataset.gallery}"]`);
+      const slides = [...group].map((g) => ({ src: g.dataset.full, cap: g.dataset.cap }));
+      lb.open(slides, [...group].indexOf(it));
+    });
   });
-});
+}
+bindGalleryItems(document.querySelectorAll("[data-gallery]"));
+
+/* ---------- v33 owner CMS: menu + gallery live hydrate ----------
+   Dashboard se save hua content backend (/api/content) se aata hai.
+   Fetch fail / CORS / CMS khali → bundle menu.js + static gallery chalte rehte hain. */
+function applyCMSGallery(list) {
+  const wrap = document.querySelector(".gallery .masonry");
+  const proto = wrap && wrap.querySelector("figure.g-item");
+  if (!wrap || !proto) return;
+  wrap.innerHTML = "";
+  list.slice(0, 24).forEach((g) => {
+    if (!g || !g.url) return;
+    const f = proto.cloneNode(true);
+    delete f.dataset.gbound;
+    const img = f.querySelector("img");
+    img.src = g.url;
+    img.removeAttribute("srcset"); img.removeAttribute("sizes");
+    img.alt = g.alt || "Shri Maha Maya";
+    img.width = 900; img.height = 1200;             /* --ar aspect fix karta hai, CLS nahi */
+    img.style.setProperty("--ar", g.ar || "3/4");
+    img.loading = "lazy"; img.decoding = "async";
+    f.dataset.full = g.url;
+    f.dataset.cap = g.cap || g.alt || "";
+    const cap = f.querySelector(".cap");
+    if (cap) cap.textContent = g.cap || g.alt || "";
+    wrap.appendChild(f);
+  });
+  bindGalleryItems(wrap.querySelectorAll("[data-gallery]"));
+}
+(function cmsHydrate() {
+  if (typeof fetch !== "function") return;
+  const base = String(window.SMM_API || (window.AGENT_CONFIG && window.AGENT_CONFIG.api) || "").replace(/\/$/, "");
+  if (!base || !/^https?:/.test(base)) return;
+  fetch(base + "/api/content", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d || !d.ok) return;
+      if (d.menu && typeof d.menu === "object" && !Array.isArray(d.menu) && Object.keys(d.menu).length) {
+        window.MENU = d.menu;
+        renderMenu();
+      }
+      if (Array.isArray(d.gallery) && d.gallery.length) applyCMSGallery(d.gallery);
+    })
+    .catch(() => { /* CMS band ho to website bundle content se chalti rahe */ });
+})();
 
 /* room galleries: swipeable mini-carousel on card + lightbox */
 document.querySelectorAll("[data-room]").forEach((card) => {
@@ -557,7 +841,8 @@ document.querySelectorAll("[data-room]").forEach((card) => {
     injectIcons(lb.info);
   };
 
-  card.querySelector("[data-open-room]").addEventListener("click", () => openModal(0));
+  const ovBtn = card.querySelector("[data-open-room]");
+  if (ovBtn) ovBtn.addEventListener("click", () => openModal(0));
 
   /* ---- build swipe track from data-imgs ---- */
   media.querySelectorAll("img").forEach((i) => i.remove());
@@ -696,7 +981,8 @@ document.querySelectorAll("[data-room]").forEach((card) => {
 /* ---------- Testimonials carousel ---------- */
 const track = document.getElementById("testi-track");
 const tDotsWrap = document.getElementById("testi-dots");
-const tCards = [...track.children];
+const tCards = track ? [...track.children] : [];
+if (track && tDotsWrap) (function () {
 let tAuto;
 tCards.forEach((_, i) => {
   const b = document.createElement("button");
@@ -719,10 +1005,12 @@ track.addEventListener("mouseenter", () => clearInterval(tAuto));
 track.addEventListener("mouseleave", tAutoStart);
 track.addEventListener("touchstart", () => clearInterval(tAuto), { passive: true });
 syncDots();
+})();
 
 
 /* ---------- Booking form → WhatsApp ---------- */
-document.getElementById("booking-form").addEventListener("submit", (e) => {
+const bookingFormEl = document.getElementById("booking-form");
+if (bookingFormEl) bookingFormEl.addEventListener("submit", (e) => {
   e.preventDefault();
   const f = e.target;
   const v = (id) => { const el = f.querySelector(id); return el ? el.value.trim() : ""; };
@@ -735,6 +1023,9 @@ document.getElementById("booking-form").addEventListener("submit", (e) => {
   if (v("#f-name").length < 2) return fail("form.err.name");
   if (!/^[6-9]\d{9}$/.test(v("#f-phone").replace(/\D/g, "").slice(-10))) return fail("form.err.phone");
   if (!v("#f-checkin") || !v("#f-checkout")) return fail("form.err.dates");
+  if (new Date(v("#f-checkout") + "T00:00:00") <= new Date(v("#f-checkin") + "T00:00:00")) return fail("form.err.order");
+  if (!(parseInt(v("#f-guests") || "1", 10) >= 1)) return fail("form.err.guests");
+  if (!(parseInt(v("#f-rooms") || "1", 10) >= 1)) return fail("form.err.rooms");
   const lines = [
     "Namaste! 🙏 New booking enquiry — Shri Maha Maya Hotel, Pallu",
     "👤 Name: " + (v("#f-name") || "-"),
@@ -747,6 +1038,7 @@ document.getElementById("booking-form").addEventListener("submit", (e) => {
   if (msg) lines.push("📝 " + msg);
   const waUrl = WA_BASE + encodeURIComponent(lines.join("\n"));
   const w = window.open(waUrl, "_blank");
+  gaTrack("submit_booking_form");
   /* enquiry dashboard + Telegram me bhi pahuche (background, fire-and-forget) */
   try {
     const api = (window.AGENT_CONFIG && window.AGENT_CONFIG.api) || "";
@@ -793,11 +1085,37 @@ if (locMapEl && mapIframe) {
 
 /* ---------- Back to top ---------- */
 const fabTop = document.getElementById("fab-top");
-window.addEventListener("scroll", () => fabTop.classList.toggle("show", window.scrollY > 900), { passive: true });
-fabTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+if (fabTop) {
+  window.addEventListener("scroll", () => fabTop.classList.toggle("show", window.scrollY > 900), { passive: true });
+  fabTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+}
 
 /* ---------- Footer year ---------- */
-document.getElementById("year").textContent = new Date().getFullYear();
+const yearEl = document.getElementById("year");
+if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+/* ---------- GA4 events (v29 SEO/CRO round) ---------- */
+function gaTrack(name, params) {
+  try {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    else { window.dataLayer = window.dataLayer || []; window.dataLayer.push(Object.assign({ event: name }, params || {})); }
+  } catch (e) { /* analytics kabhi crash na kare */ }
+}
+document.addEventListener("click", (e) => {
+  const el = e.target.closest ? e.target.closest("a[data-ga],button[data-ga]") : null;
+  if (el) { gaTrack(el.getAttribute("data-ga")); return; }
+  const a = e.target.closest ? e.target.closest("a") : null;
+  if (!a) return;
+  const href = a.getAttribute("href") || "";
+  if (href.indexOf("tel:") === 0) gaTrack("click_call");
+  else if (href.indexOf("https://wa.me/") === 0) gaTrack("click_whatsapp");
+}, true);
+let ga75 = false;
+window.addEventListener("scroll", () => {
+  if (ga75) return;
+  const h = document.documentElement;
+  if ((h.scrollTop + window.innerHeight) / Math.max(1, h.scrollHeight) >= 0.75) { ga75 = true; gaTrack("scroll_75"); }
+}, { passive: true });
 
 /* ---------- Boot ---------- */
 injectIcons();
