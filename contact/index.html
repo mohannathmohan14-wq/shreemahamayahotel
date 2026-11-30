@@ -40,7 +40,7 @@
   <!-- Fonts -->
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/assets/css/style.css?v=16">
+  <link rel="stylesheet" href="/assets/css/style.css?v=28">
 
   <!-- Hero performance -->
 
@@ -59,7 +59,6 @@
       "telephone": "+91-81073-01306",
       "email": "shreemahamayahotel@gmail.com",
       "priceRange": "₹1,000 - ₹1,400",
-      "checkinTime": "00:00-23:59",
       "checkoutTime": "11:00",
       "foundingDate": "2008",
       "numberOfRooms": 10,
@@ -332,7 +331,7 @@
 }
   </script>
 
-<body>
+<body data-page="contact">
 <header class="nav" id="nav">
   <p class="nap sr-only">Shri Maha Maya Hotel &amp; Restaurant · Main Highway, near Indian Oil Fuel Station, Pallu, Hanumangarh, Rajasthan 335522 · +91 81073 01306 · +91 96604 01306 · shreemahamayahotel@gmail.com</p>
   <div class="container nav-inner">
@@ -354,9 +353,10 @@
       <a href="/" data-i18n="nav.home">Home</a>
       <a href="/#about" data-i18n="nav.about">About</a>
       <a href="/rooms/" data-i18n="nav.rooms">Rooms</a>
-      <a href="/restaurant/" data-i18n="nav.dining">Dining</a>
+      <a href="/restaurant/" data-i18n="nav.dining">Food Menu</a>
       <a href="/location/" data-i18n="nav.amenities">Amenities</a>
       <a href="/#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="/#testimonials" data-i18n="nav.reviews">Reviews</a>
       <a href="/contact/" aria-current="page" data-i18n="nav.contact">Contact</a>
     </nav>
 
@@ -382,10 +382,11 @@
     <a href="/"><span><span class="n">01</span> <span data-i18n="nav.home">Home</span></span><span class="n">→</span></a>
     <a href="/#about"><span><span class="n">02</span> <span data-i18n="nav.about">About</span></span><span class="n">→</span></a>
     <a href="/rooms/"><span><span class="n">03</span> <span data-i18n="nav.rooms">Rooms</span></span><span class="n">→</span></a>
-    <a href="/restaurant/"><span><span class="n">04</span> <span data-i18n="nav.dining">Dining</span></span><span class="n">→</span></a>
+    <a href="/restaurant/"><span><span class="n">04</span> <span data-i18n="nav.dining">Food Menu</span></span><span class="n">→</span></a>
     <a href="/location/"><span><span class="n">05</span> <span data-i18n="nav.amenities">Amenities</span></span><span class="n">→</span></a>
     <a href="/#gallery"><span><span class="n">06</span> <span data-i18n="nav.gallery">Gallery</span></span><span class="n">→</span></a>
-    <a href="/contact/" aria-current="page"><span><span class="n">07</span> <span data-i18n="nav.contact">Contact</span></span><span class="n">→</span></a>
+    <a href="/#testimonials"><span><span class="n">07</span> <span data-i18n="nav.reviews">Reviews</span></span><span class="n">→</span></a>
+    <a href="/contact/" aria-current="page"><span><span class="n">08</span> <span data-i18n="nav.contact">Contact</span></span><span class="n">→</span></a>
   </nav>
   <div class="m-menu-foot">
     <button class="lang-btn" data-lang-toggle>
@@ -424,7 +425,7 @@
         <div class="f-field">
           <label for="f-guests" data-i18n="form.guests">Guests</label>
           <select id="f-guests">
-            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6+</option>
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
           </select>
         </div>
         <div class="f-field">
@@ -459,7 +460,7 @@
   <div class="container">
     <div class="footer-grid">
       <div>
-        <a href="#home" class="brand">
+        <a href="/" class="brand">
           <span class="brand-mark">
             <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true">
               <path d="M32 8l16 24-16 24L16 32z" fill="none" stroke="#B98A3E" stroke-width="2"/>
@@ -480,11 +481,11 @@
         </div>
       </div>
       <div>
-        <h4 data-i18n="footer.explore">Explore</h4>
+        <h3 data-i18n="footer.explore">Explore</h3>
         <ul class="footer-links">
           <li><a href="/#about" data-i18n="nav.about">About</a></li>
           <li><a href="/rooms/" data-i18n="nav.rooms">Rooms</a></li>
-          <li><a href="/restaurant/" data-i18n="nav.dining">Dining</a></li>
+          <li><a href="/restaurant/" data-i18n="nav.dining">Food Menu</a></li>
           <li><a href="/location/" data-i18n="nav.amenities">Amenities</a></li>
           <li><a href="/#gallery" data-i18n="nav.gallery">Gallery</a></li>
           <li><a href="/contact/" data-i18n="nav.contact">Contact</a></li>
@@ -496,7 +497,7 @@
         <p class="nap">Shri Maha Maya Hotel &amp; Restaurant · Main Highway, near Indian Oil Fuel Station, Pallu, Hanumangarh, Rajasthan 335522 · +91 81073 01306 · +91 96604 01306 · shreemahamayahotel@gmail.com</p>
       </div>
       <div>
-        <h4 data-i18n="footer.contact">Contact</h4>
+        <h3 data-i18n="footer.contact">Contact</h3>
         <ul class="footer-contact">
           <li><span data-icon="pin"></span><span>Main Highway, near Indian Oil Fuel Station,<br>Pallu, Hanumangarh, Rajasthan 335522</span></li>
           <li><span data-icon="phone"></span><span><a href="tel:+918107301306">+91 81073 01306</a> · <a href="tel:+919660401306">+91 96604 01306</a></span></li>
@@ -504,7 +505,7 @@
         </ul>
       </div>
       <div>
-        <h4 data-i18n="footer.hours">Hours</h4>
+        <h3 data-i18n="footer.hours">Hours</h3>
         <ul class="footer-contact">
           <li><span data-icon="tea"></span><span data-i18n="footer.h1">Restaurant: 6:00 am – 12:30 am</span></li>
           <li><span data-icon="clock"></span><span data-i18n="footer.h2">Room service: 24 × 7</span></li>
@@ -520,16 +521,6 @@
     </div>
   </div>
 </footer>
-<!-- Sticky mobile quick-contact bar -->
-<div class="sticky-cta" role="navigation" aria-label="Quick contact">
-  <a href="tel:+918107301306" data-ga="click_call"><span data-icon="phone"></span><span data-i18n="bar.call">Call</span></a>
-  <a href="https://wa.me/918107301306?text=Namaste!%20I%20would%20like%20to%20enquire%20about%20Shri%20Maha%20Maya%20Hotel%2C%20Pallu." target="_blank" rel="noopener" data-wa
-     data-wa-en="Namaste! I want to enquire about Shri Maha Maya Hotel, Pallu."
-     data-wa-hi="नमस्ते! मैं श्री महा माया होटल, पल्लू के बारे में पूछताछ करना चाहता/चाहती हूँ।"
-     data-ga="click_whatsapp"><span data-icon="whatsapp"></span><span data-i18n="bar.wa">WhatsApp</span></a>
-  <a href="/contact/#booking-form" class="book"><span data-i18n="bar.book">Book Now</span></a>
-</div>
-
 <!-- GA4 (owner-provided ID 2026-11-10): consent-friendly, page load ke BAAD idle me load hoti hai -->
 <script>
 (function () {
@@ -554,12 +545,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <script src="/assets/js/menu.js?v=8" defer></script>
 <script>window.AGENT_CONFIG={api:"https://shreemahamayahotel.onrender.com",availabilityUrl:"https://script.google.com/macros/s/AKfycbxMPgJz2A-lnudhgkhctjL4FlbXmiivlpl7afj0Bceyf3ikXpvORlNHNE_L80ByqvcxUA/exec"}</script>
 <script src="/assets/js/knowledge.js?v=5" defer></script>
-<script src="/assets/js/agent.js?v=28" defer></script>
-<script src="/assets/js/app.js?v=19" defer></script>
+<script src="/assets/js/agent.js?v=30" defer></script>
+<script src="/assets/js/app.js?v=28" defer></script>
 <noscript>
   <style>
-    .reveal, .hero-eyebrow, .hero-baseline, .hero-sub, .hero-desc, .hero-ctas, .veg-seal, .hero h1 { opacity: 1 !important; transform: none !important; }
-    .hero-slide:first-child { opacity: 1; }
+    .reveal, .hero-eyebrow, .hero-baseline, .hero-sub, .hero-desc, .hero-ctas4, .hero-strip, .veg-seal, .hero h1 { opacity: 1 !important; transform: none !important; }
   </style>
 </noscript>
 </body>
