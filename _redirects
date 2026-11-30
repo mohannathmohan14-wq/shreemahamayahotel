@@ -1,2 +1,9 @@
 # single-page site: keep everything on index.html
 /index.html  /  301
+
+# repo-internal folders public site par expose NAHI hon (2026-11-29, owner request)
+/docs/*    /404.html  404
+/tools/*   /404.html  404
+/server/*  /404.html  404
+/billing-patch/*  /404.html  404
+/apps-script/*    /404.html  404

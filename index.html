@@ -40,7 +40,7 @@
   <!-- Fonts -->
 
   <!-- Styles -->
-  <link rel="stylesheet" href="assets/css/style.css?v=16">
+  <link rel="stylesheet" href="assets/css/style.css?v=28">
 
   <!-- Hero performance -->
   <link rel="preload" as="image" imagesrcset="images/hero/hero-1-640.webp 640w, images/hero/hero-1-800.webp 800w, images/hero/hero-1.webp 1080w" imagesizes="(max-width: 920px) 100vw, 46vw" fetchpriority="high">
@@ -60,7 +60,6 @@
       "telephone": "+91-81073-01306",
       "email": "shreemahamayahotel@gmail.com",
       "priceRange": "₹1,000 - ₹1,400",
-      "checkinTime": "00:00-23:59",
       "checkoutTime": "11:00",
       "foundingDate": "2008",
       "numberOfRooms": 10,
@@ -334,7 +333,7 @@
   </script>
 </head>
 
-<body>
+<body data-page="home">
 
 <!-- ============ NAVBAR ============ -->
 <header class="nav" id="nav">
@@ -358,9 +357,10 @@
       <a href="#home" data-i18n="nav.home">Home</a>
       <a href="#about" data-i18n="nav.about">About</a>
       <a href="#rooms" data-i18n="nav.rooms">Rooms</a>
-      <a href="#dining" data-i18n="nav.dining">Dining</a>
+      <a href="#dining" data-i18n="nav.dining">Food Menu</a>
       <a href="#amenities" data-i18n="nav.amenities">Amenities</a>
       <a href="#gallery" data-i18n="nav.gallery">Gallery</a>
+      <a href="#testimonials" data-i18n="nav.reviews">Reviews</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
 
@@ -388,10 +388,11 @@
     <a href="#home"><span><span class="n">01</span> <span data-i18n="nav.home">Home</span></span><span class="n">→</span></a>
     <a href="#about"><span><span class="n">02</span> <span data-i18n="nav.about">About</span></span><span class="n">→</span></a>
     <a href="#rooms"><span><span class="n">03</span> <span data-i18n="nav.rooms">Rooms</span></span><span class="n">→</span></a>
-    <a href="#dining"><span><span class="n">04</span> <span data-i18n="nav.dining">Dining</span></span><span class="n">→</span></a>
+    <a href="#dining"><span><span class="n">04</span> <span data-i18n="nav.dining">Food Menu</span></span><span class="n">→</span></a>
     <a href="#amenities"><span><span class="n">05</span> <span data-i18n="nav.amenities">Amenities</span></span><span class="n">→</span></a>
     <a href="#gallery"><span><span class="n">06</span> <span data-i18n="nav.gallery">Gallery</span></span><span class="n">→</span></a>
-    <a href="#contact"><span><span class="n">07</span> <span data-i18n="nav.contact">Contact</span></span><span class="n">→</span></a>
+    <a href="#testimonials"><span><span class="n">07</span> <span data-i18n="nav.reviews">Reviews</span></span><span class="n">→</span></a>
+    <a href="#contact"><span><span class="n">08</span> <span data-i18n="nav.contact">Contact</span></span><span class="n">→</span></a>
   </nav>
   <div class="m-menu-foot">
     <button class="lang-btn" data-lang-toggle>
@@ -411,22 +412,23 @@
       <div class="hero-baseline">Hotel <span class="amp">&amp;</span> Restaurant</div>
       <p class="hero-sub" data-i18n="hero.tag">Rajasthan’s warmth, pure vegetarian hospitality</p>
       <p class="hero-desc" data-i18n="hero.desc">A restful stop at Pallu for highway travellers, families and pilgrims — comfortable rooms, an honest pure-veg kitchen and hospitality that feels like home.</p>
-      <div class="hero-ctas">
-        <a href="#contact" class="btn btn-gold" data-i18n="hero.cta1">Book Now <span class="arrow">→</span></a>
-        <a href="#" target="_blank" rel="noopener" class="btn btn-ghost" data-wa
-           data-wa-en="Namaste! 🙏 I would like to order food from Shri Maha Maya Restaurant, Pallu. Please share today's menu."
-           data-wa-hi="नमस्ते! 🙏 मैं श्री महा माया रेस्टोरेंट, पल्लू से खाना ऑर्डर करना चाहता/चाहती हूँ। कृपया आज का मेनू भेजें।"
-           data-i18n="hero.cta2">Order Food</a>
+      <div class="hero-ctas4">
+        <a href="#contact" class="btn btn-gold" data-i18n="hero.b1">Book a Room</a>
+        <a href="#dining" class="btn btn-gold" data-i18n="hero.b2">Order Food</a>
+        <a href="tel:+918107301306" class="btn btn-ghost" data-ga="click_call" data-i18n="hero.b3">Call Now</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=28.938974,74.216543" target="_blank" rel="noopener" class="btn btn-ghost" data-ga="click_directions" data-i18n="hero.b4">Get Directions</a>
       </div>
-      <span class="veg-seal"><span class="dot"></span><span data-i18n="hero.seal">100% Pure Vegetarian Kitchen</span></span>
-    </div>
+      <div class="hero-strip">
+        <span><span class="dot"></span><span data-i18n="hero.s1">100% Pure Vegetarian</span></span>
+        <span><span class="gdot"></span><span data-i18n="hero.s2">24×7 Front Desk &amp; Room Service</span></span>
+        <span><span class="gdot"></span><span data-i18n="hero.s3">Pallu, Hanumangarh</span></span>
+      </div>
     <div class="hero-art">
       <div class="arch">
         <div class="hero-slides">
           <div class="hero-slide active">
             <img src="images/hero/hero-1.webp" alt="Shri Maha Maya Hotel & Restaurant — hotel front view at Pallu"
-                 srcset="images/hero/hero-1-640.webp 640w, images/hero/hero-1-800.webp 800w, images/hero/hero-1.webp 1080w" sizes="(max-width: 920px) 100vw, 46vw" fetchpriority="high" decoding="async"
-                 onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22900%22 height=%221200%22><rect width=%22900%22 height=%221200%22 fill=%22%233D0E1B%22/></svg>'">
+                 srcset="images/hero/hero-1-640.webp 640w, images/hero/hero-1-800.webp 800w, images/hero/hero-1.webp 1080w" sizes="(max-width: 920px) 100vw, 46vw" fetchpriority="high" decoding="async" width="1080" height="1440">
           </div>
           <div class="hero-slide">
             <img src="data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%221080%22 height=%221440%22><rect width=%221080%22 height=%221440%22 fill=%22%233D0E1B%22/></svg>" data-src="images/hero/hero-2.webp" data-srcset="images/hero/hero-2-640.webp 640w, images/hero/hero-2-800.webp 800w, images/hero/hero-2.webp 1080w" alt="Dining hall at Shri Maha Maya" loading="lazy" fetchpriority="low" sizes="(max-width: 920px) 100vw, 46vw" decoding="async" width="1080" height="1440">
@@ -444,9 +446,10 @@
         <button id="hero-next" data-icon="chevR" aria-label="Next slide"></button>
       </div>
     </div>
+    </div>
   </div>
-  <div class="scroll-cue">Scroll</div>
 </section>
+
 
 <!-- ============ ABOUT ============ -->
 <section class="about" id="about">
@@ -517,13 +520,13 @@
         <div class="room-media">
           <img src="images/rooms/room-standard.webp" alt="Standard AC room at Shri Maha Maya — queen bed, air conditioned" loading="lazy" decoding="async" width="1000" height="1333">
           <span class="room-price">₹1,000</span>
-          <span class="room-view"><span data-icon="zoom"></span> View</span>
+          <span class="room-view" data-open-room><span data-icon="zoom"></span> View</span>
         </div>
         <div class="room-body">
           <h3><span data-i18n="r.standard.n">Standard AC Room</span> <span class="hi">स्टैण्डर्ड एसी कमरा</span></h3>
           <div class="room-meta">
             <span data-icon="bed"></span><span data-i18n="r.standard.m">Queen bed · Sleeps 2</span>
-            <span data-icon="users"></span><span>2</span>
+            <span data-icon="users"></span><span>2–3</span>
           </div>
           <p data-i18n="r.standard.d">Simple, spotless and easy on the pocket — a good bed, cool air and a quiet night after a long drive.</p>
           <ul class="room-feats">
@@ -546,13 +549,13 @@
         <div class="room-media">
           <img src="images/rooms/room-deluxe-3.webp" alt="Deluxe AC room at Shri Maha Maya — king bed" loading="lazy" decoding="async" width="1000" height="852">
           <span class="room-price">₹1,200</span>
-          <span class="room-view"><span data-icon="zoom"></span> View</span>
+          <span class="room-view" data-open-room><span data-icon="zoom"></span> View</span>
         </div>
         <div class="room-body">
           <h3><span data-i18n="r.deluxe.n">Deluxe AC Room</span> <span class="hi">डीलक्स एसी कमरा</span></h3>
           <div class="room-meta">
             <span data-icon="bed"></span><span data-i18n="r.deluxe.m">King bed · Sleeps 2</span>
-            <span data-icon="users"></span><span>2</span>
+            <span data-icon="users"></span><span>2–3</span>
           </div>
           <p data-i18n="r.deluxe.d">More room to breathe — a writing desk, tea tray, plush bedding and extra care in every corner.</p>
           <ul class="room-feats">
@@ -576,13 +579,13 @@
         <div class="room-media">
           <img src="images/rooms/room-family-3.webp" alt="Family AC room at Shri Maha Maya — two queen beds" loading="lazy" decoding="async" width="1000" height="2222">
           <span class="room-price">₹1,400</span>
-          <span class="room-view"><span data-icon="zoom"></span> View</span>
+          <span class="room-view" data-open-room><span data-icon="zoom"></span> View</span>
         </div>
         <div class="room-body">
           <h3><span data-i18n="r.family.n">Family AC Room</span> <span class="hi">फ़ैमिली एसी कमरा</span></h3>
           <div class="room-meta">
             <span data-icon="bed"></span><span data-i18n="r.family.m">2 Queen beds · Sleeps 4</span>
-            <span data-icon="family"></span><span>4</span>
+            <span data-icon="family"></span><span>3–4</span>
           </div>
           <p data-i18n="r.family.d">Two queen beds, space for the children and all the calm a travelling family needs.</p>
           <ul class="room-feats">
@@ -756,7 +759,7 @@
         <span class="g-logo">G</span>
         <span class="g-stars">★★★★<i>★</i></span>
         <b>4.2</b>
-        <span data-i18n="testi.rating.lbl">· 469+ Google reviews</span>
+        <span data-i18n="testi.rating.lbl">· 469+ JustDial reviews</span>
         <span class="go">→</span>
       </a>
     </div>
@@ -859,11 +862,20 @@
     </div>
     <div class="loc-col reveal" style="--d:.2s">
       <div class="loc-map" id="loc-map">
+        <div class="map-static" id="map-static">
+          <div class="map-static-inner">
+            <span class="map-pin-wrap"><span data-icon="pin"></span></span>
+            <h3>Shri Maha Maya Hotel &amp; Restaurant</h3>
+            <p>Main Highway, near Indian Oil Fuel Station,<br>Pallu, Hanumangarh, Rajasthan 335522</p>
+            <button type="button" class="btn btn-gold btn-sm" id="map-load">
+              <span data-icon="direction"></span><span data-i18n="map.load">Load Interactive Map</span>
+            </button>
+          </div>
+        </div>
         <iframe
-          id="map-iframe"
+          id="map-iframe" class="hidden"
           title="Map — Shri Maha Maya Hotel & Restaurant, Pallu, Hanumangarh"
-          src="https://www.google.com/maps?q=28.938974,74.216543&z=16&output=embed&hl=en"
-          loading="lazy"
+          data-src="https://www.google.com/maps?q=28.938974,74.216543&z=16&output=embed&hl=en"
           referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
       <div class="map-actions">
@@ -960,7 +972,7 @@
         <div class="f-field">
           <label for="f-guests" data-i18n="form.guests">Guests</label>
           <select id="f-guests">
-            <option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option selected>6+</option>
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6+</option>
           </select>
         </div>
         <div class="f-field">
@@ -1010,11 +1022,11 @@
         </div>
       </div>
       <div>
-        <h4 data-i18n="footer.explore">Explore</h4>
+        <h3 data-i18n="footer.explore">Explore</h3>
         <ul class="footer-links">
           <li><a href="#about" data-i18n="nav.about">About</a></li>
           <li><a href="#rooms" data-i18n="nav.rooms">Rooms</a></li>
-          <li><a href="#dining" data-i18n="nav.dining">Dining</a></li>
+          <li><a href="#dining" data-i18n="nav.dining">Food Menu</a></li>
           <li><a href="#amenities" data-i18n="nav.amenities">Amenities</a></li>
           <li><a href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
           <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
@@ -1026,7 +1038,7 @@
         <p class="nap">Shri Maha Maya Hotel &amp; Restaurant · Main Highway, near Indian Oil Fuel Station, Pallu, Hanumangarh, Rajasthan 335522 · +91 81073 01306 · +91 96604 01306 · shreemahamayahotel@gmail.com</p>
       </div>
       <div>
-        <h4 data-i18n="footer.contact">Contact</h4>
+        <h3 data-i18n="footer.contact">Contact</h3>
         <ul class="footer-contact">
           <li><span data-icon="pin"></span><span>Main Highway, near Indian Oil Fuel Station,<br>Pallu, Hanumangarh, Rajasthan 335522</span></li>
           <li><span data-icon="phone"></span><span><a href="tel:+918107301306">+91 81073 01306</a> · <a href="tel:+919660401306">+91 96604 01306</a></span></li>
@@ -1034,7 +1046,7 @@
         </ul>
       </div>
       <div>
-        <h4 data-i18n="footer.hours">Hours</h4>
+        <h3 data-i18n="footer.hours">Hours</h3>
         <ul class="footer-contact">
           <li><span data-icon="tea"></span><span data-i18n="footer.h1">Restaurant: 6:00 am – 12:30 am</span></li>
           <li><span data-icon="clock"></span><span data-i18n="footer.h2">Room service: 24 × 7</span></li>
@@ -1076,15 +1088,6 @@
   <div class="lb-thumbs" id="lb-thumbs"></div>
 </div>
 
-<!-- Sticky mobile quick-contact bar -->
-<div class="sticky-cta" role="navigation" aria-label="Quick contact">
-  <a href="tel:+918107301306" data-ga="click_call"><span data-icon="phone"></span><span data-i18n="bar.call">Call</span></a>
-  <a href="https://wa.me/918107301306?text=Namaste!%20I%20would%20like%20to%20enquire%20about%20Shri%20Maha%20Maya%20Hotel%2C%20Pallu." target="_blank" rel="noopener" data-wa
-     data-wa-en="Namaste! I want to enquire about Shri Maha Maya Hotel, Pallu."
-     data-wa-hi="नमस्ते! मैं श्री महा माया होटल, पल्लू के बारे में पूछताछ करना चाहता/चाहती हूँ।"
-     data-ga="click_whatsapp"><span data-icon="whatsapp"></span><span data-i18n="bar.wa">WhatsApp</span></a>
-  <a href="#contact" class="book"><span data-i18n="bar.book">Book Now</span></a>
-</div>
 
 <!-- GA4 (owner-provided ID 2026-11-10): consent-friendly, page load ke BAAD idle me load hoti hai -->
 <script>
@@ -1110,12 +1113,11 @@ y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document
 <script src="assets/js/menu.js?v=8" defer></script>
 <script>window.AGENT_CONFIG={api:"https://shreemahamayahotel.onrender.com",availabilityUrl:"https://script.google.com/macros/s/AKfycbxMPgJz2A-lnudhgkhctjL4FlbXmiivlpl7afj0Bceyf3ikXpvORlNHNE_L80ByqvcxUA/exec"}</script>
 <script src="assets/js/knowledge.js?v=5" defer></script>
-<script src="assets/js/agent.js?v=28" defer></script>
-<script src="assets/js/app.js?v=19" defer></script>
+<script src="assets/js/agent.js?v=30" defer></script>
+<script src="assets/js/app.js?v=28" defer></script>
 <noscript>
   <style>
-    .reveal, .hero-eyebrow, .hero-baseline, .hero-sub, .hero-desc, .hero-ctas, .veg-seal, .hero h1 { opacity: 1 !important; transform: none !important; }
-    .hero-slide:first-child { opacity: 1; }
+    .reveal, .hero-eyebrow, .hero-baseline, .hero-sub, .hero-desc, .hero-ctas4, .hero-strip, .veg-seal, .hero h1 { opacity: 1 !important; transform: none !important; }
   </style>
 </noscript>
 </body>
