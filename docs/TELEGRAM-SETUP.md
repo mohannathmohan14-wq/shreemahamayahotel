@@ -47,10 +47,10 @@ Save karein → Render **apne aap redeploy** ho jayega (1–2 min)।
 🏨 Nayi enquiry — Shri Maha Maya Hotel
 Type: room  ·  Lang: hi  ·  Source: chat
 👤 Name: Ram Sharma
-📞 Mobile: 9950501306
+📞 Mobile: 8107301306
 📝 26 Oct ko deluxe chahiye, 2 log
 🕒 2026-10-28T18:19:40Z
-💬 Reply on WhatsApp: https://wa.me/919950501306
+💬 Reply on WhatsApp: https://wa.me/918107301306
 ⚠️ Booking confirm tabhi jab hotel staff confirm kare.
 ```
 

@@ -25,3 +25,8 @@ Companion to `AUDIT-REPORT.md`. Status column = done in this change-set.
 KB.needsOwnerVerification: occupancy per room, check-in/out times, kitchen hours, payment modes,
 advance/cancellation, extra-bed charge, pet policy, Google review count, offers.
 Jab owner bataye → `knowledge.js` me value bharein aur `?v=` bump karein; agent turant sahi jawab dega.
+
+## Deployment decisions (owner-confirmed)
+- **27-Oct-2026:** Backend pehle **Render** par (server.js, Root Directory=server). Supabase Postgres adapter BAAD me jab zaroorat ho (owner choice: "render-first"). WhatsApp = permanent record; dashboard = secondary view.
+- Repo: github.com/mohannathmohan14-wq/shreemahamayahotel (main) — Netlify site + Render backend dono isi se.
+- Vacancy bridge: Google Apps Script (live) → billing-app push + manual sheet/link.

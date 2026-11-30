@@ -21,9 +21,9 @@
 
 | Surface | Behaviour | Submits data anywhere? |
 |---|---|---|
-| Booking form `#booking-form` (name, phone, email, check-in/out, guests, rooms, message) | `preventDefault()` → builds a pre-filled WhatsApp text → `window.open(wa.me/919950501306?text=…)` | **No** — enquiry exists only as a WhatsApp draft on the guest's phone. Nothing is stored, emailed or logged. |
+| Booking form `#booking-form` (name, phone, email, check-in/out, guests, rooms, message) | `preventDefault()` → builds a pre-filled WhatsApp text → `window.open(wa.me/918107301306?text=…)` | **No** — enquiry exists only as a WhatsApp draft on the guest's phone. Nothing is stored, emailed or logged. |
 | 18 WhatsApp click-to-chat links (`wa.me` / `data-wa-*` bilingual pre-filled messages) | Open WhatsApp with prefilled EN/HI text | No |
-| 3 `tel:` links (9950501306 / 9660401306) | Phone dialer | No |
+| 3 `tel:` links (8107301306 / 9660401306) | Phone dialer | No |
 | 2 `mailto:` links (shreemahamayahotel@gmail.com) | Mail app | No |
 | Floating WhatsApp button | Click-to-chat | No |
 | Google review / listing / directions buttons | External Google URLs (place id `0x3915cb5560ab22f7:0xd98ef3784c89800d`) | No |
@@ -69,4 +69,3 @@
 **Ready, with conditions.** The static architecture can host a client-side bilingual assistant immediately (Phase 3). True enquiry storage, owner login and dashboard require the new lightweight backend (Phase 4) deployed separately; until then the agent must run in **WhatsApp-only mode** and say so honestly. Official WhatsApp automation is **not** connected and must not be claimed (Phase 5 plan documents the path).
 
 *End of audit.*
-  
