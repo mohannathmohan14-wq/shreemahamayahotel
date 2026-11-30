@@ -16,8 +16,7 @@
   const fmtDate = (iso) => { try { return new Date(iso).toLocaleString("en-IN", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }); } catch { return iso; } };
 
   async function call(path, opts) {
-    const sep = path.includes("?") ? "&" : "?";
-    const full = api + path + (token ? sep + "token=" + encodeURIComponent(token) : "");
+    const full = api + path;   // token sirf Authorization header / HttpOnly cookie me — URL me nahi
     const res = await fetch(full, Object.assign({
       headers: Object.assign({ "Content-Type": "application/json" }, token ? { Authorization: "Bearer " + token } : {}),
     }, opts || {}));
@@ -132,4 +131,160 @@
       r.status === 200 ? showDash() : showLogin();
     } catch (e) { showLogin("Server se connection nahi hua — page refresh karein."); }
   })();
+})();
+
+/* ================= v33 — OWNER CMS (menu + gallery) ================= */
+(function () {
+  "use strict";
+  const $ = (s) => document.querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>\"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const mem = {};
+  const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return mem[k] || null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { mem[k] = v; } } };
+  const tok = () => store.get("smm-token") || "";
+  async function call(path, opts) {
+    const res = await fetch(path, Object.assign({ headers: Object.assign({ "Content-Type": "application/json" }, tok() ? { Authorization: "Bearer " + tok() } : {}) }, opts || {}));
+    return { status: res.status, data: await res.json().catch(() => ({})) };
+  }
+  let CMS = { menu: null, gallery: null, updatedAt: "" };
+  let curTab = "";
+
+  const num = (s) => { const n = parseInt(String(s || "").replace(/[^0-9]/g, ""), 10); return isNaN(n) ? 0 : n; };
+  const rs = (n) => "₹" + n;
+
+  function items(tab) { return ((tab.featured || []).concat(tab.list || [])).slice(); }
+  function tabObj() { return CMS.menu && CMS.menu[curTab]; }
+
+  function renderTabSelect() {
+    const sel = $("#cm-tab"); sel.innerHTML = "";
+    if (!CMS.menu) CMS.menu = {};
+    Object.entries(CMS.menu).forEach(([id, tb]) => {
+      const o = document.createElement("option"); o.value = id; o.textContent = (tb.title && (tb.title.en || id)) || id; sel.appendChild(o);
+    });
+    if (!CMS.menu[curTab]) curTab = Object.keys(CMS.menu)[0] || "";
+    sel.value = curTab;
+    $("#cm-halfextra").value = tabObj() ? (tabObj().halfExtra || 0) : 0;
+  }
+
+  function renderRows() {
+    const wrap = $("#cm-rows"); wrap.innerHTML = "";
+    const tb = tabObj(); if (!tb) { wrap.innerHTML = '<p class="muted">Koi tab nahi — "Naya item" se shuru karein.</p>'; return; }
+    const head = document.createElement("div"); head.className = "cmrow cmhead";
+    head.innerHTML = "<span>Name (English)</span><span>Name (हिंदी)</span><span>Price ₹ / Half ₹</span><span>Photo URL</span><span>Special / ✕</span>";
+    wrap.appendChild(head);
+    items(tb).forEach((it, i) => {
+      const row = document.createElement("div"); row.className = "cmrow";
+      const half = it.half != null ? num(it.half) : "";
+      row.innerHTML =
+        `<input type="text" data-f="en" value="${esc(it.name && it.name.en)}" placeholder="Item name">` +
+        `<input type="text" data-f="hi" value="${esc(it.name && it.name.hi)}" placeholder="नाम">` +
+        `<span class="pair"><input type="number" data-f="price" min="0" value="${num(it.price)}"><input type="number" data-f="half" min="0" value="${half}" placeholder="auto"></span>` +
+        `<input type="text" data-f="img" value="${esc(it.img || "")}" placeholder="images/food/… ya Drive link">` +
+        `<span class="pair2"><label title="Chef's Special"><input type="checkbox" data-f="badge" ${it.badge ? "checked" : ""}></label><button class="ghost" data-del="${i}" title="Item hatayein">✕</button></span>`;
+      wrap.appendChild(row);
+    });
+    wrap.querySelectorAll("[data-del]").forEach((b) => b.addEventListener("click", () => {
+      const i = Number(b.dataset.del); const tb2 = tabObj();
+      const fl = tb2.featured ? tb2.featured.length : 0;
+      if (i < fl) tb2.featured.splice(i, 1); else tb2.list.splice(i - fl, 1);
+      renderRows();
+    }));
+  }
+
+  function collectRows() {
+    const tb = tabObj(); if (!tb) return;
+    const rows = [...$("#cm-rows").querySelectorAll(".cmrow:not(.cmhead)")];
+    const next = rows.map((r) => {
+      const g = (f) => r.querySelector(`[data-f="${f}"]`);
+      const it = { name: { en: g("en").value.trim() || "Item", hi: g("hi").value.trim() || g("en").value.trim() }, price: rs(num(g("price").value)) };
+      if (g("badge").checked) it.badge = true;
+      if (g("img").value.trim()) it.img = g("img").value.trim();
+      if (g("half").value !== "") it.half = rs(num(g("half").value));
+      return it;
+    }).filter((it) => it.name.en !== "Item" || it.price !== "₹0");
+    /* featured = badge/photo wale upar? Nahi — order preserve: pehle featured count tak featured me, baaki list me */
+    const oldF = (tb.featured || []).length;
+    tb.featured = next.slice(0, Math.min(oldF, next.length));
+    tb.list = next.slice(tb.featured.length);
+    tb.halfExtra = num($("#cm-halfextra").value);
+    if (!tb.title) tb.title = { en: curTab, hi: curTab };
+  }
+
+  function renderGal() {
+    const grid = $("#gal-grid"); grid.innerHTML = "";
+    (CMS.gallery || []).forEach((g, i) => {
+      const f = document.createElement("figure");
+      f.innerHTML = `<img src="${esc(g.url)}" alt="${esc(g.alt || "")}" loading="lazy"><button data-gdel="${i}" title="Hatayein">✕</button><figcaption>${esc(g.cap || g.alt || "")}</figcaption>`;
+      grid.appendChild(f);
+    });
+    grid.querySelectorAll("[data-gdel]").forEach((b) => b.addEventListener("click", () => {
+      CMS.gallery.splice(Number(b.dataset.gdel), 1); renderGal(); status("Photo hatayi — Save dabayein.");
+    }));
+  }
+
+  const status = (s) => { $("#cm-status").textContent = s; };
+
+  async function loadCMS() {
+    status("Load ho raha hai…");
+    const r = await call("/api/content");
+    if (r.status === 401) { status("Login zaroori."); return; }
+    CMS.menu = r.data && r.data.menu ? r.data.menu : {};
+    CMS.gallery = r.data && Array.isArray(r.data.gallery) ? r.data.gallery : [];
+    CMS.updatedAt = (r.data && r.data.updatedAt) || "";
+    $("#cmwhen").textContent = CMS.updatedAt ? "· saved " + CMS.updatedAt.slice(0, 16).replace("T", " ") : "· abhi koi CMS content nahi (site bundle menu use karti hai)";
+    curTab = Object.keys(CMS.menu)[0] || "";
+    renderTabSelect(); renderRows(); renderGal();
+    status(r.data && r.data.source === "none" ? "CMS khali — pehli baar Save karne par site par live hoga." : "Load ho gaya.");
+  }
+
+  async function saveCMS() {
+    collectRows();
+    status("Save ho raha hai…");
+    const r = await call("/api/content", { method: "PUT", body: JSON.stringify({ menu: CMS.menu, gallery: CMS.gallery }) });
+    if (r.status === 401) return status("Session khatam — dobara login karein.");
+    if (!r.data.ok) return status("Save fail: " + (r.data.error || "unknown") + (r.data.error === "cms-not-configured" ? " (Render par CMS_URL/CMS_TOKEN env set karein)" : ""));
+    CMS.updatedAt = r.data.updatedAt || new Date().toISOString();
+    $("#cmwhen").textContent = "· saved " + CMS.updatedAt.slice(0, 16).replace("T", " ");
+    status("✅ Save ho gaya — website par ≈1 minute me live.");
+  }
+
+  async function uploadPhoto() {
+    const inp = $("#gal-file"); const f = inp.files && inp.files[0];
+    if (!f) return ($("#galmsg").textContent = "Pehle photo chunein.");
+    if (f.size > 4 * 1024 * 1024) return ($("#galmsg").textContent = "Photo 4MB se chhoti ho.");
+    $("#galmsg").textContent = "Upload ho rahi hai…";
+    const dataUrl = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(f); });
+    const r = await call("/api/upload", { method: "POST", body: JSON.stringify({ dataUrl }) });
+    if (!r.data.ok) { $("#galmsg").textContent = "Upload fail: " + (r.data.error || "unknown"); return; }
+    const base = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+    CMS.gallery = CMS.gallery || [];
+    CMS.gallery.push({ url: r.data.url, alt: base || "Shri Maha Maya", cap: base || "" });
+    renderGal(); inp.value = "";
+    $("#galmsg").textContent = "";
+    status("Photo jud gayi — 'Save to website' dabayein.");
+  }
+
+  function wire() {
+    const m = $("#cmstab-menu"), g = $("#cmstab-gal");
+    const show = (which) => {
+      $("#cms-menu").classList.toggle("hidden", which !== "menu");
+      $("#cms-gal").classList.toggle("hidden", which !== "gal");
+      m.className = which === "menu" ? "" : "ghost"; g.className = which === "gal" ? "" : "ghost";
+    };
+    m.addEventListener("click", () => show("menu"));
+    g.addEventListener("click", () => show("gal"));
+    $("#cm-tab").addEventListener("change", (e) => { collectRows(); curTab = e.target.value; $("#cm-halfextra").value = tabObj() ? (tabObj().halfExtra || 0) : 0; renderRows(); });
+    $("#cm-add").addEventListener("click", () => {
+      collectRows(); if (!CMS.menu[curTab]) CMS.menu[curTab] = { title: { en: curTab || "New Tab", hi: curTab || "New Tab" }, featured: [], list: [] };
+      tabObj().list.push({ name: { en: "", hi: "" }, price: "₹0" }); renderRows();
+    });
+    $("#cm-save").addEventListener("click", saveCMS);
+    $("#cm-reload").addEventListener("click", loadCMS);
+    $("#gal-up").addEventListener("click", uploadPhoto);
+  }
+  document.addEventListener("DOMContentLoaded", () => { if ($("#cm-save")) wire(); });
+  /* dashboard login ke baad CMS bhi load ho */
+  const obs = setInterval(() => {
+    const d = document.querySelector("#dash");
+    if (d && !d.classList.contains("hidden") && !window.__cmsLoaded) { window.__cmsLoaded = 1; loadCMS(); clearInterval(obs); }
+  }, 400);
 })();

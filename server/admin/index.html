@@ -34,6 +34,18 @@
   .muted { opacity:.7; font-size:.8rem; }
   .hidden { display:none; }
   .err { color:#a12626; font-size:.84rem; margin-top:6px; }
+  .galgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; margin-top:10px; }
+  .galgrid figure { margin:0; position:relative; }
+  .galgrid img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; border:1px solid rgba(185,138,62,.4); display:block; }
+  .galgrid button { position:absolute; top:4px; right:4px; padding:2px 8px; border-radius:8px; background:#7a1626; color:#fff; border:0; cursor:pointer; }
+  .galgrid figcaption { font-size:.7rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #cm-rows .cmrow { display:grid; grid-template-columns:1.2fr 1.2fr 11rem 1fr 6rem; gap:6px; align-items:center; padding:6px 0; border-bottom:1px dashed rgba(185,138,62,.35); }
+  #cm-rows .cmrow input[type=text], #cm-rows .cmrow input[type=number] { padding:7px 9px; font-size:.82rem; width:100%; box-sizing:border-box; }
+  #cm-rows .pair { display:flex; gap:6px; }
+  #cm-rows .pair2 { display:flex; gap:8px; align-items:center; justify-content:flex-end; }
+  #cm-rows .pair2 button { padding:6px 10px; }
+  #cm-rows .cmhead { font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; opacity:.7; }
+  @media (max-width:900px){ #cm-rows .cmrow { grid-template-columns:1fr 1fr; } #cm-rows .cmrow [data-f=img], #cm-rows .cmrow .pair2 { grid-column:1/-1; } #cm-rows .cmhead span:nth-child(4) { display:none; } }
   @media (max-width:640px){ table, thead, tbody, tr, td { display:block; } thead { display:none; } td { border:0; padding:3px 8px; } tr { border-bottom:2px solid rgba(185,138,62,.3); padding:8px 0; display:block; } }
 </style>
 </head>
@@ -81,6 +93,32 @@
       </p>
       <table><thead><tr><th>When</th><th>Type</th><th>Guest</th><th>Details</th><th>Status</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table>
       <p class="muted" id="empty"></p>
+    </div>
+    <div class="card">
+      <h1>Website Content <span class="muted" id="cmwhen"></span></h1>
+      <p class="muted">Menu ke items/prices aur gallery ki photos yahan se badlein — <b>Save</b> dabate hi website par live (≈1 minute cache). Server/CMS down ho to website apna purana menu dikhati rehti hai.</p>
+      <p>
+        <button id="cmstab-menu">Menu editor</button>
+        <button class="ghost" id="cmstab-gal">Gallery photos</button>
+        <button class="ghost" id="cm-reload">Reload</button>
+      </p>
+      <div id="cms-menu">
+        <p>
+          <label>Tab: <select id="cm-tab"></select></label>
+          <label>Half portion extra ₹: <input type="number" id="cm-halfextra" min="0" max="200" style="width:5rem"></label>
+        </p>
+        <div id="cm-rows"></div>
+        <p><button class="ghost" id="cm-add">+ Naya item</button></p>
+      </div>
+      <div id="cms-gal" class="hidden">
+        <p><input type="file" id="gal-file" accept="image/png,image/jpeg,image/webp"> <button id="gal-up">Photo upload karein</button> <span class="muted" id="galmsg"></span></p>
+        <p class="muted">Photo Google Drive par save hoti hai (public-view link). Hatane ke liye photo ke neeche ✕ dabayein, phir Save.</p>
+        <div id="gal-grid" class="galgrid"></div>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button id="cm-save">Save to website</button>
+        <span class="muted" id="cm-status"></span>
+      </div>
     </div>
     <p class="muted">⚠️ Dashboard sirf aapke liye hai. Enquiry ka matlab booking CONFIRMED nahi — guest ko hotel call/WhatsApp par confirm karein.</p>
   </section>
