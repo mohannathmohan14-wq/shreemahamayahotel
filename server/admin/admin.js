@@ -278,6 +278,17 @@
       tabObj().list.push({ name: { en: "", hi: "" }, price: "₹0" }); renderRows();
     });
     $("#cm-save").addEventListener("click", saveCMS);
+    $("#cm-import").addEventListener("click", async () => {
+      status("Site se menu import ho raha hai…");
+      const r = await call("/api/admin/seed-menu");
+      if (r.status === 401) return status("Login zaroori.");
+      if (!r.data.ok) return status("Import fail: " + (r.data.error || "unknown"));
+      CMS.menu = r.data.menu;
+      CMS.gallery = CMS.gallery || [];
+      curTab = Object.keys(CMS.menu)[0] || "";
+      renderTabSelect(); renderRows();
+      status("✅ Poora site menu editor me aa gaya — edit karke Save karein.");
+    });
     $("#cm-reload").addEventListener("click", loadCMS);
     $("#gal-up").addEventListener("click", uploadPhoto);
   }
