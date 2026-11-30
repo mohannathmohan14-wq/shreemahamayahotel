@@ -1,0 +1,28 @@
+/* Quick Services tiles — brand style (v1) */
+.quick { padding: 54px 0 6px; }
+.quick-h { font-family: var(--font-display); font-size: clamp(1.35rem, 3.4vw, 1.9rem); color: var(--maroon-900, #4a1120); text-align: center; }
+.quick-h span { font-size: 0.72em; color: var(--ink-3); font-family: var(--font-body); font-weight: 400; }
+.quick-sub { display: block; text-align: center; font-size: 0.82rem; color: var(--ink-3); margin: 6px 0 20px; }
+.quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.q-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 108px; padding: 14px 10px; border-radius: var(--radius);
+  border: 1px solid rgba(185, 138, 62, 0.35); background: #fff; text-decoration: none;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.q-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow-soft); }
+.q-tile .qi { display: inline-flex; color: var(--gold); }
+.q-tile .qi svg { width: 24px; height: 24px; }
+.q-tile b { font-size: 0.95rem; color: var(--maroon-800); font-weight: 600; }
+.q-tile small { font-size: 0.72rem; color: var(--ink-3); }
+.q-tile.q-call { background: var(--maroon-800); border-color: var(--maroon-800); }
+.q-tile.q-call b, .q-tile.q-call small { color: var(--ivory); }
+.q-tile.q-call .qi { color: var(--gold); }
+.q-tile.q-wa { background: var(--wa, #25d366); border-color: var(--wa, #25d366); }
+.q-tile.q-wa b, .q-tile.q-wa small { color: #0b3d20; }
+.q-tile.q-wa .qi { color: #0b3d20; }
+@media (max-width: 700px) {
+  .quick { padding-top: 40px; }
+  .quick-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .q-tile { min-height: 96px; }
+}
