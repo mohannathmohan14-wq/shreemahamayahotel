@@ -27,6 +27,9 @@ Apps Script auto-deploy NAHIN hota — Code.gs manual paste hota hai (neeche Ste
    - **Netlify** limit ki wajah se abhi ruk sakta hai — limit khulte hi isi commit se deploy ho jayega.
 3. **CMS chalu karna (jab chahiye):** GAS me naya Code.gs → New version → `/exec` URL → Render env me
    `CMS_URL` + `CMS_TOKEN` jodein (env save karte hi Render auto-redeploy) → dashboard se Save.
+   `apps-script/` ki files GitHub par push karna **optional** hai — GAS ka deploy Google ke servers se
+   hota hai, GitHub se nahi. Repo copy sirf backup hai; skip karein to bhi koi functionality nahi rukti.
+   (Render sirf `/exec` URL se HTTP call karta hai; Netlify in files ko serve nahi karta.)
 
 ## Ek baar ka setup (3 step)
 
@@ -49,6 +52,13 @@ Save karein — Render khud redeploy kar dega. (Baaki env jaise OWNER_PASSWORD w
 Pehli baar status dikhega "CMS khali — pehli baar Save karne par site par live hoga." Jab tak aap
 Save nahi karte, website apna purana bundle menu (`menu.js`) + static gallery dikhati rehti hai —
 **kuch bhi tootne ka risk nahi.**
+
+## Pehla Save — SAFETY ke saath (zaroori padhein)
+
+CMS khaali ho to editor bhi khaali dikhta hai. **Khaali editor me 2-4 item bhar kar Save mat karein** —
+site par sirf wahi items reh jayenge! Pehle **"Purana site menu import karein"** button dabayein:
+live site ka poora menu (saare tabs + items) editor me aa jayega. Phir uske upar edit karke Save karein.
+(Button server-side site ke `menu.js` se padhta hai — browser/CORS se koi lena-dena nahi.)
 
 ## Roz ka use
 
