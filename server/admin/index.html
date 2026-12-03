@@ -35,10 +35,13 @@
   .hidden { display:none; }
   .err { color:#a12626; font-size:.84rem; margin-top:6px; }
   .galgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:10px; margin-top:10px; }
-  .galgrid figure { margin:0; position:relative; }
-  .galgrid img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; border:1px solid rgba(185,138,62,.4); display:block; }
-  .galgrid button { position:absolute; top:4px; right:4px; padding:2px 8px; border-radius:8px; background:#7a1626; color:#fff; border:0; cursor:pointer; }
-  .galgrid figcaption { font-size:.7rem; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .galgrid figure { margin:0; position:relative; min-width:0; }
+  .galgrid img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:10px; border:1px solid rgba(185,138,62,.4); display:block; background:var(--ivory); }
+  .gal-tools { position:absolute; top:4px; right:4px; display:flex; gap:3px; }
+  .gal-tools button { position:static; padding:2px 7px; border-radius:7px; background:#7a1626; color:#fff; border:0; cursor:pointer; line-height:1.3; }
+  .gal-tools button:disabled { opacity:.45; cursor:not-allowed; }
+  .galgrid figcaption { font-size:.7rem; overflow-wrap:anywhere; line-height:1.35; margin-top:3px; }
+  #gal-scope { width:min(100%,420px); background:#fff; }
   #cm-rows .cmrow { display:grid; grid-template-columns:1.2fr 1.2fr 11rem 1fr 6rem; gap:6px; align-items:center; padding:6px 0; border-bottom:1px dashed rgba(185,138,62,.35); }
   #cm-rows .cmrow input[type=text], #cm-rows .cmrow input[type=number] { padding:7px 9px; font-size:.82rem; width:100%; box-sizing:border-box; }
   #cm-rows .pair { display:flex; gap:6px; }
@@ -96,7 +99,7 @@
     </div>
     <div class="card">
       <h1>Website Content <span class="muted" id="cmwhen"></span></h1>
-      <p class="muted">Menu ke items/prices aur gallery ki photos yahan se badlein — <b>Save</b> dabate hi website par live (≈1 minute cache). Server/CMS down ho to website apna purana menu dikhati rehti hai.</p>
+      <p class="muted">Menu ke items/prices, top slider, rooms aur website gallery ki photos yahan se badlein. <b>Save</b> dabane ke baad CMS update hota hai (≈1 minute cache); website ka pehla CMS-enabled Netlify deploy zaroori hai.</p>
       <p>
         <button id="cmstab-menu">Menu editor</button>
         <button class="ghost" id="cmstab-gal">Gallery photos</button>
@@ -112,8 +115,18 @@
         <p><button class="ghost" id="cm-add">+ Naya item</button></p>
       </div>
       <div id="cms-gal" class="hidden">
-        <p><input type="file" id="gal-file" accept="image/png,image/jpeg,image/webp"> <button id="gal-up">Photo upload karein</button> <span class="muted" id="galmsg"></span></p>
-        <p class="muted">Photo Google Drive par save hoti hai (public-view link). Hatane ke liye photo ke neeche ✕ dabayein, phir Save.</p>
+        <p><label for="gal-scope"><b>Kaunsi photos badalni hain?</b></label><br>
+          <select id="gal-scope">
+            <option value="gallery">Website Gallery (neeche wali photos)</option>
+            <option value="hero">Homepage top slider</option>
+            <option value="room-standard">Standard AC room</option>
+            <option value="room-deluxe">Deluxe AC room</option>
+            <option value="room-family">Family AC room</option>
+          </select>
+        </p>
+        <p class="muted" id="galhelp"></p>
+        <p><input type="file" id="gal-file" accept="image/png,image/jpeg,image/webp"> <button id="gal-up">Is section me photo add karein</button> <span class="muted" id="galmsg"></span></p>
+        <p class="muted">Current site photos pehle se list me hain. ↑/↓ se order badlein, ✕ se hatayein, phir <b>Save to website</b>. Upload Google Drive par hota hai (PNG/JPG/WebP, 4MB tak).</p>
         <div id="gal-grid" class="galgrid"></div>
       </div>
       <div class="row" style="margin-top:12px">

@@ -138,6 +138,44 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>\"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const SITE_ORIGIN = "https://shreemahamayahotelpallu.netlify.app";
+  /* Existing bundle photos become editable defaults the first time a photo section is opened. */
+  const PHOTO_SECTIONS = {
+    gallery: { label: "Website Gallery", help: "Website ke neeche Gallery section ki tasveerein.", defaults: [
+      { url: "/images/hero/hero-1.webp", alt: "Hotel front view at Pallu", cap: "The Hotel · होटल", ar: "3/3.9" },
+      { url: "/images/hero/hero-2.webp", alt: "Dining hall", cap: "Dining Hall · भोजन कक्ष", ar: "3/4" },
+      { url: "/images/rooms/room-standard.webp", alt: "Guest room at Shri Maha Maya", cap: "Guest Room · अतिथि कक्ष", ar: "4/3.2" },
+      { url: "/images/food/food-thali.webp", alt: "Rajasthani thali", cap: "Rajasthani Thali · राजस्थानी थाली", ar: "4/3" },
+      { url: "/images/hero/hero-3.webp", alt: "Hotel reception", cap: "Reception · स्वागत कक्ष", ar: "3/4.4" },
+      { url: "/images/rooms/room-deluxe.webp", alt: "Guest room at Shri Maha Maya", cap: "Guest Room · अतिथि कक्ष", ar: "3/3.9" },
+      { url: "/images/rooms/room-standard-2.webp", alt: "Guest room at Shri Maha Maya", cap: "Guest Room · अतिथि कक्ष", ar: "4/3" },
+      { url: "/images/rooms/room-deluxe-2.webp", alt: "Guest room at Shri Maha Maya", cap: "Guest Room · अतिथि कक्ष", ar: "3/4" },
+      { url: "/images/rooms/room-family-2.webp", alt: "Guest room at Shri Maha Maya", cap: "Guest Room · अतिथि कक्ष", ar: "4/3" },
+      { url: "/images/rooms/room-deluxe-3.webp", alt: "Deluxe room at Shri Maha Maya", cap: "Deluxe Room · डीलक्स कक्ष", ar: "4/3.4" },
+      { url: "/images/rooms/room-family-3.webp", alt: "Family room at Shri Maha Maya", cap: "Family Room · फ़ैमिली कक्ष", ar: "3/4.6" },
+      { url: "/images/rooms/room-family.webp", alt: "Family room at Shri Maha Maya", cap: "Family Room · फ़ैमिली कक्ष", ar: "4/3" },
+    ] },
+    hero: { label: "Homepage top slider", help: "Homepage ke bade top slider ki photos. Order ko ↑/↓ se badlein.", defaults: [
+      { url: "/images/hero/hero-1.webp", alt: "Hotel front view at Pallu", cap: "Hotel front view" },
+      { url: "/images/hero/hero-2.webp", alt: "Dining hall at Shri Maha Maya", cap: "Dining hall" },
+      { url: "/images/hero/hero-3.webp", alt: "Reception area at Shri Maha Maya", cap: "Reception area" },
+    ] },
+    "room-standard": { label: "Standard AC room", help: "Homepage ke Standard AC Room card/slider ki photos.", defaults: [
+      { url: "/images/rooms/room-standard.webp", alt: "Standard AC room", cap: "Standard AC Room · स्टैण्डर्ड एसी कमरा" },
+      { url: "/images/rooms/room-standard-2.webp", alt: "Standard AC room", cap: "Standard AC Room · स्टैण्डर्ड एसी कमरा" },
+    ] },
+    "room-deluxe": { label: "Deluxe AC room", help: "Homepage ke Deluxe AC Room card/slider ki photos.", defaults: [
+      { url: "/images/rooms/room-deluxe-3.webp", alt: "Deluxe AC room", cap: "Deluxe AC Room · डीलक्स एसी कमरा" },
+      { url: "/images/rooms/room-deluxe.webp", alt: "Deluxe AC room", cap: "Deluxe AC Room · डीलक्स एसी कमरा" },
+      { url: "/images/rooms/room-deluxe-2.webp", alt: "Deluxe AC room", cap: "Deluxe AC Room · डीलक्स एसी कमरा" },
+    ] },
+    "room-family": { label: "Family AC room", help: "Homepage ke Family AC Room card/slider ki photos.", defaults: [
+      { url: "/images/rooms/room-family-3.webp", alt: "Family AC room", cap: "Family AC Room · फ़ैमिली एसी कमरा" },
+      { url: "/images/rooms/room-family.webp", alt: "Family AC room", cap: "Family AC Room · फ़ैमिली एसी कमरा" },
+      { url: "/images/rooms/room-family-2.webp", alt: "Family AC room", cap: "Family AC Room · फ़ैमिली एसी कमरा" },
+    ] },
+  };
+  const photoSection = (g) => g && g.section ? g.section : "gallery";
   const mem = {};
   const store = { get(k) { try { return sessionStorage.getItem(k); } catch (e) { return mem[k] || null; } }, set(k, v) { try { sessionStorage.setItem(k, v); } catch (e) { mem[k] = v; } } };
   const tok = () => store.get("smm-token") || "";
@@ -147,6 +185,7 @@
   }
   let CMS = { menu: null, gallery: null, updatedAt: "" };
   let curTab = "";
+  let activePhotoSection = "gallery";
 
   const num = (s) => { const n = parseInt(String(s || "").replace(/[^0-9]/g, ""), 10); return isNaN(n) ? 0 : n; };
   const rs = (n) => "₹" + n;
@@ -209,14 +248,43 @@
     if (!tb.title) tb.title = { en: curTab, hi: curTab };
   }
 
+  function seedMissingPhotoSections() {
+    if (!Array.isArray(CMS.gallery)) CMS.gallery = [];
+    const present = new Set(CMS.gallery.map(photoSection));
+    let added = 0;
+    Object.keys(PHOTO_SECTIONS).forEach((section) => {
+      if (present.has(section)) return;
+      PHOTO_SECTIONS[section].defaults.forEach((g) => { CMS.gallery.push(Object.assign({ section }, g)); added++; });
+    });
+    return added;
+  }
+  function photoPreviewUrl(url) {
+    const s = String(url || "");
+    if (/^https?:\/\//i.test(s) || /^data:image\//i.test(s)) return s;
+    return SITE_ORIGIN + "/" + s.replace(/^\/+/, "");
+  }
+  function movePhoto(index, direction) {
+    const group = (CMS.gallery || []).map((g, i) => photoSection(g) === activePhotoSection ? i : -1).filter((i) => i >= 0);
+    const pos = group.indexOf(index), other = group[pos + direction];
+    if (pos < 0 || other == null) return;
+    [CMS.gallery[index], CMS.gallery[other]] = [CMS.gallery[other], CMS.gallery[index]];
+    renderGal(); status("Photo order badla — Save dabayein.");
+  }
   function renderGal() {
     const grid = $("#gal-grid"); grid.innerHTML = "";
-    (CMS.gallery || []).forEach((g, i) => {
+    const def = PHOTO_SECTIONS[activePhotoSection] || PHOTO_SECTIONS.gallery;
+    $("#galhelp").textContent = def.help;
+    const entries = (CMS.gallery || []).map((g, i) => ({ g, i })).filter(({ g }) => photoSection(g) === activePhotoSection);
+    entries.forEach(({ g, i }, pos) => {
       const f = document.createElement("figure");
-      f.innerHTML = `<img src="${esc(g.url)}" alt="${esc(g.alt || "")}" loading="lazy"><button data-gdel="${i}" title="Hatayein">✕</button><figcaption>${esc(g.cap || g.alt || "")}</figcaption>`;
+      f.innerHTML = `<img src="${esc(photoPreviewUrl(g.url))}" alt="${esc(g.alt || "")}" loading="lazy"><div class="gal-tools"><button class="ghost" data-gup="${i}" title="Upar le jaayein" ${pos === 0 ? "disabled" : ""}>↑</button><button class="ghost" data-gdown="${i}" title="Neeche le jaayein" ${pos === entries.length - 1 ? "disabled" : ""}>↓</button><button data-gdel="${i}" title="Hatayein">✕</button></div><figcaption>${esc(g.cap || g.alt || "")}</figcaption>`;
       grid.appendChild(f);
     });
+    grid.querySelectorAll("[data-gup]").forEach((b) => b.addEventListener("click", () => movePhoto(Number(b.dataset.gup), -1)));
+    grid.querySelectorAll("[data-gdown]").forEach((b) => b.addEventListener("click", () => movePhoto(Number(b.dataset.gdown), 1)));
     grid.querySelectorAll("[data-gdel]").forEach((b) => b.addEventListener("click", () => {
+      const n = entries.length;
+      if (n <= 1) return status("Kam se kam ek photo is section me rehni chahiye.");
       CMS.gallery.splice(Number(b.dataset.gdel), 1); renderGal(); status("Photo hatayi — Save dabayein.");
     }));
   }
@@ -229,11 +297,13 @@
     if (r.status === 401) { status("Login zaroori."); return; }
     CMS.menu = r.data && r.data.menu ? r.data.menu : {};
     CMS.gallery = r.data && Array.isArray(r.data.gallery) ? r.data.gallery : [];
+    const seededPhotos = seedMissingPhotoSections();
     CMS.updatedAt = (r.data && r.data.updatedAt) || "";
     $("#cmwhen").textContent = CMS.updatedAt ? "· saved " + CMS.updatedAt.slice(0, 16).replace("T", " ") : "· abhi koi CMS content nahi (site bundle menu use karti hai)";
     curTab = Object.keys(CMS.menu)[0] || "";
     renderTabSelect(); renderRows(); renderGal();
-    status(r.data && r.data.source === "none" ? "CMS khali — pehli baar Save karne par site par live hoga." : "Load ho gaya.");
+    const loadStatus = r.data && r.data.source === "none" ? "CMS khali — pehli baar Save karne par site par live hoga." : "Load ho gaya.";
+    status(loadStatus + (seededPhotos ? " Current site ke slider/rooms/gallery photos edit list me load hain." : ""));
   }
 
   async function saveCMS() {
@@ -251,16 +321,21 @@
     const inp = $("#gal-file"); const f = inp.files && inp.files[0];
     if (!f) return ($("#galmsg").textContent = "Pehle photo chunein.");
     if (f.size > 4 * 1024 * 1024) return ($("#galmsg").textContent = "Photo 4MB se chhoti ho.");
+    const section = PHOTO_SECTIONS[activePhotoSection] ? activePhotoSection : "gallery";
+    seedMissingPhotoSections();
+    const count = (CMS.gallery || []).filter((g) => photoSection(g) === section).length;
+    const max = section === "gallery" ? 24 : 12;
+    if (count >= max) return ($("#galmsg").textContent = "Is section me maximum " + max + " photos ho sakti hain.");
     $("#galmsg").textContent = "Upload ho rahi hai…";
     const dataUrl = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(f); });
     const r = await call("/api/upload", { method: "POST", body: JSON.stringify({ dataUrl }) });
     if (!r.data.ok) { $("#galmsg").textContent = "Upload fail: " + (r.data.error || "unknown"); return; }
     const base = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
     CMS.gallery = CMS.gallery || [];
-    CMS.gallery.push({ url: r.data.url, alt: base || "Shri Maha Maya", cap: base || "" });
+    CMS.gallery.push({ section, url: r.data.url, alt: base || "Shri Maha Maya", cap: base || "" });
     renderGal(); inp.value = "";
     $("#galmsg").textContent = "";
-    status("Photo jud gayi — 'Save to website' dabayein.");
+    status(PHOTO_SECTIONS[section].label + " me photo jud gayi — 'Save to website' dabayein.");
   }
 
   function wire() {
@@ -272,6 +347,10 @@
     };
     m.addEventListener("click", () => show("menu"));
     g.addEventListener("click", () => show("gal"));
+    $("#gal-scope").addEventListener("change", (e) => {
+      activePhotoSection = PHOTO_SECTIONS[e.target.value] ? e.target.value : "gallery";
+      renderGal(); $("#galmsg").textContent = "";
+    });
     $("#cm-tab").addEventListener("change", (e) => { collectRows(); curTab = e.target.value; $("#cm-halfextra").value = tabObj() ? (tabObj().halfExtra || 0) : 0; renderRows(); });
     $("#cm-add").addEventListener("click", () => {
       collectRows(); if (!CMS.menu[curTab]) CMS.menu[curTab] = { title: { en: curTab || "New Tab", hi: curTab || "New Tab" }, featured: [], list: [] };
