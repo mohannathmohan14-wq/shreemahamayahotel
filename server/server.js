@@ -354,13 +354,19 @@ const server = http.createServer(async (req, res) => {
 
     /* --- v33 owner: editor ko live site ke bundle menu se seed karein (CMS khali ho to partial-save se bachaav) --- */
     if (p === "/api/admin/seed-menu" && req.method === "GET") {
-      const origin = ALLOWED_ORIGIN || "https://shreemahamayahotelpallu.netlify.app";
-      try {
+      /* pehle backend ke saath aaya taaza menu snapshot (Netlify limited/purani ho to bhi sahi menu),
+         warna fallback: live site ka menu.js */
+      let code = "";
+      try { code = fs.readFileSync(path.join(__dirname, "seed", "menu.js"), "utf8"); } catch (e) { code = ""; }
+      if (!code) {
+        const origin = ALLOWED_ORIGIN || "https://shreemahamayahotelpallu.netlify.app";
         const ac = new AbortController(); const to = setTimeout(() => ac.abort(), 9000);
         const r = await fetch(origin.replace(/\/$/, "") + "/assets/js/menu.js", { signal: ac.signal });
         clearTimeout(to);
         if (!r.ok) throw new Error("http-" + r.status);
-        const code = await r.text();
+        code = await r.text();
+      }
+      try {
         const sandbox = { window: {} };
         vm.runInNewContext(code, sandbox, { timeout: 3000 });
         const menu = sandbox.window && sandbox.window.MENU;
