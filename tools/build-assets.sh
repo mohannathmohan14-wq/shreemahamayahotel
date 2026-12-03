@@ -36,3 +36,5 @@ node tools/perf-test.js  | tail -1
 
 echo
 echo "AB index.html me ?v= bump karna MAT BHOOLEIN (style.css / app.js / agent.js)."
+# v33: seed snapshot taaza rakho (dashboard import button)
+cp assets/js/menu.js server/seed/menu.js

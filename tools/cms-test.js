@@ -75,11 +75,17 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     chk("owner login token milta hai", !!token);
     let rs = await fetch(B + "/api/admin/seed-menu", { headers: { Authorization: "Bearer " + token } });
     let ds = await rs.json();
-    chk("seed-menu: live site ka poora menu editor ke liye milta hai", rs.status === 200 && ds.ok && !!ds.menu["tab-paneer"] && Object.keys(ds.menu).length >= 10);
+    chk("seed-menu: poora menu milta hai (snapshot-preferred)", rs.status === 200 && ds.ok && !!ds.menu["tab-paneer"] && Object.keys(ds.menu).length >= 10);
+    chk("seed-menu: badge/special tag snapshot se sahi aata hai", !!(ds.menu["tab-paneer"].featured || []).some((i) => i.badge));
     rs = await fetch(B + "/api/admin/seed-menu");
     chk("seed-menu bina token par 401", rs.status === 401);
     const MENU = { "tab-test": { title: { en: "Test Tab", hi: "टेस्ट" }, halfExtra: 10, featured: [{ name: { en: "CMS Paneer", hi: "सीएमएस पनीर" }, price: "₹300", badge: true }], list: [{ name: { en: "CMS Dal", hi: "सीएमएस दाल" }, price: "₹120" }] } };
-    const GAL = [{ url: "https://lh3.googleusercontent.com/d/STUB1", alt: "CMS photo", cap: "CMS Cap" }];
+    const GAL = [
+      { section: "gallery", url: "https://lh3.googleusercontent.com/d/STUB1", alt: "CMS photo", cap: "CMS Cap" },
+      { section: "hero", url: "https://lh3.googleusercontent.com/d/STUBH1", alt: "CMS hero one", cap: "Hero one" },
+      { section: "hero", url: "https://lh3.googleusercontent.com/d/STUBH2", alt: "CMS hero two", cap: "Hero two" },
+      { section: "room-standard", url: "https://lh3.googleusercontent.com/d/STUBR1", alt: "CMS standard room", cap: "Standard room" },
+    ];
     r = await fetch(B + "/api/content", { method: "PUT", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ menu: MENU, gallery: GAL }) });
     d = await j(r);
     chk("PUT save hota hai (GAS setcontent proxy)", r.status === 200 && d.ok && !!d.updatedAt);
@@ -87,7 +93,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     /* 4 — GET ab content deta hai (cache invalidate hua) */
     r = await fetch(B + "/api/content");
     d = await j(r);
-    chk("GET ke baad menu+gallery wapas milte hain", d.ok && d.menu && d.menu["tab-test"] && d.gallery.length === 1);
+    chk("GET ke baad menu+poora section-tagged photo array wapas milta hai", d.ok && d.menu && d.menu["tab-test"] && d.gallery.length === GAL.length && d.gallery.some((g) => g.section === "hero") && d.gallery.some((g) => g.section === "room-standard"));
 
     /* 5 — galat shape reject */
     r = await fetch(B + "/api/content", { method: "PUT", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ menu: [1, 2], gallery: [] }) });
@@ -123,6 +129,34 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
       return f ? { src: f.querySelector("img").src, cap: f.querySelector(".cap").textContent, n: document.querySelectorAll(".gallery .masonry figure").length } : null;
     });
     chk("gallery CMS photo se swap hui (1 figure, cap set)", !!gfig && gfig.n === 1 && /STUB1/.test(gfig.src) && gfig.cap === "CMS Cap");
+    const heroState = await page.evaluate(() => ({
+      count: document.querySelectorAll(".hero-slides .hero-slide").length,
+      srcs: [...document.querySelectorAll(".hero-slides .hero-slide img")].map((im) => im.getAttribute("src")),
+      dots: document.querySelectorAll("#hero-dots button").length,
+      active: [...document.querySelectorAll(".hero-slides .hero-slide")].findIndex((s) => s.classList.contains("active")),
+      priority: document.querySelector(".hero-slides .hero-slide img")?.getAttribute("fetchpriority"),
+    }));
+    chk("hero slider CMS photos/order/dots hydrate correctly", heroState.count === 2 && heroState.srcs[0]?.includes("STUBH1") && heroState.srcs[1]?.includes("STUBH2") && heroState.dots === 2 && heroState.active === 0 && heroState.priority === "high");
+    const roomState = await page.evaluate(() => {
+      const standard = document.querySelector('[data-room-key="standard"]');
+      const deluxe = document.querySelector('[data-room-key="deluxe"]');
+      const family = document.querySelector('[data-room-key="family"]');
+      return {
+        standard: standard ? { count: standard.querySelectorAll(".room-slide").length, data: JSON.parse(standard.dataset.imgs || "[]") } : null,
+        deluxe: deluxe ? deluxe.querySelectorAll(".room-slide").length : 0,
+        family: family ? family.querySelectorAll(".room-slide").length : 0,
+      };
+    });
+    chk("standard room CMS photo hydrates while other room fallbacks remain", !!roomState.standard && roomState.standard.count === 1 && /STUBR1/.test(roomState.standard.data[0].src) && roomState.deluxe === 3 && roomState.family === 3);
+    await page.setViewport({ width: 320, height: 844 }); await sleep(100);
+    const mobileWidth = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth, room: document.querySelector('[data-room-key="standard"]')?.getBoundingClientRect().width }));
+    chk("CMS-driven photos fit the narrow mobile layout without horizontal overflow", mobileWidth.document === mobileWidth.viewport && mobileWidth.room <= mobileWidth.viewport);
+    await page.setViewport({ width: 390, height: 844 });
+    /* CMS room photo still opens in the room lightbox */
+    await page.click("[data-room-key=standard] .room-media"); await sleep(400);
+    const roomLightbox = await page.evaluate(() => document.getElementById("lb-stage-img")?.src || "");
+    chk("CMS room photo lightbox opens with managed image", /STUBR1/.test(roomLightbox));
+    await page.click("#lb-close"); await sleep(100);
     /* lightbox naye figure par kaam karta hai */
     await page.evaluate(() => document.querySelector(".gallery .masonry figure.g-item").scrollIntoView({ behavior: "instant" }));
     await sleep(300);
@@ -145,6 +179,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await sleep(1500);
     const txt2 = await page2.evaluate(() => document.getElementById("food-tabs-body").textContent);
     chk("CMS+cache dono dead → bundle menu fallback (Kadhai Paneer)", /Kadhai Paneer/.test(txt2));
+    const fallbackPhotos = await page2.evaluate(() => ({
+      hero: document.querySelectorAll(".hero-slides .hero-slide").length,
+      firstHero: document.querySelector(".hero-slides .hero-slide img")?.getAttribute("src"),
+      standard: JSON.parse(document.querySelector('[data-room-key="standard"]')?.dataset.imgs || "[]"),
+      standardSlides: document.querySelectorAll('[data-room-key="standard"] .room-slide').length,
+    }));
+    chk("CMS unavailable → original static hero and room photos remain", fallbackPhotos.hero === 3 && /images\/hero\/hero-1\.webp/.test(fallbackPhotos.firstHero || "") && fallbackPhotos.standardSlides === 2 && /images\/rooms\/room-standard\.webp/.test(fallbackPhotos.standard[0]?.src || ""));
     await browser2.close();
     srv2.kill();
   } catch (e) {
