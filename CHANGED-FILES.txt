@@ -1,9 +1,32 @@
-Update2 (seed-menu safety button): sirf ye 6 files badli hain pichle push ke baad.
-ZAROORI: server/ ki 3 files (Render). Optional repo-complete: tools/ ki 2 + docs guide.
-Code.gs ISME NAHIN hai — wo badla nahi, dubara paste NA karein.
+LATEST PATCH — photo manager; includes the prior Food Order Details package because no push/deploy was confirmed.
+
+Photo management added to Owner Dashboard → Website Content → Gallery photos:
+- section picker: Website Gallery, Homepage top slider, Standard AC room, Deluxe AC room, Family AC room
+- section-scoped upload, reorder, remove; current static images are seeded as defaults on first load
+- site hydrates CMS hero/room photos, while retaining static hero/room/gallery fallbacks
+- narrow-phone horizontal overflow fixed without changing the site's visual palette or typography
+
+Apply by extracting at repository root and overwriting matching paths. `server/server.js` and the earlier food-order files are included to preserve the latest previously packaged changes. Apps Script persistence already stores the gallery as an opaque JSON array, so this patch does not change `apps-script/Code.gs`, require a Code.gs redeploy, or change Render environment variables.
+
+Validation run locally: production asset build; build regressions 91/91, 6/6, 27/27, 16/16; CMS integration 22/22; admin smoke 15 checks; site audit 62/62; button audit 45/45; cart tests 18/18 and browser E2E 22/22. No production push or deployment was performed.
+
+Files:
+assets/js/app.src.js
+assets/js/app.js
+assets/css/style.src.css
+assets/css/style.css
+index.html
+location/index.html
+contact/index.html
+rooms/index.html
+restaurant/index.html
 server/server.js
+server/seed/menu.js
 server/admin/index.html
 server/admin/admin.js
+tools/build-assets.sh
 tools/cms-test.js
 tools/admin-smoke.js
+tools/cart-test.js
+tools/cart-e2e.js
 docs/OWNER-CMS-GUIDE.md
