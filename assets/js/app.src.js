@@ -131,7 +131,13 @@ const I18N = {
   "cart.empty": { en: "Cart is empty — add items from the menu above.", hi: "कार्ट खाली है — ऊपर मेनू से आइटम जोड़िए।" },
   "cart.total": { en: "Total", hi: "कुल" },
   "cart.send":  { en: "Send Order on WhatsApp", hi: "ऑर्डर WhatsApp पर भेजें" },
-  "cart.note":  { en: "WhatsApp will open with your order — press send there. Payment at hotel: Cash or UPI. The hotel confirms on WhatsApp; nothing is charged here.", hi: "WhatsApp खुलेगा — वहाँ send दबाइए। भुगतान होटल पर: नकद या UPI। पुष्टि WhatsApp पर मिलेगी; यहाँ कुछ भी नहीं कटता।" },
+  "cart.type.label": { en: "How would you like your food?", hi: "खाना यहीं खाएँगे या पैक करवाएँगे?" },
+  "cart.type.dinein": { en: "Eat here · Dine-in", hi: "यहीं बैठकर खाएँ" },
+  "cart.type.takeaway": { en: "Takeaway / Parcel", hi: "पैक करवाकर ले जाएँ" },
+  "cart.type.err": { en: "Choose dine-in or takeaway to continue.", hi: "आगे बढ़ने के लिए चुनें: यहीं खाना है या पैक करवाना है।" },
+  "cart.ref.label": { en: "Your order reference", hi: "आपका ऑर्डर नंबर" },
+  "cart.ref.note": { en: "Keep this number and show it when collecting your order.", hi: "यह नंबर संभालकर रखें और ऑर्डर लेते समय दिखाएँ।" },
+  "cart.note":  { en: "WhatsApp opens with your order and reference — press Send there. The hotel confirms on WhatsApp; pay at the hotel by Cash or UPI.", hi: "ऑर्डर और नंबर WhatsApp पर खुलेंगे — वहाँ Send दबाएँ। होटल की पुष्टि के बाद ही ऑर्डर पक्का होगा; भुगतान होटल पर नकद/UPI से।" },
   "cart.popup": { en: "WhatsApp did not open? Tap here to send:", hi: "WhatsApp नहीं खुला? भेजने के लिए यहाँ दबाइए:" },
   "cart.rm":    { en: "Remove item", hi: "आइटम हटाएँ" },
   "food.note": { en: "All prices include GST. Menu changes with the season — ask our team about today’s specials.", hi: "सभी दाम GST सहित हैं। मेनू मौसम के अनुसार बदलता है — आज के विशेष व्यंजन के बारे में हमारी टीम से पूछें।" },
@@ -406,7 +412,7 @@ const secObs = new IntersectionObserver((entries) => {
 document.querySelectorAll("main section[id]").forEach((s) => secObs.observe(s));
 
 /* ---------- Hero slider ---------- */
-const slides = [...document.querySelectorAll(".hero-slide")];
+let slides = [...document.querySelectorAll(".hero-slide")];
 const dotsWrap = document.getElementById("hero-dots");
 let cur = 0, heroTimer;
 if (dotsWrap) slides.forEach((_, i) => {
@@ -416,7 +422,7 @@ if (dotsWrap) slides.forEach((_, i) => {
   b.addEventListener("click", () => goSlide(i));
   dotsWrap.appendChild(b);
 });
-const dots = dotsWrap ? [...dotsWrap.children] : [];
+let dots = dotsWrap ? [...dotsWrap.children] : [];
 function goSlide(i) {
   if (!slides.length) return;   /* static pages par slider nahi */
   cur = (i + slides.length) % slides.length;
@@ -433,7 +439,7 @@ function heroAuto() { clearInterval(heroTimer); heroTimer = setInterval(() => go
    Slides 2-3 ki images LCP (slide-1 + fonts + CSS) ke BAAD load hoti hain,
    taaki mobile par 330+ KB critical path se hat jaye. Markup me unki src ki
    jagah chhota SVG placeholder hai; asli URL data-src/data-srcset me hai. */
-const lazyHeroImgs = [...document.querySelectorAll(".hero-slide img[data-src]")];
+let lazyHeroImgs = [...document.querySelectorAll(".hero-slide img[data-src]")];
 let heroHydrated = false;
 function hydrateHeroSlides() {
   if (heroHydrated) return;
@@ -593,9 +599,46 @@ let cart = (() => { try { const c = JSON.parse(localStorage.getItem(CART_KEY) ||
 const cartSave = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} };
 const cartTotal = () => cart.reduce((s, it) => s + it.price * it.qty, 0);
 const cartCount = () => cart.reduce((s, it) => s + it.qty, 0);
+let lastFoodOrderKey = "", lastFoodOrderNo = "";
+function makeFoodOrderNo() {
+  let date = "";
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", year: "2-digit", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
+    const p = {}; parts.forEach((x) => { if (x.type !== "literal") p[x.type] = x.value; });
+    date = p.year + p.month + p.day;
+  } catch (e) {
+    const d = new Date(); date = String(d.getFullYear()).slice(-2) + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+  }
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = new Uint8Array(10);
+  try {
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(bytes);
+    else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+  } catch (e) { for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256); }
+  let suffix = "";
+  for (let i = 0; i < bytes.length; i++) suffix += alphabet[bytes[i] % alphabet.length];
+  return "SMM-" + date + "-" + suffix;
+}
+function currentFoodOrderNo(name, phone, orderType) {
+  const key = JSON.stringify([name, phone, orderType, cart.map((it) => [it.en, it.size, it.price, it.qty])]);
+  if (!lastFoodOrderNo || key !== lastFoodOrderKey) { lastFoodOrderKey = key; lastFoodOrderNo = makeFoodOrderNo(); }
+  return lastFoodOrderNo;
+}
+function invalidateFoodOrderRef() {
+  lastFoodOrderKey = ""; lastFoodOrderNo = "";
+  const ref = document.getElementById("cart-order-ref");
+  if (ref) ref.classList.add("hidden");
+}
+function updateCartTypeStyles() {
+  [["cart-type-dinein", "cart-type-dinein-label"], ["cart-type-takeaway", "cart-type-takeaway-label"]].forEach((pair) => {
+    const input = document.getElementById(pair[0]), label = document.getElementById(pair[1]);
+    if (input && label) label.classList.toggle("selected", !!input.checked);
+  });
+}
 function cartAdd(en, hi, size, price) {
   const found = cart.find((it) => it.en === en && it.size === size);
   if (found) { found.qty += 1; } else { cart.push({ en: en, hi: hi, size: size, price: Number(price), qty: 1 }); }
+  invalidateFoodOrderRef();
   cartSave(); renderCartBar(true); renderCartSheet();
   gaTrack("add_food_cart", { item: en, size: size });
 }
@@ -604,12 +647,16 @@ function cartStep(en, size, d) {
   if (!it) return;
   it.qty += d;
   if (it.qty <= 0) cart = cart.filter((x) => x !== it);
+  invalidateFoodOrderRef();
   cartSave(); renderCartBar(false); renderCartSheet();
 }
-function cartRemove(en, size) { cart = cart.filter((x) => !(x.en === en && x.size === size)); cartSave(); renderCartBar(false); renderCartSheet(); }
-function cartMsg(name, phone) {
+function cartRemove(en, size) { cart = cart.filter((x) => !(x.en === en && x.size === size)); invalidateFoodOrderRef(); cartSave(); renderCartBar(false); renderCartSheet(); }
+function cartMsg(name, phone, orderNo, orderType) {
   const L = [];
   L.push("🍽️ FOOD ORDER — Shri Maha Maya Hotel & Restaurant, Pallu");
+  if (orderNo) L.push("🆔 ORDER NO: " + orderNo);
+  if (orderType === "dinein") L.push("🍽️ ORDER TYPE: Dine-in / यहीं बैठकर खाएँगे");
+  else if (orderType === "takeaway") L.push("🥡 ORDER TYPE: Takeaway / Parcel ले जाएँगे");
   L.push("👤 " + name);
   L.push("📞 " + phone);
   L.push("------------------------------");
@@ -619,6 +666,7 @@ function cartMsg(name, phone) {
   L.push("------------------------------");
   L.push("TOTAL: ₹" + cartTotal());
   L.push("Payment at hotel: Cash / UPI. Please confirm on WhatsApp.");
+  if (orderNo) L.push("Please use this Order No. when handing over the order.");
   return L.join("\n");
 }
 function renderCartBar(pulse) {
@@ -667,10 +715,29 @@ function closeCart() { const w = document.getElementById("cart-wrap"); if (!w) r
       <div class="cart-head"><h3 id="cart-h" data-i18n="cart.title">Your Food Order</h3><button type="button" id="cart-close" data-icon="close" aria-label="Close cart"></button></div>
       <div class="cart-items" id="cart-items"></div>
       <div class="cart-form">
+        <fieldset class="cart-order-type">
+          <legend data-i18n="cart.type.label">How would you like your food?</legend>
+          <div class="cart-type-options">
+            <label class="cart-type-choice" id="cart-type-dinein-label" for="cart-type-dinein">
+              <input id="cart-type-dinein" name="cart-order-type" type="radio" value="dinein" required aria-describedby="cart-type-err">
+              <span data-i18n="cart.type.dinein">Eat here · Dine-in</span>
+            </label>
+            <label class="cart-type-choice" id="cart-type-takeaway-label" for="cart-type-takeaway">
+              <input id="cart-type-takeaway" name="cart-order-type" type="radio" value="takeaway" required aria-describedby="cart-type-err">
+              <span data-i18n="cart.type.takeaway">Takeaway / Parcel</span>
+            </label>
+          </div>
+        </fieldset>
+        <p class="form-err hidden" id="cart-type-err" role="alert"></p>
         <input id="cart-name" type="text" autocomplete="name" data-i18n-ph="form.name" placeholder="Your name">
         <input id="cart-phone" type="tel" inputmode="numeric" autocomplete="tel" data-i18n-ph="form.phone" placeholder="Phone number">
         <p class="form-err hidden" id="cart-err" role="alert"></p>
         <div class="cart-totalrow"><span data-i18n="cart.total">Total</span><strong id="cart-total">₹0</strong></div>
+        <div class="cart-order-ref hidden" id="cart-order-ref" role="status" aria-live="polite">
+          <span class="cart-order-ref-label" data-i18n="cart.ref.label">Your order reference</span>
+          <strong id="cart-order-no"></strong>
+          <small data-i18n="cart.ref.note">Keep this number and show it when collecting your order.</small>
+        </div>
         <button type="button" class="btn btn-gold" id="cart-send"><span data-icon="whatsapp"></span><span data-i18n="cart.send">Send Order on WhatsApp</span></button>
         <p class="cart-note hidden" id="cart-note" data-i18n="cart.note"></p>
       </div>
@@ -678,6 +745,19 @@ function closeCart() { const w = document.getElementById("cart-wrap"); if (!w) r
   </div>`;
   document.body.appendChild(host);
   injectIcons(host);
+  ["cart-name", "cart-phone"].forEach((id) => {
+    const input = document.getElementById(id);
+    if (input) input.addEventListener("input", invalidateFoodOrderRef);
+  });
+  ["cart-type-dinein", "cart-type-takeaway"].forEach((id) => {
+    const input = document.getElementById(id);
+    if (input) input.addEventListener("change", () => {
+      updateCartTypeStyles(); invalidateFoodOrderRef();
+      const typeErr = document.getElementById("cart-type-err");
+      if (typeErr) typeErr.classList.add("hidden");
+    });
+  });
+  updateCartTypeStyles();
   document.addEventListener("click", (e) => {
     const pill = e.target.closest(".add-pill");
     if (pill) { cartAdd(pill.dataset.en, pill.dataset.hi, pill.dataset.size, pill.dataset.price); return; }
@@ -691,12 +771,26 @@ function closeCart() { const w = document.getElementById("cart-wrap"); if (!w) r
       const name = (document.getElementById("cart-name").value || "").trim();
       const phone = (document.getElementById("cart-phone").value || "").replace(/\D/g, "").slice(-10);
       const err = document.getElementById("cart-err");
+      const dinein = document.getElementById("cart-type-dinein"), takeaway = document.getElementById("cart-type-takeaway");
+      const orderType = dinein && dinein.checked ? "dinein" : takeaway && takeaway.checked ? "takeaway" : "";
+      const typeErr = document.getElementById("cart-type-err");
       if (!cart.length) { err.textContent = t(I18N["cart.empty"]); err.classList.remove("hidden"); return; }
+      if (!orderType) {
+        if (typeErr) { typeErr.textContent = t(I18N["cart.type.err"]); typeErr.classList.remove("hidden"); }
+        if (dinein && dinein.focus) dinein.focus();
+        return;
+      }
+      if (typeErr) typeErr.classList.add("hidden");
       if (name.length < 2) { err.textContent = t(I18N["form.err.name"]); err.classList.remove("hidden"); return; }
       if (!/^[6-9]\d{9}$/.test(phone)) { err.textContent = t(I18N["form.err.phone"]); err.classList.remove("hidden"); return; }
       err.classList.add("hidden");
-      const url = WA_BASE + encodeURIComponent(cartMsg(name, phone));
+      const orderNo = currentFoodOrderNo(name, phone, orderType);
+      const url = WA_BASE + encodeURIComponent(cartMsg(name, phone, orderNo, orderType));
       window.SMM_CART.lastWa = url;
+      const ref = document.getElementById("cart-order-ref");
+      const refText = document.getElementById("cart-order-no");
+      if (refText) refText.textContent = orderNo;
+      if (ref) ref.classList.remove("hidden");
       const note = document.getElementById("cart-note");
       note.classList.remove("hidden");
       if (!note.querySelector("a")) { const a = document.createElement("a"); a.id = "cart-wa-link"; a.target = "_blank"; a.rel = "noopener"; a.textContent = t(I18N["cart.popup"]); note.appendChild(a); }
@@ -709,7 +803,7 @@ function closeCart() { const w = document.getElementById("cart-wrap"); if (!w) r
   document.addEventListener("smm:lang", () => { renderCartBar(false); renderCartSheet(); });
   renderCartBar(false);
 })();
-window.SMM_CART = { add: cartAdd, step: cartStep, remove: cartRemove, clear: () => { cart = []; cartSave(); renderCartBar(false); renderCartSheet(); }, items: () => cart, total: cartTotal, count: cartCount, msg: cartMsg };
+window.SMM_CART = { add: cartAdd, step: cartStep, remove: cartRemove, clear: () => { cart = []; invalidateFoodOrderRef(); cartSave(); renderCartBar(false); renderCartSheet(); }, items: () => cart, total: cartTotal, count: cartCount, msg: cartMsg };
 
 /* ---------- Lightbox (gallery + room galleries) ---------- */
 const lb = {
@@ -774,13 +868,19 @@ bindGalleryItems(document.querySelectorAll("[data-gallery]"));
 /* ---------- v33 owner CMS: menu + gallery live hydrate ----------
    Dashboard se save hua content backend (/api/content) se aata hai.
    Fetch fail / CORS / CMS khali → bundle menu.js + static gallery chalte rehte hain. */
+function photoURLPath(url) {
+  try { return new URL(url, window.location.href).href; } catch (e) { return String(url || ""); }
+}
 function applyCMSGallery(list) {
   const wrap = document.querySelector(".gallery .masonry");
   const proto = wrap && wrap.querySelector("figure.g-item");
-  if (!wrap || !proto) return;
+  const photos = (list || []).filter((g) => g && g.url && (!g.section || g.section === "gallery")).slice(0, 24);
+  if (!wrap || !proto || !photos.length) return;
+  const old = [...wrap.querySelectorAll("figure.g-item")];
+  const same = old.length === photos.length && old.every((f, i) => photoURLPath(f.dataset.full) === photoURLPath(photos[i].url) && (f.dataset.cap || "") === (photos[i].cap || photos[i].alt || ""));
+  if (same) return; /* CMS me bundle ke wahi photos hon to LCP/DOM ko mat chhedo */
   wrap.innerHTML = "";
-  list.slice(0, 24).forEach((g) => {
-    if (!g || !g.url) return;
+  photos.forEach((g) => {
     const f = proto.cloneNode(true);
     delete f.dataset.gbound;
     const img = f.querySelector("img");
@@ -798,6 +898,55 @@ function applyCMSGallery(list) {
   });
   bindGalleryItems(wrap.querySelectorAll("[data-gallery]"));
 }
+function applyCMSHero(list) {
+  const wrap = document.querySelector(".hero-slides");
+  const photos = (list || []).filter((g) => g && g.url).slice(0, 12);
+  if (!wrap || !photos.length) return;
+  const same = slides.length === photos.length && slides.every((slide, i) => {
+    const img = slide.querySelector("img");
+    const src = img && (img.getAttribute("data-src") || img.getAttribute("src"));
+    return photoURLPath(src) === photoURLPath(photos[i].url);
+  });
+  if (same) return; /* bundle ke same slider ko re-create karke LCP na badlein */
+  wrap.innerHTML = "";
+  slides = photos.map((g, i) => {
+    const slide = document.createElement("div");
+    slide.className = "hero-slide";
+    if (i === 0) slide.classList.add("active");
+    const img = document.createElement("img");
+    img.src = g.url; img.alt = g.alt || g.cap || "Shri Maha Maya";
+    img.width = 1080; img.height = 1440; img.decoding = "async";
+    img.loading = i === 0 ? "eager" : "lazy";
+    img.setAttribute("fetchpriority", i === 0 ? "high" : "low");
+    slide.appendChild(img); wrap.appendChild(slide);
+    return slide;
+  });
+  lazyHeroImgs = []; heroHydrated = true;
+  if (dotsWrap) {
+    dotsWrap.innerHTML = "";
+    dots = photos.map((_, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.setAttribute("aria-label", "Slide " + (i + 1));
+      b.addEventListener("click", () => goSlide(i));
+      dotsWrap.appendChild(b); return b;
+    });
+  }
+  const controls = document.querySelector(".hero-controls");
+  if (controls) controls.classList.toggle("hidden", photos.length < 2);
+  cur = 0; goSlide(0);
+  if (photos.length > 1) heroAuto(); else clearInterval(heroTimer);
+}
+function applyCMSRooms(list) {
+  if (!Array.isArray(list)) return;
+  document.querySelectorAll("[data-room-key]").forEach((card) => {
+    const section = "room-" + card.dataset.roomKey;
+    const photos = list.filter((g) => g && g.section === section && g.url).map((g) => ({ src: g.url, cap: g.cap || g.alt || "" })).slice(0, 12);
+    if (!photos.length || typeof card.__smmSetRoomPhotos !== "function") return;
+    const old = JSON.parse(card.dataset.imgs || "[]");
+    const same = old.length === photos.length && old.every((g, i) => photoURLPath(g.src) === photoURLPath(photos[i].src) && (g.cap || "") === (photos[i].cap || ""));
+    if (!same) card.__smmSetRoomPhotos(photos);
+  });
+}
 (function cmsHydrate() {
   if (typeof fetch !== "function") return;
   const base = String(window.SMM_API || (window.AGENT_CONFIG && window.AGENT_CONFIG.api) || "").replace(/\/$/, "");
@@ -810,14 +959,18 @@ function applyCMSGallery(list) {
         window.MENU = d.menu;
         renderMenu();
       }
-      if (Array.isArray(d.gallery) && d.gallery.length) applyCMSGallery(d.gallery);
+      if (Array.isArray(d.gallery) && d.gallery.length) {
+        applyCMSGallery(d.gallery);
+        applyCMSHero(d.gallery.filter((g) => g && g.section === "hero"));
+        applyCMSRooms(d.gallery);
+      }
     })
     .catch(() => { /* CMS band ho to website bundle content se chalti rahe */ });
 })();
 
 /* room galleries: swipeable mini-carousel on card + lightbox */
 document.querySelectorAll("[data-room]").forEach((card) => {
-  const imgs = JSON.parse(card.dataset.imgs);
+  let imgs = JSON.parse(card.dataset.imgs);
   const media = card.querySelector(".room-media");
 
   const openModal = (startIdx) => {
@@ -844,61 +997,59 @@ document.querySelectorAll("[data-room]").forEach((card) => {
   const ovBtn = card.querySelector("[data-open-room]");
   if (ovBtn) ovBtn.addEventListener("click", () => openModal(0));
 
-  /* ---- build swipe track from data-imgs ---- */
+  /* ---- build/rebuild swipe track from static or CMS-managed photos ---- */
   media.querySelectorAll("img").forEach((i) => i.remove());
   const track = document.createElement("div");
   track.className = "room-track";
-  imgs.forEach((s, i) => {
-    const slide = document.createElement("div");
-    slide.className = "room-slide";
-    const img = document.createElement("img");
-    img.src = s.src; img.alt = s.cap || ""; img.loading = "lazy"; img.decoding = "async";
-    slide.appendChild(img);
-    track.appendChild(slide);
-  });
   media.insertBefore(track, media.firstChild);
 
-  let idx = 0;
-  let dots = [];
-  let countEl = null;
+  let idx = 0, dots = [], countEl = null, dotsWrap = null, prevBtn = null, nextBtn = null;
   const update = () => {
     track.style.transform = "translateX(-" + idx * 100 + "%)";
     dots.forEach((d, i) => d.classList.toggle("active", i === idx));
     if (countEl) countEl.textContent = (idx + 1) + " / " + imgs.length;
   };
+  const buildRoomTrack = () => {
+    track.innerHTML = "";
+    imgs.forEach((s) => {
+      const slide = document.createElement("div"); slide.className = "room-slide";
+      const img = document.createElement("img");
+      img.src = s.src; img.alt = s.cap || ""; img.width = 1000; img.height = 1333; img.loading = "lazy"; img.decoding = "async";
+      slide.appendChild(img); track.appendChild(slide);
+    });
+    [dotsWrap, countEl, prevBtn, nextBtn].forEach((el) => { if (el) el.remove(); });
+    dots = []; dotsWrap = null; countEl = null; prevBtn = null; nextBtn = null;
+    if (imgs.length > 1) {
+      dotsWrap = document.createElement("div"); dotsWrap.className = "room-dots";
+      dots = imgs.map((_, i) => {
+        const b = document.createElement("button");
+        b.setAttribute("aria-label", "Photo " + (i + 1));
+        b.addEventListener("click", (e) => { e.stopPropagation(); idx = i; update(); });
+        dotsWrap.appendChild(b); return b;
+      });
+      media.appendChild(dotsWrap);
+      countEl = document.createElement("span"); countEl.className = "room-count"; media.appendChild(countEl);
+      const mkNav = (cls, dir) => {
+        const b = document.createElement("button");
+        b.className = "room-nav " + cls; b.setAttribute("data-icon", dir > 0 ? "chevR" : "chevL");
+        b.setAttribute("aria-label", dir > 0 ? "Next photo" : "Previous photo");
+        b.addEventListener("click", (e) => { e.stopPropagation(); idx = (idx + dir + imgs.length) % imgs.length; update(); });
+        media.appendChild(b); return b;
+      };
+      prevBtn = mkNav("prev", -1); nextBtn = mkNav("next", 1); injectIcons(media);
+    }
+    update();
+  };
+  const setRoomPhotos = (next) => {
+    if (!Array.isArray(next)) return;
+    const clean = next.filter((s) => s && s.src).slice(0, 12);
+    if (!clean.length) return;
+    imgs = clean; card.dataset.imgs = JSON.stringify(imgs); idx = 0; buildRoomTrack();
+  };
+  card.__smmSetRoomPhotos = setRoomPhotos;
+  buildRoomTrack();
 
   if (imgs.length > 1) {
-    const dotsWrap = document.createElement("div");
-    dotsWrap.className = "room-dots";
-    dots = imgs.map((_, i) => {
-      const b = document.createElement("button");
-      b.setAttribute("aria-label", "Photo " + (i + 1));
-      b.addEventListener("click", (e) => { e.stopPropagation(); idx = i; update(); });
-      dotsWrap.appendChild(b);
-      return b;
-    });
-    media.appendChild(dotsWrap);
-
-    countEl = document.createElement("span");
-    countEl.className = "room-count";
-    media.appendChild(countEl);
-
-    const mkNav = (cls, dir) => {
-      const b = document.createElement("button");
-      b.className = "room-nav " + cls;
-      b.setAttribute("data-icon", dir > 0 ? "chevR" : "chevL");
-      b.setAttribute("aria-label", dir > 0 ? "Next photo" : "Previous photo");
-      b.addEventListener("click", (e) => {
-        e.stopPropagation();
-        idx = (idx + dir + imgs.length) % imgs.length;
-        update();
-      });
-      media.appendChild(b);
-    };
-    mkNav("prev", -1);
-    mkNav("next", 1);
-    injectIcons(media);
-
     /* ---- swipe engine: pointer events OR touch+mouse fallback ---- */
     let suppressClick = false;
     let dragging = false, sx = 0, sy = 0, moved = false, movedAt = 0;
