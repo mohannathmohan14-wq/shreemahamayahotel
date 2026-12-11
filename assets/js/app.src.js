@@ -17,6 +17,62 @@ const WA_BASE = "https://wa.me/" + CONFIG.whatsapp + "?text=";
 const waMsg = (lang, textEn, textHi) =>
   WA_BASE + encodeURIComponent(lang === "hi" ? textHi : textEn);
 
+/* Optimized assets are optional AVIF siblings; existing WebP/remote URLs remain fallbacks. */
+function normalizePhotoURL(url) {
+  const s = String(url || "").trim();
+  if (!s || /^(?:https?:)?\/\//i.test(s) || /^(?:data|blob):/i.test(s)) return s;
+  return "/" + s.replace(/^\/+/, "");
+}
+function staticAVIFSourceSet(url) {
+  const normalized = normalizePhotoURL(url);
+  if (!normalized) return "";
+  try {
+    const u = new URL(normalized, window.location.href);
+    if (u.origin !== window.location.origin || !u.pathname.startsWith("/images/") || !/\.webp$/i.test(u.pathname)) return "";
+    const stem = u.pathname.slice(0, -5);
+    const name = stem.slice(stem.lastIndexOf("/") + 1);
+    if (/^hero-[123]$/.test(name) && stem.includes("/images/hero/")) {
+      const fullWidth = name === "hero-3" ? 935 : 1080;
+      return [stem + "-640.avif 640w", stem + "-800.avif 800w", stem + ".avif " + fullWidth + "w"].join(", ");
+    }
+    return stem + ".avif" + (u.search || "");
+  } catch (e) { return ""; }
+}
+function pictureForPhoto(img, url, sizes) {
+  const avifSet = staticAVIFSourceSet(url);
+  let picture = img.parentElement && img.parentElement.tagName === "PICTURE" ? img.parentElement : null;
+  let source = picture && picture.querySelector('source[type="image/avif"]');
+  if (!avifSet) {
+    if (source) source.remove();
+    return picture || img;
+  }
+  if (!picture) {
+    picture = document.createElement("picture");
+    if (img.parentNode) img.parentNode.insertBefore(picture, img);
+    picture.appendChild(img);
+  }
+  if (!source) {
+    source = document.createElement("source");
+    source.type = "image/avif";
+    picture.insertBefore(source, img);
+  }
+  source.removeAttribute("data-srcset");
+  source.srcset = avifSet;
+  if (sizes) source.sizes = sizes;
+  else source.removeAttribute("sizes");
+  return picture;
+}
+function menuPhotoURL(url) {
+  const full = normalizePhotoURL(url);
+  if (!full) return "";
+  try {
+    const u = new URL(full, window.location.href);
+    if (u.origin !== window.location.origin) return full;
+    const m = u.pathname.match(/^\/images\/food\/([^/]+)\.webp$/i);
+    return m ? "/images/food/thumbs/" + m[1] + ".webp" : full;
+  } catch (e) { return full; }
+}
+
 /* ---------- SVG icons ---------- */
 const S = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
 const F = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true">';
@@ -336,7 +392,7 @@ const I18N = {
   "footer.h3": { en: "Front desk: 24 × 7", hi: "फ़्रंट डेस्क: 24 × 7" },
   "footer.rights": { en: "© 2026 Shri Maha Maya Hotel & Restaurant. All rights reserved.", hi: "© 2026 श्री महा माया होटल एण्ड रेस्टोरेंट। सर्वाधिकार सुरक्षित।" },
   "footer.credit": { en: "Crafted with ♥ in Rajasthan", hi: "राजस्थान में ♥ से निर्मित" },
-  "fab.tip": { en: "Book instantly on WhatsApp", hi: "व्हाट्सऐप पर तुरंत बुक करें" },
+  "fab.tip": { en: "Chat with us on WhatsApp", hi: "व्हाट्सऐप पर बात करें" },
 };
 
 /* ---------- Language ---------- */
@@ -445,6 +501,12 @@ function hydrateHeroSlides() {
   if (heroHydrated) return;
   heroHydrated = true;
   lazyHeroImgs.forEach((im) => {
+    const pic = im.closest("picture");
+    if (pic) pic.querySelectorAll("source[data-srcset]").forEach((source) => {
+      const avifSet = source.getAttribute("data-srcset");
+      source.removeAttribute("data-srcset");
+      if (avifSet) source.srcset = avifSet;
+    });
     const ss = im.getAttribute("data-srcset"), s = im.getAttribute("data-src");
     im.removeAttribute("data-srcset"); im.removeAttribute("data-src");
     if (ss) im.srcset = ss;
@@ -568,11 +630,25 @@ function renderMenu() {
         const chip = it.badge ? `<span class="chef-chip">${t(I18N["food.badge"])}</span>` : "";
         li.innerHTML = `<span class="nm"><i class="veg-dot"></i>${t(it.name)}${chip}</span><span class="dots"></span><span class="pr">${it.price}${halfTag(tab, it)}</span>${acts(tab, it)}`;
         if (it.img) {
+          const fullPhoto = normalizePhotoURL(it.img);
+          const thumbPhoto = menuPhotoURL(it.img);
           const th = document.createElement("img");
           th.className = "menu-thumb";
-          th.src = it.img; th.alt = t(it.name); th.loading = "lazy"; th.decoding = "async";
-          th.onerror = function () { this.remove(); };
-          li.insertBefore(th, li.firstChild);
+          th.alt = t(it.name); th.width = 192; th.height = 192;
+          th.loading = "lazy"; th.decoding = "async"; th.setAttribute("fetchpriority", "low");
+          th.onerror = function () {
+            if (thumbPhoto !== fullPhoto && this.dataset.fullFallback !== "1") {
+              this.dataset.fullFallback = "1";
+              pictureForPhoto(this, fullPhoto, "52px"); this.src = fullPhoto;
+            } else {
+              const picture = this.closest("picture");
+              if (picture) picture.remove(); else this.remove();
+            }
+          };
+          const media = pictureForPhoto(th, thumbPhoto, "52px");
+          if (media.tagName === "PICTURE") media.classList.add("menu-thumb-wrap");
+          th.src = thumbPhoto;
+          li.insertBefore(media, li.firstChild);
         }
         ul.appendChild(li);
       });
@@ -884,6 +960,7 @@ function applyCMSGallery(list) {
     const f = proto.cloneNode(true);
     delete f.dataset.gbound;
     const img = f.querySelector("img");
+    pictureForPhoto(img, g.url, "(max-width: 620px) 92vw, (max-width: 1100px) 30vw, 24vw");
     img.src = g.url;
     img.removeAttribute("srcset"); img.removeAttribute("sizes");
     img.alt = g.alt || "Shri Maha Maya";
@@ -914,11 +991,12 @@ function applyCMSHero(list) {
     slide.className = "hero-slide";
     if (i === 0) slide.classList.add("active");
     const img = document.createElement("img");
+    const media = pictureForPhoto(img, g.url, "(max-width: 920px) 92vw, 46vw");
     img.src = g.url; img.alt = g.alt || g.cap || "Shri Maha Maya";
     img.width = 1080; img.height = 1440; img.decoding = "async";
     img.loading = i === 0 ? "eager" : "lazy";
     img.setAttribute("fetchpriority", i === 0 ? "high" : "low");
-    slide.appendChild(img); wrap.appendChild(slide);
+    slide.appendChild(media); wrap.appendChild(slide);
     return slide;
   });
   lazyHeroImgs = []; heroHydrated = true;
@@ -998,6 +1076,7 @@ document.querySelectorAll("[data-room]").forEach((card) => {
   if (ovBtn) ovBtn.addEventListener("click", () => openModal(0));
 
   /* ---- build/rebuild swipe track from static or CMS-managed photos ---- */
+  media.querySelectorAll("picture").forEach((p) => p.remove());
   media.querySelectorAll("img").forEach((i) => i.remove());
   const track = document.createElement("div");
   track.className = "room-track";
@@ -1014,8 +1093,9 @@ document.querySelectorAll("[data-room]").forEach((card) => {
     imgs.forEach((s) => {
       const slide = document.createElement("div"); slide.className = "room-slide";
       const img = document.createElement("img");
+      const mediaEl = pictureForPhoto(img, s.src, "(max-width: 620px) 92vw, (max-width: 920px) 44vw, 33vw");
       img.src = s.src; img.alt = s.cap || ""; img.width = 1000; img.height = 1333; img.loading = "lazy"; img.decoding = "async";
-      slide.appendChild(img); track.appendChild(slide);
+      slide.appendChild(mediaEl); track.appendChild(slide);
     });
     [dotsWrap, countEl, prevBtn, nextBtn].forEach((el) => { if (el) el.remove(); });
     dots = []; dotsWrap = null; countEl = null; prevBtn = null; nextBtn = null;
