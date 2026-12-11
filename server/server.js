@@ -142,10 +142,17 @@ async function cmsPost(body) {   // server→GAS: token server ke env se, browse
   try {
     const r = await fetch(CMS_URL, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(Object.assign({ token: CMS_TOKEN }, body)), signal: ac.signal, redirect: "follow" });
     clearTimeout(to);
-    const j = await r.json().catch(() => ({}));
-    if (j && j.ok) { cmsMem = null; cmsMemAt = 0; }   // agla GET taaza padhe
+    const raw = await r.text();
+    let j;
+    try { j = JSON.parse(raw); } catch (e) {
+      const detail = String(raw || "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+      return { ok: false, error: "cms-invalid-response", httpStatus: r.status, detail };
+    }
+    if (!j || typeof j !== "object" || Array.isArray(j)) return { ok: false, error: "cms-invalid-response", httpStatus: r.status };
+    if (!r.ok && j.ok !== false) return { ok: false, error: "cms-http-" + r.status, httpStatus: r.status };
+    if (j.ok) { cmsMem = null; cmsMemAt = 0; }   // agla GET taaza padhe
     return j;
-  } catch (e) { clearTimeout(to); return { ok: false, error: "cms-unreachable" }; }
+  } catch (e) { clearTimeout(to); return { ok: false, error: e && e.name === "AbortError" ? "cms-timeout" : "cms-unreachable" }; }
 }
 const readBigBody = (req, cap) => new Promise((resolve, reject) => {
   let n = 0; const chunks = [];
