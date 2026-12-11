@@ -77,6 +77,11 @@ for (const p of pages) {
 const ssRefs = [...html["index.html"].matchAll(/(?:srcset|data-srcset|imagesrcset)="([^"]+)"/g)].flatMap((x) => x[1].split(",").map((s) => s.trim().split(" ")[0])).filter((s) => s.startsWith("images/"));
 const ssMissing = [...new Set(ssRefs)].filter((r) => !fs.existsSync(path.join(root, r)));
 chk("index.html: saare srcset images disk par (" + new Set(ssRefs).size + ")", ssMissing.length === 0);
+const fabMatch = html["index.html"].match(/<a class="fab fab-wa"[\s\S]*?<\/a>/);
+const fabMarkup = fabMatch ? fabMatch[0] : "";
+chk("floating WhatsApp CTA is open-ended, not room-booking specific", /aria-label="Chat with us on WhatsApp"/.test(fabMarkup) && /data-wa-en="[^"]*(?:general enquiry|general question|help me with my question)/i.test(fabMarkup) && !/data-wa-(?:en|hi)="[^"]*(?:book a room|kamra buk|कमरा बुक)/i.test(fabMarkup));
+const amenCss = fs.readFileSync(path.join(root, "assets/css/style.src.css"), "utf8");
+chk("amenities light background has dark heading/body/card text", /\.amenities \.section-head h2,\s*\.amenities \.amen h3,\s*\.amenities \.amen-cta strong \{ color: var\(--maroon-900\); \}/.test(amenCss) && /\.amenities \.amen p,\s*\.amenities \.amen-cta \{ color: var\(--ink-2\); \}/.test(amenCss));
 
 /* ---- 8: SEO basics ---- */
 for (const p of pages.slice(0, 5)) {

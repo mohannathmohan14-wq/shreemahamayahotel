@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
 Shri Maha Maya — image optimizer.
-Converts every JPG/PNG in images/ to fast-loading WebP (with size limits),
-and builds the social-share og-image.
+Converts JPG/PNG sources to WebP, adds compact 192px food-menu thumbs and AVIF siblings
+for modern browsers (the original WebP paths stay as fallback), and builds the social-share og-image.
 Run after replacing or adding photos:  python3 tools/optimize.py
 """
 import os
@@ -36,6 +36,46 @@ def optimize(path):
     print(f"  {os.path.relpath(out, ROOT):55s} {im.width}x{im.height}  {os.path.getsize(out)//1024} KB")
 
 
+def food_thumbnails():
+    """192px square menu-row thumbs; CSS displays these at only 52px."""
+    src_dir = os.path.join(IMG, "food")
+    out_dir = os.path.join(src_dir, "thumbs")
+    os.makedirs(out_dir, exist_ok=True)
+    for name in sorted(os.listdir(src_dir)):
+        if not name.lower().endswith(".webp"):
+            continue
+        src = os.path.join(src_dir, name)
+        im = Image.open(src).convert("RGB")
+        w, h = im.size
+        side = min(w, h)
+        left = (w - side) // 2
+        top = (h - side) // 2
+        im = im.crop((left, top, left + side, top + side))
+        im.thumbnail((192, 192), Image.LANCZOS)
+        out = os.path.join(out_dir, name)
+        im.save(out, "WEBP", quality=74, method=6)
+        print(f"  {os.path.relpath(out, ROOT):55s} {im.width}x{im.height}  {os.path.getsize(out)//1024} KB")
+
+
+def avif_variants():
+    """Modern-browser AVIF siblings; original WebP paths remain the fallback."""
+    generated = 0
+    for root, _, files in os.walk(IMG):
+        for name in sorted(files):
+            if not name.lower().endswith(".webp") or name.lower() == "maya-avatar.webp":
+                continue
+            src = os.path.join(root, name)
+            out = os.path.splitext(src)[0] + ".avif"
+            try:
+                im = Image.open(src).convert("RGB")
+                im.save(out, "AVIF", quality=55, speed=6)
+            except (ValueError, OSError) as err:
+                print(f"  AVIF skipped for {os.path.relpath(src, ROOT)}: {err}")
+                continue
+            generated += 1
+    print(f"  Generated {generated} AVIF siblings (WebP originals preserved)")
+
+
 def og_image():
     """1200x630 JPG for WhatsApp / Facebook sharing (best from the hero shot)."""
     candidates = [
@@ -66,5 +106,7 @@ if __name__ == "__main__":
         for f in sorted(files):
             if f.lower().endswith((".jpg", ".jpeg", ".png")):
                 optimize(os.path.join(root, f))
+    food_thumbnails()
+    avif_variants()
     og_image()
     print("Done.")

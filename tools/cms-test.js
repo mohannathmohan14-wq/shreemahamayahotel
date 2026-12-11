@@ -33,6 +33,10 @@ const gas = http.createServer((req, res) => {
         return res.end(JSON.stringify({ ok: true, updatedAt: STORE.updatedAt }));
       }
       if (b.action === "upload") {
+        if ((b.dataUrl || "") === "data:image/png;base64,SU5WQUxJRF9SRVNQT05TRQ==") {
+          res.setHeader("Content-Type", "text/html; charset=utf-8");
+          return res.end("<html><body>Drive permission denied</body></html>");
+        }
         if (!/^data:image\/(png|jpe?g|webp);base64,/.test(b.dataUrl || "")) return res.end(JSON.stringify({ ok: false, error: "bad-image" }));
         return res.end(JSON.stringify({ ok: true, url: "https://lh3.googleusercontent.com/d/STUBFILEID", id: "STUBFILEID" }));
       }
@@ -106,6 +110,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     chk("POST /api/upload → Drive-style url", r.status === 200 && d.ok && /lh3\.googleusercontent\.com\/d\//.test(d.url));
     r = await fetch(B + "/api/upload", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ dataUrl: "data:text/html;base64,xx" }) });
     chk("non-image upload reject", r.status === 400);
+    r = await fetch(B + "/api/upload", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + token }, body: JSON.stringify({ dataUrl: "data:image/png;base64,SU5WQUxJRF9SRVNQT05TRQ==" }) });
+    d = await j(r);
+    chk("non-JSON Apps Script error returns a useful diagnostic, not unknown", r.status === 502 && d.error === "cms-invalid-response" && /Drive permission denied/.test(d.detail || ""));
 
     /* 7 — GAS down → cache fallback */
     gas.close(); await sleep(200);
