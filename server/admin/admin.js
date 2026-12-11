@@ -20,7 +20,13 @@
     const res = await fetch(full, Object.assign({
       headers: Object.assign({ "Content-Type": "application/json" }, token ? { Authorization: "Bearer " + token } : {}),
     }, opts || {}));
-    return { status: res.status, data: await res.json().catch(() => ({})) };
+    const raw = await res.text();
+    let data;
+    try { data = JSON.parse(raw); } catch (e) {
+      const detail = String(raw || "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 180);
+      data = { ok: false, error: "invalid-response", detail };
+    }
+    return { status: res.status, data: data && typeof data === "object" ? data : { ok: false, error: "invalid-response" } };
   }
 
   function showDash() {
@@ -327,9 +333,31 @@
     const max = section === "gallery" ? 24 : 12;
     if (count >= max) return ($("#galmsg").textContent = "Is section me maximum " + max + " photos ho sakti hain.");
     $("#galmsg").textContent = "Upload ho rahi hai…";
-    const dataUrl = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(f); });
-    const r = await call("/api/upload", { method: "POST", body: JSON.stringify({ dataUrl }) });
-    if (!r.data.ok) { $("#galmsg").textContent = "Upload fail: " + (r.data.error || "unknown"); return; }
+    let r;
+    try {
+      const dataUrl = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = () => rej(new Error("file-read-failed")); fr.readAsDataURL(f); });
+      r = await call("/api/upload", { method: "POST", body: JSON.stringify({ dataUrl }) });
+    } catch (e) {
+      $("#galmsg").textContent = "Upload fail: photo read ya server connection nahi hua. Internet check karke dobara koshish karein.";
+      return;
+    }
+    if (r.status === 401) { $("#galmsg").textContent = "Session khatam — logout karke dobara login karein."; return; }
+    if (!r.data.ok) {
+      const code = r.data.error || ("http-" + r.status);
+      const detail = String(r.data.detail || "").replace(/\s+/g, " ").trim().slice(0, 140);
+      const help = {
+        "bad-token": "Render CMS_TOKEN aur Apps Script TOKEN match nahi karte.",
+        "cms-not-configured": "Backend par CMS_URL/CMS_TOKEN configure nahi hain.",
+        "cms-unreachable": "Backend Apps Script tak nahi pahunch saka.",
+        "cms-timeout": "Apps Script ne time par jawab nahi diya; chhoti photo try karein.",
+        "cms-invalid-response": "Apps Script ne error page diya; latest Code.gs deployment aur Drive permission check karein.",
+        "invalid-response": "Backend ka response samajh nahi aaya; backend deploy/logs check karein.",
+        "drive-upload-failed": "Google Drive upload fail hua. Drive access/quota check karein."
+      };
+      const reason = help[code] || (code === "too-large" || code === "payload-too-large" ? "Photo 4 MB se chhoti karke dobara try karein." : code);
+      $("#galmsg").textContent = "Upload fail: " + reason + (detail ? " — " + detail : "");
+      return;
+    }
     const base = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
     CMS.gallery = CMS.gallery || [];
     CMS.gallery.push({ section, url: r.data.url, alt: base || "Shri Maha Maya", cap: base || "" });
