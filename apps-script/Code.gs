@@ -94,13 +94,18 @@ function doPost(e) {
   if (b.action === "upload") {
     const m = String(b.dataUrl || "").match(/^data:image\/(png|jpe?g|webp);base64,([A-Za-z0-9+/=]+)$/);
     if (!m) return json_({ ok: false, error: "bad-image" });
-    const bytes = Utilities.base64Decode(m[2]);
-    if (bytes.length > 4 * 1024 * 1024) return json_({ ok: false, error: "too-large" });
-    const ext = m[1] === "png" ? "png" : (m[1] === "webp" ? "webp" : "jpg");
-    const blob = Utilities.newBlob(bytes, "image/" + (ext === "jpg" ? "jpeg" : ext), "smm-" + Date.now() + "." + ext);
-    const f = cmsDrive_().createFile(blob);
-    f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
-    return json_({ ok: true, url: "https://lh3.googleusercontent.com/d/" + f.getId(), id: f.getId() });
+    try {
+      const bytes = Utilities.base64Decode(m[2]);
+      if (bytes.length > 4 * 1024 * 1024) return json_({ ok: false, error: "too-large" });
+      const ext = m[1] === "png" ? "png" : (m[1] === "webp" ? "webp" : "jpg");
+      const blob = Utilities.newBlob(bytes, "image/" + (ext === "jpg" ? "jpeg" : ext), "smm-" + Date.now() + "." + ext);
+      const f = cmsDrive_().createFile(blob);
+      f.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      return json_({ ok: true, url: "https://lh3.googleusercontent.com/d/" + f.getId(), id: f.getId() });
+    } catch (err) {
+      const detail = String(err && err.message ? err.message : err).replace(/[\r\n]+/g, " ").slice(0, 180);
+      return json_({ ok: false, error: "drive-upload-failed", detail: detail });
+    }
   }
 
   /* --- legacy: vacancy push (billing app) --- */
