@@ -44,10 +44,7 @@ Apps Script auto-deploy NAHIN hota — Code.gs manual paste hota hai (neeche Ste
 3. **Deploy → Manage deployments → pencil (edit) → Version: New version → Deploy.**
 4. Deployment ka **Web app URL** (`.../exec`) copy karein.
 
-**Is photo-manager patch ke liye Code.gs schema change nahi hai:** existing v33 script `gallery` ko JSON
-array ke roop me store/return karta hai, isliye har photo record ka `section` label (gallery/hero/room-*)
-automatically persist hota hai. Agar yahi v33 Code.gs pehle se deployed hai, is feature ke liye use dobara
-paste ya redeploy na karein. Naya CMS setup kar rahe hon tabhi upar ke initial-setup steps follow karein.
+**Photo sections ke liye Code.gs schema change nahi hai:** existing v33 script `gallery` ko JSON array ke roop me store/return karta hai, isliye har photo record ka `section` label (gallery/hero/room-*) automatically persist hota hai. Latest local update Drive upload errors ko JSON me detail ke saath dikhata hai; yeh diagnostic paane ke liye updated `apps-script/Code.gs` ko New version ke roop me redeploy karna hoga. Isse Sheet schema ya saved gallery data nahi badalta.
 
 ### Step 2 — Render par 2 env variables
 Render dashboard → aapki service (`shreemahamayahotel`) → **Environment** me ye do nayi values jodein:
@@ -81,7 +78,9 @@ isliye Netlify purani/limited ho tab bhi import me hamesha latest menu aata hai 
    yaad se **Save to website** karein. ↑/↓ se isi section me order badlein; ✕ se photo hatayein
    (kam se kam ek photo per section rahegi). PNG/JPG/WebP, 4MB tak upload karein — Drive ke
    `SMM-Website-Photos` folder me public-view link ke saath save hoti hai. Upload ke baad bhi
-   **Save to website** dabana zaroori hai.
+   **Save to website** dabana zaroori hai. Agar error aaye, dashboard ab exact server/Drive reason dikhayega;
+   `drive-upload-failed` par Apps Script ki Drive permission/quota check karein, aur `cms-invalid-response`
+   par Render env + Apps Script ki latest Web App deployment/authorization check karein.
 3. Website par badlaav **≈1 minute** me dikhta hai (server cache). Pehle code update ka Netlify
    deploy zaroori hai; uske baad photo/menu content badalne ke liye har baar deploy nahi chahiye.
 4. Galti ho jaye? "Reload" dabayein — saved content wapas aa jayega (unsaved edits mitenge).
@@ -125,14 +124,14 @@ Dashboard (/admin/)  ──Bearer──▶  Render server.js  ──CMS_TOKEN─
      ▲                                │  GET /api/content (public,     │  Sheet tab "CMS" = menu JSON +
      │ admin.js                       │  60s cache + file cache)       │  gallery JSON + updatedAt
      │                                ▼                                │  Drive folder = photos
-Website app.js v31 ──fetch /api/content──┘ (fail → static bundle photos) └─ lh3.googleusercontent.com/d/<id>
+Website app.js v33 ──fetch /api/content──┘ (fail → static bundle photos) └─ lh3.googleusercontent.com/d/<id>
 ```
 
 - Endpoints: `GET /api/content` (public) · `PUT /api/content` (Bearer) · `POST /api/upload` (Bearer, ≤8MB base64)
 - `CMS.gallery` remains one JSON array in the existing Sheet cell. New records add `section: "hero"`,
   `section: "room-standard"` / `room-deluxe` / `room-family`, or `section: "gallery"` (legacy records
-  without `section` still mean website gallery). The existing v33 `Code.gs` persists these fields as-is;
-  no Apps Script schema/code change is required.
+  without `section` still mean website gallery). Existing v33 storage persists these fields as-is; the new
+  upload error handling is additive and does not change the Apps Script Sheet schema.
 - Site hydration: `assets/js/app.src.js` → `cmsHydrate()`, `applyCMSGallery()`, `applyCMSHero()` and
   `applyCMSRooms()`; test override `window.SMM_API`.
 - Tests: `tools/cms-test.js` (22 integration checks, including hero/room hydration, static fallbacks and mobile fit)
