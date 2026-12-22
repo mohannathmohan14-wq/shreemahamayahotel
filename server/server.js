@@ -13,6 +13,9 @@
      GET  /api/stats                Bearer token
      GET  /api/availability         (public) aaj ki vacancy counts
      GET  /api/content              (public) v33 owner-CMS: menu+gallery JSON (60s cache, GAS fallback)
+     POST /api/food-orders          public validated website menu order -> private Apps Script Sheet
+     GET  /api/food-orders          Bearer owner token -> new/KOT-pending orders for POS
+     PATCH /api/food-orders/:id     Bearer owner token {status:kot_printed|completed|cancelled}
      PUT  /api/content              Bearer token {menu, gallery} -> Apps Script sheet me save
      POST /api/upload               Bearer token {dataUrl} -> Drive photo, {url} wapas
      POST /api/availability         Bearer token YA X-Sync-Token (env AVAILABILITY_TOKEN; billing-app push)
@@ -32,6 +35,7 @@ const PORT = Number(process.env.PORT || 8787);
 const OWNER_PASSWORD = process.env.OWNER_PASSWORD || "";
 const DATA_DIR = path.resolve(process.env.DATA_DIR || path.join(__dirname, "data"));
 const ALLOWED_ORIGIN = process.env.ALLOWED_ORIGIN || "";
+const ALLOWED_ORIGINS = Array.from(new Set(String(process.env.ALLOWED_ORIGINS || ALLOWED_ORIGIN).split(",").map((x) => x.trim()).filter(Boolean)));
 const ADMIN_DIR = path.join(__dirname, "admin");
 const DB = path.join(DATA_DIR, "enquiries.json");
 const AV = path.join(DATA_DIR, "availability.json");   // aaj ki vacancy (dashboard ya billing-app adapter se)
@@ -181,16 +185,18 @@ const send = (res, code, obj, extra) => {
   }, extra || {}));
   res.end(body);
 };
-const cors = (res) => {
-  if (ALLOWED_ORIGIN) { res.setHeader("Access-Control-Allow-Origin", ALLOWED_ORIGIN); }
+const cors = (res, req) => {
+  const origin = String((req && req.headers && req.headers.origin) || "");
+  if (origin && ALLOWED_ORIGINS.includes(origin)) res.setHeader("Access-Control-Allow-Origin", origin);
   res.setHeader("Vary", "Origin");
   res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, PUT, PATCH, OPTIONS");
 };
-/* simple in-memory rate limit: 6 enquiries / 10 min per IP */
+/* Simple in-memory rate limits: public enquiries/orders and owner-login attempts. */
 const hits = new Map();
+const foodOrderHits = new Map();
 const loginHits = new Map();   // owner-login: 8 galat koshish / 10 min per IP
-setInterval(() => { const now = Date.now(); for (const m of [hits, loginHits]) for (const [k, v] of m) if (now - v.t > 600000) m.delete(k); }, 60000);
+setInterval(() => { const now = Date.now(); for (const m of [hits, foodOrderHits, loginHits]) for (const [k, v] of m) if (now - v.t > 600000) m.delete(k); }, 60000);
 const loginLimited = (ip) => {
   const now = Date.now(), h = loginHits.get(ip) || { n: 0, t: now };
   if (now - h.t > 600000) { h.n = 0; h.t = now; }
@@ -202,6 +208,12 @@ const limited = (ip) => {
   if (now - h.t > 600000) { h.n = 0; h.t = now; }
   h.n++; hits.set(ip, h);
   return h.n > 6;
+};
+const foodOrderLimited = (ip) => {
+  const now = Date.now(), h = foodOrderHits.get(ip) || { n: 0, t: now };
+  if (now - h.t > 600000) { h.n = 0; h.t = now; }
+  h.n++; foodOrderHits.set(ip, h);
+  return h.n > 10;
 };
 const readBody = (req) => new Promise((resolve, reject) => {
   let size = 0; const chunks = [];
@@ -236,9 +248,85 @@ function validateEnquiry(b) {
   return { ok: Object.keys(e).length === 0, errors: e, clean: { name, phone, type: b.type, details, lang: b.lang === "hi" ? "hi" : "en", source: String(b.source || "web").slice(0, 40) } };
 }
 
+let seedMenuCache = null;
+function seedMenu_() {
+  if (seedMenuCache) return seedMenuCache;
+  const code = fs.readFileSync(path.join(__dirname, "seed", "menu.js"), "utf8");
+  const sandbox = { window: {} };
+  vm.runInNewContext(code, sandbox, { timeout: 2000 });
+  seedMenuCache = sandbox.window && sandbox.window.MENU;
+  if (!seedMenuCache || typeof seedMenuCache !== "object") throw new Error("menu-unavailable");
+  return seedMenuCache;
+}
+function menuPrice_(value) {
+  const n = Number(String(value == null ? "" : value).replace(/[^0-9]/g, ""));
+  return Number.isFinite(n) ? n : 0;
+}
+function foodMenuIndex_(menu) {
+  const index = new Map();
+  Object.values(menu || {}).forEach((tab) => {
+    if (!tab || typeof tab !== "object") return;
+    const halfExtra = Math.max(0, Number(tab.halfExtra) || 0);
+    (Array.isArray(tab.featured) ? tab.featured : []).concat(Array.isArray(tab.list) ? tab.list : []).forEach((item) => {
+      const name = item && item.name || {};
+      const en = String(name.en || "").trim().slice(0, 80);
+      const hi = String(name.hi || en).trim().slice(0, 80);
+      const full = menuPrice_(item && item.price);
+      if (!en || full <= 0) return;
+      const explicitHalf = menuPrice_(item && item.half);
+      const half = halfExtra > 0 ? (explicitHalf > 0 ? explicitHalf : Math.round(full / 2) + halfExtra) : null;
+      const record = { en: en, hi: hi, full: full, half: half };
+      index.set(en.toLocaleLowerCase(), record);
+      if (hi) index.set(hi.toLocaleLowerCase(), record);
+    });
+  });
+  return index;
+}
+async function validateFoodOrder(body) {
+  const b = body || {};
+  const errors = {};
+  const id = String(b.orderId || "").trim();
+  const name = String(b.name || "").replace(/[\u0000-\u001F\u007F\u2028\u2029]/g, " ").trim().slice(0, 60);
+  const phone = String(b.phone || "").replace(/\D/g, "").slice(-10);
+  const orderType = String(b.orderType || "");
+  const items = Array.isArray(b.items) ? b.items : [];
+  if (!/^SMM-\d{6}-[A-Z2-9]{10}$/.test(id)) errors.orderId = "invalid";
+  // Prevent spreadsheet formula injection through the customer-controlled name cell.
+  if (name.length < 2 || name.length > 60 || /^[=+\-@]/.test(name)) errors.name = "invalid";
+  if (!/^[6-9]\d{9}$/.test(phone)) errors.phone = "invalid";
+  if (orderType !== "dinein" && orderType !== "takeaway") errors.orderType = "invalid";
+  if (!items.length || items.length > 40) errors.items = "invalid-count";
+  if (Object.keys(errors).length) return { ok: false, errors: errors };
+
+  let cms = null;
+  try { cms = await fetchCMS(false); } catch (e) { cms = null; }
+  const menu = cms && cms.data && cms.data.menu && Object.keys(cms.data.menu).length ? cms.data.menu : seedMenu_();
+  const index = foodMenuIndex_(menu);
+  const cleanItems = [];
+  for (let i = 0; i < items.length; i++) {
+    const item = items[i] || {};
+    const enIn = String(item.en || "").trim().slice(0, 80);
+    const hiIn = String(item.hi || "").trim().slice(0, 80);
+    const size = String(item.size || "");
+    const qty = Number(item.qty);
+    if (!enIn || (size !== "full" && size !== "half") || !Number.isInteger(qty) || qty < 1 || qty > 50) {
+      errors["items." + i] = "invalid"; continue;
+    }
+    const found = index.get(enIn.toLocaleLowerCase()) || (hiIn ? index.get(hiIn.toLocaleLowerCase()) : null);
+    if (!found) { errors["items." + i] = "not-in-menu"; continue; }
+    const price = size === "half" ? found.half : found.full;
+    if (!price) { errors["items." + i] = "size-not-available"; continue; }
+    cleanItems.push({ en: found.en, hi: found.hi, size: size, qty: qty, price: price });
+  }
+  const total = cleanItems.reduce((sum, item) => sum + item.price * item.qty, 0);
+  if (Object.keys(errors).length) return { ok: false, errors: errors };
+  if (total <= 0 || total > 500000) return { ok: false, errors: { total: "invalid" } };
+  return { ok: true, clean: { id: id, name: name, phone: phone, orderType: orderType, items: cleanItems, total: total, source: "website-menu" } };
+}
+
 /* ---------- server ---------- */
 const server = http.createServer(async (req, res) => {
-  cors(res);
+  cors(res, req);
   if (req.method === "OPTIONS") { res.writeHead(204); return res.end(); }
   const url = new URL(req.url, "http://x");
   const p = url.pathname;
@@ -256,6 +344,25 @@ const server = http.createServer(async (req, res) => {
     if (p === "/api/content" && req.method === "GET") {
       const c = await fetchCMS(false);
       return send(res, 200, { ok: true, source: c.source, menu: c.data ? c.data.menu : null, gallery: c.data ? c.data.gallery : null, updatedAt: c.data ? c.data.updatedAt : "" });
+    }
+
+    /* --- public: website food order -> validated prices -> private Apps Script Orders sheet --- */
+    if (p === "/api/food-orders" && req.method === "POST") {
+      if (foodOrderLimited(ipOf(req))) return send(res, 429, { ok: false, error: "too-many-requests", retryAfterSec: 600 });
+      const jb = await jsonBody(req);
+      if (jb.tooLarge) return send(res, 413, { ok: false, error: "payload-too-large" });
+      if (jb.bad) return send(res, 400, { ok: false, error: "bad-json" });
+      let v;
+      try { v = await validateFoodOrder(jb.json); } catch (e) { return send(res, 503, { ok: false, error: "menu-unavailable" }); }
+      if (!v.ok) return send(res, 400, { ok: false, error: "validation", fields: v.errors });
+      if (!CMS_URL || !CMS_TOKEN) return send(res, 503, { ok: false, error: "orders-not-configured" });
+      const out = await cmsPost({ action: "createorder", order: v.clean });
+      if (!out.ok || !out.order) return send(res, 502, { ok: false, error: out.error || "order-store-failed" });
+      return send(res, out.duplicate ? 200 : 201, {
+        ok: true, id: out.order.id, status: out.order.status, total: out.order.total,
+        items: out.order.items, duplicate: !!out.duplicate,
+        note: "Order received. It is not confirmed until hotel staff confirms it."
+      });
     }
 
     /* --- public: create enquiry --- */
@@ -302,8 +409,26 @@ const server = http.createServer(async (req, res) => {
       p === "/api/availability" && req.method !== "GET";
     const needAuth = ((p.startsWith("/api/enquiries") && req.method !== "POST") || p === "/api/stats" ||
       (p === "/api/availability" && req.method !== "GET") ||
-      (p === "/api/content" && req.method !== "GET") || p === "/api/upload" || p === "/api/admin/seed-menu") && !syncOk;
+      (p === "/api/content" && req.method !== "GET") || p === "/api/upload" || p === "/api/admin/seed-menu" ||
+      (p.startsWith("/api/food-orders") && req.method !== "POST")) && !syncOk;
     if (needAuth && !session) return send(res, 401, { ok: false, error: "login-required" });
+
+    if (p === "/api/food-orders" && req.method === "GET") {
+      if (!CMS_URL || !CMS_TOKEN) return send(res, 503, { ok: false, error: "orders-not-configured" });
+      const out = await cmsPost({ action: "listorders" });
+      return send(res, out.ok ? 200 : 502, out.ok ? { ok: true, orders: Array.isArray(out.orders) ? out.orders : [] } : out);
+    }
+    const foodOrderMatch = p.match(/^\/api\/food-orders\/([A-Z0-9-]+)$/);
+    if (foodOrderMatch && req.method === "PATCH") {
+      const jb = await jsonBody(req);
+      if (jb.tooLarge) return send(res, 413, { ok: false, error: "payload-too-large" });
+      if (jb.bad) return send(res, 400, { ok: false, error: "bad-json" });
+      const status = String((jb.json || {}).status || "");
+      if (!["kot_printed", "completed", "cancelled"].includes(status)) return send(res, 400, { ok: false, error: "bad-status" });
+      if (!CMS_URL || !CMS_TOKEN) return send(res, 503, { ok: false, error: "orders-not-configured" });
+      const out = await cmsPost({ action: "updateorder", orderId: foodOrderMatch[1], status: status });
+      return send(res, out.ok ? 200 : (out.error === "not-found" ? 404 : 502), out);
+    }
 
     if (p === "/api/enquiries" && req.method === "GET") {
       let rows = readDB().reverse();
